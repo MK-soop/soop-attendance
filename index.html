@@ -481,6 +481,39 @@ button:disabled{color:#6b6b6b;background:var(--soft);border-color:var(--line);cu
 }
 @media(max-width:480px){.upload .actions button{flex:1}.pair-form{gap:16px 8px}}
 .pick-reset[hidden]{display:none}
+
+/* Day off, leave calendar, lateness reports and overtime */
+.day-off{color:#6b6b6b;font-weight:700}
+.roster.month .day-off{font-size:12px;font-weight:400}
+.leave-list{display:grid;gap:4px;font-size:12px;line-height:16px;font-weight:400}
+.leave-list>span{padding:4px 8px;background:#eaf0f7;border-radius:4px;color:var(--ink)}
+.leave-list b{white-space:nowrap}
+.record-calendar button.on .leave-list>span{background:white}
+[data-hour][hidden]{display:none}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}legend{padding:0;margin-bottom:8px}
+dialog .late-notice .issue-info{margin:16px 0}
+.ot-total{display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--soft);border-radius:8px}
+.ot-total b{font-size:20px}.count{text-align:right}
+.step-line{margin:8px 0}.pair-form .step-line{margin:8px 0}
+dialog:has(.pair-form){width:min(560px,94vw)}
+.step-list .line:hover{background:white}
+.issue-info dt{word-break:keep-all}.issue-info{grid-template-columns:104px minmax(0,1fr)}.issue-info dd{white-space:pre-wrap}
+td .reason{display:grid;gap:4px;justify-items:start;text-align:left;border:0;background:transparent;padding:4px 0;white-space:normal;font-weight:400;width:100%;margin:0}
+td .reason:hover span{text-decoration:underline}
+td .reason span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+td .reason small,.state-note{font-size:12px;line-height:16px}
+.state-note{display:block;margin-top:4px;text-align:center}div.state-note{display:flex;justify-content:center}
+.rules{width:min(100%,760px);margin:0 auto;display:grid;gap:32px}.rules>section+section{border-top:1px solid var(--line);padding-top:32px}
+.rule-row{display:flex;align-items:center;gap:16px;margin:0;padding:16px 0}.rule-row+.rule-row{border-top:1px solid var(--line)}
+.rule-row>span{flex:1;display:grid;gap:4px}.rule-row input{width:96px;flex:none}.rule-row>b{width:56px;flex:none}.rule-row select{flex:1;min-width:0}
+.rules>.primary{justify-self:end;min-width:96px;min-height:48px}
+@media(max-width:755px){
+ .leave-list{width:100%;padding:0 2px}.leave-list>span{padding:4px 0;font-size:12px;overflow-wrap:anywhere}.leave-list b{display:block}
+}
+td .reason{justify-content:start}
+.ot-mini{display:block;font-size:12px;line-height:16px}
+@media(min-width:1000px){main>.wide table:has(th:nth-child(6)) :is(th,td):nth-child(4){display:table-cell;white-space:nowrap}main>.wide .ot-mini{display:none}}
+@media(min-width:1690px){.ot-mini{display:none}}
 </style><div id="app"></div><dialog id="modal"></dialog><div id="toast" role=status></div>
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var XLSX={};function make_xlsx_lib(e){e.version="0.20.3";var r=1200,t=1252;var a;var n=[874,932,936,949,950,1250,1251,1252,1253,1254,1255,1256,1257,1258,1e4];var i={0:1252,1:65001,2:65001,77:1e4,128:932,129:949,130:1361,134:936,136:950,161:1253,162:1254,163:1258,177:1255,178:1256,186:1257,204:1251,222:874,238:1250,255:1252,69:6969};var s=function(e){if(n.indexOf(e)==-1)return;t=i[0]=e};function f(){s(1252)}var l=function(e){r=e;s(e)};function o(){l(1200);f()}function c(e){var r=[];for(var t=0,a=e.length;t<a;++t)r[t]=e.charCodeAt(t);return r}function u(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t)+(e.charCodeAt(2*t+1)<<8));return r.join("")}function h(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e[2*t]+(e[2*t+1]<<8));return r.join("")}function d(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t+1)+(e.charCodeAt(2*t)<<8));return r.join("")}var v=function(e){var r=e.charCodeAt(0),t=e.charCodeAt(1);if(r==255&&t==254)return u(e.slice(2));if(r==254&&t==255)return d(e.slice(2));if(r==65279)return e.slice(1);return e};var p=function fT(e){return String.fromCharCode(e)};var m=function lT(e){return String.fromCharCode(e)};function b(e){a=e;l=function(e){r=e;s(e)};v=function(e){if(e.charCodeAt(0)===255&&e.charCodeAt(1)===254){return a.utils.decode(1200,c(e.slice(2)))}return e};p=function n(e){if(r===1200)return String.fromCharCode(e);return a.utils.decode(r,[e&255,e>>8])[0]};m=function i(e){return a.utils.decode(t,[e])[0]};ma()}var g=null;var w=true;var k="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";function T(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);i=t>>2;a=e.charCodeAt(o++);s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function y(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);if(t>255)t=95;i=t>>2;a=e.charCodeAt(o++);if(a>255)a=95;s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);if(n>255)n=95;f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function E(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e[o++];i=t>>2;a=e[o++];s=(t&3)<<4|a>>4;n=e[o++];f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function _(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;if(e.slice(0,5)=="data:"){var o=e.slice(0,1024).indexOf(";base64,");if(o>-1)e=e.slice(o+8)}e=e.replace(/[^\w\+\/\=]/g,"");for(var o=0;o<e.length;){i=k.indexOf(e.charAt(o++));s=k.indexOf(e.charAt(o++));t=i<<2|s>>4;r+=String.fromCharCode(t);f=k.indexOf(e.charAt(o++));a=(s&15)<<4|f>>2;if(f!==64){r+=String.fromCharCode(a)}l=k.indexOf(e.charAt(o++));n=(f&3)<<6|l;if(l!==64){r+=String.fromCharCode(n)}}return r}var S=function(){return typeof Buffer!=="undefined"&&typeof undefined!=="undefined"&&typeof{}!=="undefined"&&!!{}.node}();var x=function(){if(typeof Buffer!=="undefined"){var e=!Buffer.from;if(!e)try{Buffer.from("foo","utf8")}catch(r){e=true}return e?function(e,r){return r?new Buffer(e,r):new Buffer(e)}:Buffer.from.bind(Buffer)}return function(){}}();var A=function(){if(typeof Buffer==="undefined")return false;var e=x([65,0]);if(!e)return false;var r=e.toString("utf16le");return r.length==1}();function C(e){if(S)return Buffer.alloc?Buffer.alloc(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}function I(e){if(S)return Buffer.allocUnsafe?Buffer.allocUnsafe(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}var O=function oT(e){if(S)return x(e,"binary");return e.split("").map(function(e){return e.charCodeAt(0)&255})};function R(e){if(typeof ArrayBuffer==="undefined")return O(e);var r=new ArrayBuffer(e.length),t=new Uint8Array(r);for(var a=0;a!=e.length;++a)t[a]=e.charCodeAt(a)&255;return r}function N(e){if(Array.isArray(e))return e.map(function(e){return String.fromCharCode(e)}).join("");var r=[];for(var t=0;t<e.length;++t)r[t]=String.fromCharCode(e[t]);return r.join("")}function F(e){if(typeof Uint8Array==="undefined")throw new Error("Unsupported");return new Uint8Array(e)}function D(e){if(typeof ArrayBuffer=="undefined")throw new Error("Unsupported");if(e instanceof ArrayBuffer)return D(new Uint8Array(e));var r=new Array(e.length);for(var t=0;t<e.length;++t)r[t]=e[t];return r}var P=S?function(e){return Buffer.concat(e.map(function(e){return Buffer.isBuffer(e)?e:x(e)}))}:function(e){if(typeof Uint8Array!=="undefined"){var r=0,t=0;for(r=0;r<e.length;++r)t+=e[r].length;var a=new Uint8Array(t);var n=0;for(r=0,t=0;r<e.length;t+=n,++r){n=e[r].length;if(e[r]instanceof Uint8Array)a.set(e[r],t);else if(typeof e[r]=="string")a.set(new Uint8Array(O(e[r])),t);else a.set(new Uint8Array(e[r]),t)}return a}return[].concat.apply([],e.map(function(e){return Array.isArray(e)?e:[].slice.call(e)}))};function L(e){var r=[],t=0,a=e.length+250;var n=C(e.length+255);for(var i=0;i<e.length;++i){var s=e.charCodeAt(i);if(s<128)n[t++]=s;else if(s<2048){n[t++]=192|s>>6&31;n[t++]=128|s&63}else if(s>=55296&&s<57344){s=(s&1023)+64;var f=e.charCodeAt(++i)&1023;n[t++]=240|s>>8&7;n[t++]=128|s>>2&63;n[t++]=128|f>>6&15|(s&3)<<4;n[t++]=128|f&63}else{n[t++]=224|s>>12&15;n[t++]=128|s>>6&63;n[t++]=128|s&63}if(t>a){r.push(n.slice(0,t));t=0;n=C(65535);a=65530}}r.push(n.slice(0,t));return P(r)}var M=/\u0000/g,U=/[\u0001-\u0006]/g;function B(e){var r="",t=e.length-1;while(t>=0)r+=e.charAt(t--);return r}function W(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}function z(e,r){var t=""+e;return t.length>=r?t:yr(" ",r-t.length)+t}function H(e,r){var t=""+e;return t.length>=r?t:t+yr(" ",r-t.length)}function V(e,r){var t=""+Math.round(e);return t.length>=r?t:yr("0",r-t.length)+t}function X(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}var G=Math.pow(2,32);function j(e,r){if(e>G||e<-G)return V(e,r);var t=Math.round(e);return X(t,r)}function K(e,r){r=r||0;return e.length>=7+r&&(e.charCodeAt(r)|32)===103&&(e.charCodeAt(r+1)|32)===101&&(e.charCodeAt(r+2)|32)===110&&(e.charCodeAt(r+3)|32)===101&&(e.charCodeAt(r+4)|32)===114&&(e.charCodeAt(r+5)|32)===97&&(e.charCodeAt(r+6)|32)===108}var Y=[["Sun","Sunday"],["Mon","Monday"],["Tue","Tuesday"],["Wed","Wednesday"],["Thu","Thursday"],["Fri","Friday"],["Sat","Saturday"]];var Z=[["J","Jan","January"],["F","Feb","February"],["M","Mar","March"],["A","Apr","April"],["M","May","May"],["J","Jun","June"],["J","Jul","July"],["A","Aug","August"],["S","Sep","September"],["O","Oct","October"],["N","Nov","November"],["D","Dec","December"]];function J(e){if(!e)e={};e[0]="General";e[1]="0";e[2]="0.00";e[3]="#,##0";e[4]="#,##0.00";e[9]="0%";e[10]="0.00%";e[11]="0.00E+00";e[12]="# ?/?";e[13]="# ??/??";e[14]="m/d/yy";e[15]="d-mmm-yy";e[16]="d-mmm";e[17]="mmm-yy";e[18]="h:mm AM/PM";e[19]="h:mm:ss AM/PM";e[20]="h:mm";e[21]="h:mm:ss";e[22]="m/d/yy h:mm";e[37]="#,##0 ;(#,##0)";e[38]="#,##0 ;[Red](#,##0)";e[39]="#,##0.00;(#,##0.00)";e[40]="#,##0.00;[Red](#,##0.00)";e[45]="mm:ss";e[46]="[h]:mm:ss";e[47]="mmss.0";e[48]="##0.0E+0";e[49]="@";e[56]='"上午/下午 "hh"時"mm"分"ss"秒 "';return e}var q={0:"General",1:"0",2:"0.00",3:"#,##0",4:"#,##0.00",9:"0%",10:"0.00%",11:"0.00E+00",12:"# ?/?",13:"# ??/??",14:"m/d/yy",15:"d-mmm-yy",16:"d-mmm",17:"mmm-yy",18:"h:mm AM/PM",19:"h:mm:ss AM/PM",20:"h:mm",21:"h:mm:ss",22:"m/d/yy h:mm",37:"#,##0 ;(#,##0)",38:"#,##0 ;[Red](#,##0)",39:"#,##0.00;(#,##0.00)",40:"#,##0.00;[Red](#,##0.00)",45:"mm:ss",46:"[h]:mm:ss",47:"mmss.0",48:"##0.0E+0",49:"@",56:'"上午/下午 "hh"時"mm"分"ss"秒 "'};var Q={5:37,6:38,7:39,8:40,23:0,24:0,25:0,26:0,27:14,28:14,29:14,30:14,31:14,50:14,51:14,52:14,53:14,54:14,55:14,56:14,57:14,58:14,59:1,60:2,61:3,62:4,67:9,68:10,69:12,70:13,71:14,72:14,73:15,74:16,75:17,76:20,77:21,78:22,79:45,80:46,81:47,82:0};var ee={5:'"$"#,##0_);\\("$"#,##0\\)',63:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',41:'_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'};function re(e,r,t){var a=e<0?-1:1;var n=e*a;var i=0,s=1,f=0;var l=1,o=0,c=0;var u=Math.floor(n);while(o<r){u=Math.floor(n);f=u*s+i;c=u*o+l;if(n-u<5e-8)break;n=1/(n-u);i=s;s=f;l=o;o=c}if(c>r){if(o>r){c=l;f=i}else{c=o;f=s}}if(!t)return[0,a*f,c];var h=Math.floor(a*f/c);return[h,a*f-h*c,c]}function te(e){var r=e.toPrecision(16);if(r.indexOf("e")>-1){var t=r.slice(0,r.indexOf("e"));t=t.indexOf(".")>-1?t.slice(0,t.slice(0,2)=="0."?17:16):t.slice(0,15)+yr("0",t.length-15);return t+r.slice(r.indexOf("e"))}var a=r.indexOf(".")>-1?r.slice(0,r.slice(0,2)=="0."?17:16):r.slice(0,15)+yr("0",r.length-15);return Number(a)}function ae(e,r,t){if(e>2958465||e<0)return null;e=te(e);var a=e|0,n=Math.floor(86400*(e-a)),i=0;var s=[];var f={D:a,T:n,u:86400*(e-a)-n,y:0,m:0,d:0,H:0,M:0,S:0,q:0};if(Math.abs(f.u)<1e-6)f.u=0;if(r&&r.date1904)a+=1462;if(f.u>.9999){f.u=0;if(++n==86400){f.T=n=0;++a;++f.D}}if(a===60){s=t?[1317,10,29]:[1900,2,29];i=3}else if(a===0){s=t?[1317,8,29]:[1900,1,0];i=6}else{if(a>60)--a;var l=new Date(1900,0,1);l.setDate(l.getDate()+a-1);s=[l.getFullYear(),l.getMonth()+1,l.getDate()];i=l.getDay();if(a<60)i=(i+6)%7;if(t)i=ce(l,s)}f.y=s[0];f.m=s[1];f.d=s[2];f.S=n%60;n=Math.floor(n/60);f.M=n%60;n=Math.floor(n/60);f.H=n;f.q=i;return f}function ne(e){return e.indexOf(".")==-1?e:e.replace(/(?:\.0*|(\.\d*[1-9])0+)$/,"$1")}function ie(e){if(e.indexOf("E")==-1)return e;return e.replace(/(?:\.0*|(\.\d*[1-9])0+)[Ee]/,"$1E").replace(/(E[+-])(\d)$/,"$10$2")}function se(e){var r=e<0?12:11;var t=ne(e.toFixed(12));if(t.length<=r)return t;t=e.toPrecision(10);if(t.length<=r)return t;return e.toExponential(5)}function fe(e){var r=ne(e.toFixed(11));return r.length>(e<0?12:11)||r==="0"||r==="-0"?e.toPrecision(6):r}function le(e){if(!isFinite(e))return isNaN(e)?"#NUM!":"#DIV/0!";var r=Math.floor(Math.log(Math.abs(e))*Math.LOG10E),t;if(r>=-4&&r<=-1)t=e.toPrecision(10+r);else if(Math.abs(r)<=9)t=se(e);else if(r===10)t=e.toFixed(10).substr(0,12);else t=fe(e);return ne(ie(t.toUpperCase()))}function oe(e,r){switch(typeof e){case"string":return e;case"boolean":return e?"TRUE":"FALSE";case"number":return(e|0)===e?e.toString(10):le(e);case"undefined":return"";case"object":if(e==null)return"";if(e instanceof Date)return ze(14,dr(e,r&&r.date1904),r);}throw new Error("unsupported value in General format: "+e)}function ce(e,r){r[0]-=581;var t=e.getDay();if(e<60)t=(t+6)%7;return t}function ue(e,r,t,a){var n="",i=0,s=0,f=t.y,l,o=0;switch(e){case 98:f=t.y+543;case 121:switch(r.length){case 1:;case 2:l=f%100;o=2;break;default:l=f%1e4;o=4;break;}break;case 109:switch(r.length){case 1:;case 2:l=t.m;o=r.length;break;case 3:return Z[t.m-1][1];case 5:return Z[t.m-1][0];default:return Z[t.m-1][2];}break;case 100:switch(r.length){case 1:;case 2:l=t.d;o=r.length;break;case 3:return Y[t.q][0];default:return Y[t.q][1];}break;case 104:switch(r.length){case 1:;case 2:l=1+(t.H+11)%12;o=r.length;break;default:throw"bad hour format: "+r;}break;case 72:switch(r.length){case 1:;case 2:l=t.H;o=r.length;break;default:throw"bad hour format: "+r;}break;case 77:switch(r.length){case 1:;case 2:l=t.M;o=r.length;break;default:throw"bad minute format: "+r;}break;case 115:if(r!="s"&&r!="ss"&&r!=".0"&&r!=".00"&&r!=".000")throw"bad second format: "+r;if(t.u===0&&(r=="s"||r=="ss"))return W(t.S,r.length);if(a>=2)s=a===3?1e3:100;else s=a===1?10:1;i=Math.round(s*(t.S+t.u));if(i>=60*s)i=0;if(r==="s")return i===0?"0":""+i/s;n=W(i,2+a);if(r==="ss")return n.substr(0,2);return"."+n.substr(2,r.length-1);case 90:switch(r){case"[h]":;case"[hh]":l=t.D*24+t.H;break;case"[m]":;case"[mm]":l=(t.D*24+t.H)*60+t.M;break;case"[s]":;case"[ss]":l=((t.D*24+t.H)*60+t.M)*60+(a==0?Math.round(t.S+t.u):t.S);break;default:throw"bad abstime format: "+r;}o=r.length===3?1:2;break;case 101:l=f;o=1;break;}var c=o>0?W(l,o):"";return c}function he(e){var r=3;if(e.length<=r)return e;var t=e.length%r,a=e.substr(0,t);for(;t!=e.length;t+=r)a+=(a.length>0?",":"")+e.substr(t,r);return a}var de=/%/g;function ve(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function pe(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function me(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+me(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(t.indexOf("e")===-1){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);while(t.substr(0,2)==="0."){t=t.charAt(0)+t.substr(2,n)+"."+t.substr(2+n);t=t.replace(/^0+([1-9])/,"$1").replace(/^0+\./,"0.")}t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}var be=/# (\?+)( ?)\/( ?)(\d+)/;function ge(e,r,t){var a=parseInt(e[4],10),n=Math.round(r*a),i=Math.floor(n/a);var s=n-i*a,f=a;return t+(i===0?"":""+i)+" "+(s===0?yr(" ",e[1].length+1+e[4].length):z(s,e[1].length)+e[2]+"/"+e[3]+W(f,e[4].length))}function we(e,r,t){return t+(r===0?"":""+r)+yr(" ",e[1].length+2+e[4].length)}var ke=/^#*0*\.([0#]+)/;var Te=/\)[^)]*[0#]/;var ye=/\(###\) ###\\?-####/;function Ee(e){var r="",t;for(var a=0;a!=e.length;++a)switch(t=e.charCodeAt(a)){case 35:break;case 63:r+=" ";break;case 48:r+="0";break;default:r+=String.fromCharCode(t);}return r}function _e(e,r){var t=Math.pow(10,r);return""+Math.round(e*t)/t}function Se(e,r){var t=e-Math.floor(e),a=Math.pow(10,r);if(r<(""+Math.round(t*a)).length)return 0;return Math.round(t*a)}function xe(e,r){if(r<(""+Math.round((e-Math.floor(e))*Math.pow(10,r))).length){return 1}return 0}function Ae(e){if(e<2147483647&&e>-2147483648)return""+(e>=0?e|0:e-1|0);return""+Math.floor(e)}function Ce(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ce("n",a,t);return"("+Ce("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return pe(e,r,t);if(r.indexOf("%")!==-1)return ve(e,r,t);if(r.indexOf("E")!==-1)return me(r,t);if(r.charCodeAt(0)===36)return"$"+Ce(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+j(l,r.length);if(r.match(/^[#?]+$/)){n=j(t,0);if(n==="0")n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return ge(i,l,o);if(r.match(/^#+0+$/))return o+j(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=_e(t,i[1].length).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1])).replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+_e(l,i[2].length).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(j(l,0));if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ce(e,r,-t):he(""+(Math.floor(t)+xe(t,i[1].length)))+"."+W(Se(t,i[1].length),i[1].length)}if(i=r.match(/^#,#*,#0/))return Ce(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ce(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ce(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=j(t,0);if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0?]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){s=Se(t,i[1].length);return t<0?"-"+Ce(e,r,-t):he(Ae(t)).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(s,i[1].length)}switch(r){case"###,##0.00":return Ce(e,"#,##0.00",t);case"###,###":;case"##,###":;case"#,###":var d=he(j(l,0));return d!=="0"?o+d:"";case"###,###.00":return Ce(e,"###,##0.00",t).replace(/^0\./,".");case"#,###.00":return Ce(e,"#,##0.00",t).replace(/^0\./,".");default:;}throw new Error("unsupported format |"+r+"|")}function Ie(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function Oe(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function Re(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+Re(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(!t.match(/[Ee]/)){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}function Ne(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ne("n",a,t);return"("+Ne("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return Ie(e,r,t);if(r.indexOf("%")!==-1)return Oe(e,r,t);if(r.indexOf("E")!==-1)return Re(r,t);if(r.charCodeAt(0)===36)return"$"+Ne(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+W(l,r.length);if(r.match(/^[#?]+$/)){n=""+t;if(t===0)n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return we(i,l,o);if(r.match(/^#+0+$/))return o+W(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=(""+t).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1]));n=n.replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+(""+l).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(""+l);if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t)+"."+yr("0",i[1].length)}if(i=r.match(/^#,#*,#0/))return Ne(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ne(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ne(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=""+t;if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(0,i[1].length)}switch(r){case"###,###":;case"##,###":;case"#,###":var d=he(""+l);return d!=="0"?o+d:"";default:if(r.match(/\.[0#?]*$/))return Ne(e,r.slice(0,r.lastIndexOf(".")),t)+Ee(r.slice(r.lastIndexOf(".")));}throw new Error("unsupported format |"+r+"|")}function Fe(e,r,t){return(t|0)===t?Ne(e,r,t):Ce(e,r,t)}function De(e){var r=[];var t=false;for(var a=0,n=0;a<e.length;++a)switch(e.charCodeAt(a)){case 34:t=!t;break;case 95:;case 42:;case 92:++a;break;case 59:r[r.length]=e.substr(n,a-n);n=a+1;}r[r.length]=e.substr(n);if(t===true)throw new Error("Format |"+e+"| unterminated string ");return r}var Pe=/\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;function Le(e){var r=0,t="",a="";while(r<e.length){switch(t=e.charAt(r)){case"G":if(K(e,r))r+=6;r++;break;case'"':for(;e.charCodeAt(++r)!==34&&r<e.length;){}++r;break;case"\\":r+=2;break;case"_":r+=2;break;case"@":++r;break;case"B":;case"b":if(e.charAt(r+1)==="1"||e.charAt(r+1)==="2")return true;case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":;case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":return true;case"A":;case"a":;case"上":if(e.substr(r,3).toUpperCase()==="A/P")return true;if(e.substr(r,5).toUpperCase()==="AM/PM")return true;if(e.substr(r,5).toUpperCase()==="上午/下午")return true;++r;break;case"[":a=t;while(e.charAt(r++)!=="]"&&r<e.length)a+=e.charAt(r);if(a.match(Pe))return true;break;case".":;case"0":;case"#":while(r<e.length&&("0#?.,E+-%".indexOf(t=e.charAt(++r))>-1||t=="\\"&&e.charAt(r+1)=="-"&&"0#".indexOf(e.charAt(r+2))>-1)){}break;case"?":while(e.charAt(++r)===t){}break;case"*":++r;if(e.charAt(r)==" "||e.charAt(r)=="*")++r;break;case"(":;case")":++r;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":while(r<e.length&&"0123456789".indexOf(e.charAt(++r))>-1){}break;case" ":++r;break;default:++r;break;}}return false}function Me(e,r,t,a){var n=[],i="",s=0,f="",l="t",o,c,u;var h="H";while(s<e.length){switch(f=e.charAt(s)){case"G":if(!K(e,s))throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"G",v:"General"};s+=7;break;case'"':for(i="";(u=e.charCodeAt(++s))!==34&&s<e.length;)i+=String.fromCharCode(u);n[n.length]={t:"t",v:i};++s;break;case"\\":var d=e.charAt(++s),v=d==="("||d===")"?d:"t";n[n.length]={t:v,v:d};++s;break;case"_":n[n.length]={t:"t",v:" "};s+=2;break;case"@":n[n.length]={t:"T",v:r};++s;break;case"B":;case"b":if(e.charAt(s+1)==="1"||e.charAt(s+1)==="2"){if(o==null){o=ae(r,t,e.charAt(s+1)==="2");if(o==null)return""}n[n.length]={t:"X",v:e.substr(s,2)};l=f;s+=2;break};case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":f=f.toLowerCase();case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":if(r<0)return"";if(o==null){o=ae(r,t);if(o==null)return""}i=f;while(++s<e.length&&e.charAt(s).toLowerCase()===f)i+=f;if(f==="m"&&l.toLowerCase()==="h")f="M";if(f==="h")f=h;n[n.length]={t:f,v:i};l=f;break;case"A":;case"a":;case"上":var p={t:f,v:f};if(o==null)o=ae(r,t);if(e.substr(s,3).toUpperCase()==="A/P"){if(o!=null)p.v=o.H>=12?e.charAt(s+2):f;p.t="T";h="h";s+=3}else if(e.substr(s,5).toUpperCase()==="AM/PM"){if(o!=null)p.v=o.H>=12?"PM":"AM";p.t="T";s+=5;h="h"}else if(e.substr(s,5).toUpperCase()==="上午/下午"){if(o!=null)p.v=o.H>=12?"下午":"上午";p.t="T";s+=5;h="h"}else{p.t="t";++s}if(o==null&&p.t==="T")return"";n[n.length]=p;l=f;break;case"[":i=f;while(e.charAt(s++)!=="]"&&s<e.length)i+=e.charAt(s);if(i.slice(-1)!=="]")throw'unterminated "[" block: |'+i+"|";if(i.match(Pe)){if(o==null){o=ae(r,t);if(o==null)return""}n[n.length]={t:"Z",v:i.toLowerCase()};l=i.charAt(1)}else if(i.indexOf("$")>-1){i=(i.match(/\$([^-\[\]]*)/)||[])[1]||"$";if(!Le(e))n[n.length]={t:"t",v:i}}break;case".":if(o!=null){i=f;while(++s<e.length&&(f=e.charAt(s))==="0")i+=f;n[n.length]={t:"s",v:i};break};case"0":;case"#":i=f;while(++s<e.length&&"0#?.,E+-%".indexOf(f=e.charAt(s))>-1)i+=f;n[n.length]={t:"n",v:i};break;case"?":i=f;while(e.charAt(++s)===f)i+=f;n[n.length]={t:f,v:i};l=f;break;case"*":++s;if(e.charAt(s)==" "||e.charAt(s)=="*")++s;break;case"(":;case")":n[n.length]={t:a===1?"t":f,v:f};++s;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":i=f;while(s<e.length&&"0123456789".indexOf(e.charAt(++s))>-1)i+=e.charAt(s);n[n.length]={t:"D",v:i};break;case" ":n[n.length]={t:f,v:f};++s;break;case"$":n[n.length]={t:"t",v:"$"};++s;break;default:if(",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(f)===-1)throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"t",v:f};++s;break;}}var m=0,b=0,g;for(s=n.length-1,l="t";s>=0;--s){switch(n[s].t){case"h":;case"H":n[s].t=h;l="h";if(m<1)m=1;break;case"s":if(g=n[s].v.match(/\.0+$/)){b=Math.max(b,g[0].length-1);m=4}if(m<3)m=3;case"d":;case"y":;case"e":l=n[s].t;break;case"M":l=n[s].t;if(m<2)m=2;break;case"m":if(l==="s"){n[s].t="M";if(m<2)m=2}break;case"X":break;case"Z":if(m<1&&n[s].v.match(/[Hh]/))m=1;if(m<2&&n[s].v.match(/[Mm]/))m=2;if(m<3&&n[s].v.match(/[Ss]/))m=3;}}var w;switch(m){case 0:break;case 1:;case 2:;case 3:if(o.u>=.5){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;case 4:switch(b){case 1:o.u=Math.round(o.u*10)/10;break;case 2:o.u=Math.round(o.u*100)/100;break;case 3:o.u=Math.round(o.u*1e3)/1e3;break;}if(o.u>=1){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;}var k="",T;for(s=0;s<n.length;++s){switch(n[s].t){case"t":;case"T":;case" ":;case"D":break;case"X":n[s].v="";n[s].t=";";break;case"d":;case"m":;case"y":;case"h":;case"H":;case"M":;case"s":;case"e":;case"b":;case"Z":n[s].v=ue(n[s].t.charCodeAt(0),n[s].v,o,b);n[s].t="t";break;case"n":;case"?":T=s+1;while(n[T]!=null&&((f=n[T].t)==="?"||f==="D"||(f===" "||f==="t")&&n[T+1]!=null&&(n[T+1].t==="?"||n[T+1].t==="t"&&n[T+1].v==="/")||n[s].t==="("&&(f===" "||f==="n"||f===")")||f==="t"&&(n[T].v==="/"||n[T].v===" "&&n[T+1]!=null&&n[T+1].t=="?"))){n[s].v+=n[T].v;n[T]={v:"",t:";"};++T}k+=n[s].v;s=T-1;break;case"G":n[s].t="t";n[s].v=oe(r,t);break;}}var y="",E,_;if(k.length>0){if(k.charCodeAt(0)==40){E=r<0&&k.charCodeAt(0)===45?-r:r;_=Fe("n",k,E)}else{E=r<0&&a>1?-r:r;_=Fe("n",k,E);if(E<0&&n[0]&&n[0].t=="t"){_=_.substr(1);n[0].v="-"+n[0].v}}T=_.length-1;var S=n.length;for(s=0;s<n.length;++s)if(n[s]!=null&&n[s].t!="t"&&n[s].v.indexOf(".")>-1){S=s;break}var x=n.length;if(S===n.length&&_.indexOf("E")===-1){for(s=n.length-1;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;if(T>=n[s].v.length-1){T-=n[s].v.length;n[s].v=_.substr(T+1,n[s].v.length)}else if(T<0)n[s].v="";else{n[s].v=_.substr(0,T+1);T=-1}n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v}else if(S!==n.length&&_.indexOf("E")===-1){T=_.indexOf(".")-1;for(s=S;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")-1:n[s].v.length-1;y=n[s].v.substr(c+1);for(;c>=0;--c){if(T>=0&&(n[s].v.charAt(c)==="0"||n[s].v.charAt(c)==="#"))y=_.charAt(T--)+y}n[s].v=y;n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v;T=_.indexOf(".")+1;for(s=S;s<n.length;++s){if(n[s]==null||"n?(".indexOf(n[s].t)===-1&&s!==S)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")+1:0;y=n[s].v.substr(0,c);for(;c<n[s].v.length;++c){if(T<_.length)y+=_.charAt(T++)}n[s].v=y;n[s].t="t";x=s}}}for(s=0;s<n.length;++s)if(n[s]!=null&&"n?".indexOf(n[s].t)>-1){E=a>1&&r<0&&s>0&&n[s-1].v==="-"?-r:r;n[s].v=Fe(n[s].t,n[s].v,E);n[s].t="t"}var A="";for(s=0;s!==n.length;++s)if(n[s]!=null)A+=n[s].v;return A}var Ue=/\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;function Be(e,r){if(r==null)return false;var t=parseFloat(r[2]);switch(r[1]){case"=":if(e==t)return true;break;case">":if(e>t)return true;break;case"<":if(e<t)return true;break;case"<>":if(e!=t)return true;break;case">=":if(e>=t)return true;break;case"<=":if(e<=t)return true;break;}return false}function We(e,r){var t=De(e);var a=t.length,n=t[a-1].indexOf("@");if(a<4&&n>-1)--a;if(t.length>4)throw new Error("cannot find right format for |"+t.join("|")+"|");if(typeof r!=="number")return[4,t.length===4||n>-1?t[t.length-1]:"@"];if(typeof r==="number"&&!isFinite(r))r=0;switch(t.length){case 1:t=n>-1?["General","General","General",t[0]]:[t[0],t[0],t[0],"@"];break;case 2:t=n>-1?[t[0],t[0],t[0],t[1]]:[t[0],t[1],t[0],"@"];break;case 3:t=n>-1?[t[0],t[1],t[0],t[2]]:[t[0],t[1],t[2],"@"];break;case 4:break;}var i=r>0?t[0]:r<0?t[1]:t[2];if(t[0].indexOf("[")===-1&&t[1].indexOf("[")===-1)return[a,i];if(t[0].match(/\[[=<>]/)!=null||t[1].match(/\[[=<>]/)!=null){var s=t[0].match(Ue);var f=t[1].match(Ue);return Be(r,s)?[a,t[0]]:Be(r,f)?[a,t[1]]:[a,t[s!=null&&f!=null?2:1]]}return[a,i]}function ze(e,r,t){if(t==null)t={};var a="";switch(typeof e){case"string":if(e=="m/d/yy"&&t.dateNF)a=t.dateNF;else a=e;break;case"number":if(e==14&&t.dateNF)a=t.dateNF;else a=(t.table!=null?t.table:q)[e];if(a==null)a=t.table&&t.table[Q[e]]||q[Q[e]];if(a==null)a=ee[e]||"General";break;}if(K(a,0))return oe(r,t);if(r instanceof Date)r=dr(r,t.date1904);var n=We(a,r);if(K(n[1]))return oe(r,t);if(r===true)r="TRUE";else if(r===false)r="FALSE";else if(r===""||r==null)return"";else if(isNaN(r)&&n[1].indexOf("0")>-1)return"#NUM!";else if(!isFinite(r)&&n[1].indexOf("0")>-1)return"#DIV/0!";return Me(n[1],r,t,n[0])}function He(e,r){if(typeof r!="number"){r=+r||-1;for(var t=0;t<392;++t){if(q[t]==undefined){if(r<0)r=t;continue}if(q[t]==e){r=t;break}}if(r<0)r=391}q[r]=e;return r}function Ve(e){for(var r=0;r!=392;++r)if(e[r]!==undefined)He(e[r],r)}function $e(){q=J()}var Xe={format:ze,load:He,_table:q,load_table:Ve,parse_date_code:ae,is_date:Le,get_table:function cT(){return Xe._table=q}};var Ge={5:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',23:"General",24:"General",25:"General",26:"General",27:"m/d/yy",28:"m/d/yy",29:"m/d/yy",30:"m/d/yy",31:"m/d/yy",32:"h:mm:ss",33:"h:mm:ss",34:"h:mm:ss",35:"h:mm:ss",36:"m/d/yy",41:'_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* (#,##0.00);_("$"* "-"??_);_(@_)',50:"m/d/yy",51:"m/d/yy",52:"m/d/yy",53:"m/d/yy",54:"m/d/yy",55:"m/d/yy",56:"m/d/yy",57:"m/d/yy",58:"m/d/yy",59:"0",60:"0.00",61:"#,##0",62:"#,##0.00",63:'"$"#,##0_);\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',67:"0%",68:"0.00%",69:"# ?/?",70:"# ??/??",71:"m/d/yy",72:"m/d/yy",73:"d-mmm-yy",74:"d-mmm",75:"mmm-yy",76:"h:mm",77:"h:mm:ss",78:"m/d/yy h:mm",79:"mm:ss",80:"[h]:mm:ss",81:"mmss.0"};var je=/[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g;function Ke(e){var r=typeof e=="number"?q[e]:e;r=r.replace(je,"(\\d+)");je.lastIndex=0;return new RegExp("^"+r+"$");
@@ -510,7 +543,7 @@ let p=0,emp=false,theme='D',role=roles[0],org=orgs[0],status='전체 상태',kin
 const people=Array.from({length:65},(_,i)=>[names[i]||'김이박최정강윤한조장신오'[i%12]+['민서','예진','지훈','수빈','도윤','현우'][Math.floor(i/12)],i<3?roles[1]:roles[i%3+1],orgs[i<2?1:i==2?2:i%5+1],i<36?0:i<38?1:i<56?2:i<57?3:4])
 let db=JSON.parse(localStorage.getItem('forestDemo3')||'null')||{people,notes:['1월 원내 정기 세미나 일정 안내','신규 초음파 장비 사용 매뉴얼','연말 의료진 단체 사진 촬영 안내','신정 연휴 교대 근무 일정 확정'].map((t,i)=>[t,ago(i*3),['1월 8일 오후 2시, 2층 교육실에서 진행합니다.','사용 전 영상의학과에서 장비 교육을 받아 주세요.','오후 1시까지 로비에 모여 주세요.','근무일정에서 개인별 근무 시간을 확인해 주세요.'][i]]),req:['수술 지연 및 응급 환자 처치','입원 환자 야간 회진 및 차트 작성','내과 응급 초음파 검사 지원','외과 정기 회식 비용 청구','은행 제출용 증명서 발급','1월 초 연차 사용 신청','폭설로 인한 대중교통 지연'].map((s,i)=>[i,i<3?'연장근로':types[i-3],ago(Math.floor(i/2)),s,'미결재',i<3?'18:00–20:00':'']),records:{1:people.slice(0,56).map((x,i)=>[i,day,'09:00','18:00','주간']),2:people.slice(0,38).map((x,i)=>[i,day,i<36?'08:54':'09:12','','']),3:people.slice(57).map((x,i)=>[57+i,day,'','','연차'])},etc:{}}
 const person=i=>db.people[i],match=i=>emp?+i===employeeId:(!roles.indexOf(role)||person(i)[1]==role)&&(!orgs.indexOf(org)||person(i)[2]==org),staff=()=>db.people.filter((x,i)=>match(i)),save=()=>{localStorage.setItem('forestDemo3',JSON.stringify(db));modal.close();render();toast('저장했습니다.')},toast=s=>{clearTimeout(timer);document.querySelector('#toast').textContent=s;timer=setTimeout(()=>document.querySelector('#toast').textContent='',2400)}
-function page(i){openSection=[1,2].includes(i)?i:0;resetRecords();p=i;cal=recordViews[i]??true;focusedDay=day;status='전체 상태';kind='전체 요청';month=day.slice(0,7);cat=i==8?'일반':'직원';render();scrollTo(0,0);if(i===0)showUnread()}
+function page(i){resetRecords();p=i;cal=recordViews[i]??true;focusedDay=day;status='전체 상태';kind='전체 요청';month=day.slice(0,7);cat=i==8?'일반':'직원';render();scrollTo(0,0);if(!showLate()&&i===0)showUnread()}
 function show(t,s){modal.innerHTML=bar('<h2>'+t+'</h2>',btn(icon('x')+'닫기','modal.close()','plain'))+s;if(!modal.open)modal.showModal();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)modal.animate([{opacity:0,translate:'0 64px'},{opacity:1,translate:'0 0'}],{duration:380})}
 function list(t,arr){show(t,feed(arr.map(x=>bar(esc(x[0]),'<small>'+esc(x.slice(1).join(' · '))+'</small>','line')).join('')))}
 function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-label="'+head.split('|')[i]+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(!rows.length?'<p>해당 내역이 없습니다.</p>':'')+'</div>'}
@@ -618,10 +651,6 @@ initNotices()
 initPayslips()
 
 function more(i,n){return '<div class="end">'+btn('전체 보기 ('+n+')'+icon('chevron-right'),go(i),'plain')+'</div>'}
-function duration(h){const [a,b]=h.split('–').map(v=>{let [hours,minutes]=v.split(':').map(Number);return hours*60+minutes});let min=(b-a+1440)%1440;return (min>=60?Math.floor(min/60)+'시간':'')+(min%60?min%60+'분':'')||'0시간'}
-function requests(i,home=false){let ot=i==4,arr=db.req.map((r,j)=>[...r,j]).filter(([id,k,d,s,v])=>match(id)&&ot==(k=='연장근로')&&d.startsWith(month)&&(ot||kind=='전체 요청'||k==kind)&&(status=='전체 상태'||v==status))
-return box(ot?'연장근로 승인 요청 내역':'커스텀 요청',bar('<div class="actions">'+(!ot?sel(['전체 요청',...types],kind,'kind=this.value;render()'):'')+sel(['전체 상태','미결재','승인','반려','발급','확인'],status,'status=this.value;render()')+'</div>',datePicker())+table('요청자|'+(ot?'부서 / 직무|요청 일시|연장 근로 시간|사유':'요청 종류|신청일|내용 / 요약')+'|상태 / 결재',arr.slice(0,home?4:undefined).map(([id,k,d,s,v,h,j])=>[esc(person(id)[0]),ot?esc(person(id)[2])+'<br><small>'+esc(person(id)[1])+'</small>':esc(k),fmt(d)+(h?'<span class="times">'+esc(h)+'</span>':''),...(ot?[duration(h)]:[]),esc(s),v=='미결재'&&!emp?'<div class="row">'+[certificateNames.includes(k)?'발급':k=='사유서'?'확인':'승인','반려'].map((x,l)=>btn(x,'decide('+j+',\''+x+'\')',l?'bad':x=='발급'?'issue':x=='확인'?'check':'ok')).join('')+'</div>':esc(v)]))+(home?more(i,arr.length):''),home?'':btn(icon('plus')+'요청 작성','edit('+i+')','primary'),'wide')}
-function approve(j,v){let r=db.req[j];r[4]=v;if(v=='승인'&&r[1]=='휴가계')db.records[3].push([r[0],r[2],'','','연차']);save()} function decide(j,v){if(v==='발급')return issueDetails(j);show(v+' 처리','<p>'+esc(person(db.req[j][0])[0])+' · '+esc(db.req[j][3])+'</p>'+btn(v+' 확정',"approve("+j+",'"+v+"')",'primary'))}
 function missing(){return db.records[2].filter(([i,d,a,b])=>match(i)&&d.startsWith(month)&&!b&&d<day)}
 function employeeHome(current){
  const r=current[0],shift=db.records[1].find(x=>x[0]==employeeId&&x[1]==day),last=db.records[2].find(x=>x[0]==employeeId&&x[1]==day)
@@ -636,59 +665,21 @@ setInterval(()=>{let c=document.getElementById('clock');if(c)c.textContent=new D
 function home(){let team=staff(),m=missing(),current=db.records[2].filter(([i,d,a,b])=>match(i)&&d==day&&!b)
 if(emp)return employeeHome(current)
 return '<div class="grid admin">'+box('오늘의 근무 현황','<div class="stats">'+[0,1,2,4].map(i=>btn('<strong class="'+(i==1?'bad':i==0?'ok':'')+'">'+team.filter(x=>(x[3]===3?0:x[3])===i).length+'</strong><span>'+states[i]+'</span>','list(states['+i+'],staff().filter(x=>(x[3]===3?0:x[3])=='+i+').map(x=>x.slice(0,3)))')).join('')+'</div>'+bar('지금 근무 중','<h2>'+current.length+'명</h2>','end'),btn(icon('settings')+'<span class="sr">설정</span>','page(8)','plain'))+box('출퇴근 누락','<div class="missing">'+datePicker()+btn(icon('refresh-cw')+'데이터 불러오기','render();toast("조회했습니다.")','soft')+feed(m.slice(0,3).map(r=>row(esc(person(r[0])[0]),fmt(r[1]),'edit(2,'+db.records[2].indexOf(r)+')')).join(''))+'</div>'+bar('퇴근 미체크','<b>'+m.length+'건</b>','end'))+notices(true)+box('관리가 필요한 직원',feed(['동일 기기 사용 직원','미합류 직원','퇴사 예정 직원 (1달)','퇴사한 활성 직원','조직 미배정'].map((s,i)=>row(s,'<b class="badge '+(i==2&&match(6)?'attention':'')+'">'+(i==2&&match(6)?1:0)+'</b>',"list('"+s+"',"+(i==2&&match(6)?'[person(6).slice(0,3)]':'[]')+")")).join(''))+'<div class="end">'+btn('직원 관리'+icon('chevron-right'),go(7),'plain')+'</div>')+requests(4,true)+requests(6,true)+'</div>'}
-function punch(){let r=db.records[2].find(x=>x[0]==employeeId&&x[1]==day&&!x[3]),t=new Date().toTimeString().slice(0,5);if(r)r[3]=t;else db.records[2].push([employeeId,day,t,'','']);person(employeeId)[3]=0;save()}
+function punch(){let r=db.records[2].find(x=>x[0]==employeeId&&x[1]==day&&!x[3]),t=new Date().toTimeString().slice(0,5);if(r)r[3]=t;else db.records[2].push([employeeId,day,t,'','']);const late=!r&&isLate([employeeId,day,t]);if(!r||person(employeeId)[3]!==1)person(employeeId)[3]=late?1:0;save();showLate()}
 ﻿/* Shared view selection for the record toolbar and the right navigation. */
 const recordViews={1:'matrix',2:'matrix',3:true}
 const scales={1:'week',2:'month'}
 let focusedDay=day,firstWeekday=1,includeLeave=true,orderBy='기본 순서',lateGrace=0,earlyGrace=0
 function matrixActive(){return (p===1||p===2)&&cal==='matrix'}
-﻿let openSection=0
-function navigationItem(i){
- if(i!==2){
-  const count=i===4?'<b class="badge">'+db.req.filter(r=>match(r[0])&&r[1]==='연장근로'&&r[4]==='미결재').length+'</b>':''
-  return btn(icon(symbols[i])+'<span>'+menus[i]+'</span>'+count,go(i),p===i?'on':'')
- }
- const expanded=openSection===i
- const head='<button type="button" class="section-toggle '+(p===i?'on':'')+'" aria-controls="subviews-'+i+'" aria-expanded="'+expanded+'" onclick="toggleSection('+i+')">'+icon(symbols[i])+'<span>'+menus[i]+'</span>'+icon('chevron-right')+'</button>'
- const options=['달력형','목록형','확장형'].map((label,j)=>{
-  const current=p===i&&recordViews[i]===[true,false,'matrix'][j]
-  return '<button type="button" '+(current?'aria-current="page"':'')+' onclick="switchRecordView('+i+','+j+')">'+label+'</button>'
- }).join('')
- return head+'<div class="subviews" id="subviews-'+i+'" role="group" aria-label="'+menus[i]+' 보기 방식" '+(expanded?'':'hidden')+'>'+options+'</div>'
+﻿function navigationItem(i){
+ const count=i===4?'<b class="badge">'+db.req.filter(r=>match(r[0])&&r[1]==='연장근로'&&r[4]==='미결재').length+'</b>':''
+ return btn(icon(symbols[i])+'<span>'+menus[i]+'</span>'+count,go(i),p===i?'on':'')
 }
-function toggleSection(i){
- const menu=document.querySelector('nav'),mobile=menu.classList.contains('open')
- if(p!==i){
-  page(i)
-  if(mobile)document.querySelector('nav').classList.add('open')
- }else{
-  openSection=openSection===i?0:i
-  menu.querySelector('#subviews-'+i).hidden=openSection!==i
-  menu.querySelector('[aria-controls="subviews-'+i+'"]').setAttribute('aria-expanded',String(openSection===i))
- }
- const parent=document.querySelector('[aria-controls="subviews-'+i+'"]')
- parent.focus({preventScroll:true})
- if(openSection===i){
-  const sub=parent.nextElementSibling,rail=parent.closest('nav')
-  rail.scrollTop+=Math.max(0,sub.getBoundingClientRect().bottom-rail.getBoundingClientRect().bottom+8)
- }
+/* Only leave has two views; schedules and attendance always use the expanded roster. */
+function viewOptions(){
+ return '<div class="record-views">'+['달력형','목록형'].map((label,j)=>btn(label,'switchRecordView('+j+')',cal===!j?'on':'')).join('')+'</div>'
 }
-function viewOptions(i){
- if(i===1)return ''
- const labels=['달력형','목록형','확장형']
- if(i===3)return '<div class="record-views">'+labels.slice(0,2).map((label,j)=>btn(label,'switchRecordView(3,'+j+')',cal===!j?'on':'')).join('')+'</div>'
- const active=[true,false,'matrix'].indexOf(recordViews[i])
- return '<div class="record-views"><select aria-label="'+menus[i]+' 보기 방식" onchange="switchRecordView('+i+',Number(this.value))">'+labels.map((label,j)=>'<option value="'+j+'" '+(j===active?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'
-}
-function switchRecordView(i,index){
- if(i===1)return page(1)
- const value=[true,false,'matrix'][index]
- recordViews[i]=value
- if(i!==p){page(i);return}
- cal=value;openSection=i===3?0:i;listPage=0
- if(!focusedDay.startsWith(month))focusedDay=month===day.slice(0,7)?day:month+'-01'
- render()
-}
+function switchRecordView(j){recordViews[3]=cal=!j;listPage=0;render()}
 const localDate=d=>new Date(d+'T12:00:00')
 function dateStep(d,n){const a=localDate(d);a.setDate(a.getDate()+n);return iso(a)}
 function periodDates(){
@@ -743,9 +734,9 @@ function rosterBlock(x,job,compact){
  return '<span class="mini-duty '+key+'"><span class="'+(warnStart?'warn':'')+'">'+start+'</span><span class="'+(warnEnd?'warn':'')+'">'+end+'</span><small>'+esc(p===1?r[4].replace(' 근무',''):job==='코디네이터'?'코디':job)+'</small></span>'
 }
 function matrixGrid(data,days){
- const compact=scales[p]==='month',map=new Map(),leave=new Map(),planned=new Set(db.records[1].map(recordKey))
+ const compact=scales[p]==='month',map=new Map(),leave=new Map(),away=new Set(db.records[3].filter(r=>!isPartial(r)).map(recordKey)),planned=new Set(db.records[1].map(recordKey))
  for(const x of data.rows){const k=recordKey(x.r);if(!map.has(k))map.set(k,[]);map.get(k).push(x)}
- if(includeLeave&&filterType==='전체 유형')for(const r of db.records[3])leave.set(recordKey(r),r[4])
+ if(includeLeave&&filterType==='전체 유형')for(const r of db.records[3])leave.set(recordKey(r),r)
  let staff=data.staffList.filter(o=>filterPerson==='all'||String(o.id)===filterPerson)
  if(filterType!=='전체 유형')staff=staff.filter(o=>days.some(d=>map.has(o.id+'|'+d)))
  const sortIndex=['이름순','직무순','조직순'].indexOf(orderBy)
@@ -757,12 +748,14 @@ function matrixGrid(data,days){
  const body=staff.map(({id,x})=>{
   let entries=[]
   const cells=days.map(d=>{
-   const k=id+'|'+d,items=map.get(k)||[],off=leave.get(k)
+   const k=id+'|'+d,rest=leave.get(k),off=rest?leaveText(rest):'',items=p===1&&rest&&!isPartial(rest)?[]:map.get(k)||[]
+   const free=p===1&&!items.length&&!off&&!away.has(k)&&db.offs[k]
    entries.push(...items)
-   const missed=p===2&&filterType==='전체 유형'&&planned.has(k)&&!items.length&&d<=day
-   const desc=[x[0],d,off,...items.map(v=>clockRange(v.r)+' '+v.label),missed?'미출근':''].filter(Boolean).join(' · ')
-   let html=off?'<span class="time-off">'+esc(compact?off.replace('오전 반차','오전반차').replace('오후 반차','오후반차'):off)+'</span>':''
+   const missed=p===2&&filterType==='전체 유형'&&planned.has(k)&&!away.has(k)&&!items.length&&d<=day
+   const desc=[x[0],d,off,...items.map(v=>clockRange(v.r)+' '+v.label),missed?'미출근':'',free?'OFF':''].filter(Boolean).join(' · ')
+   let html=off?'<span class="time-off">'+esc(off)+'</span>':''
    html+=items.map(v=>rosterBlock(v,x[1],compact)).join('')
+   if(free)html+='<span class="day-off">OFF</span>'
    if(missed)html+='<span class="absent">×</span>'
    return '<td class="'+(d===day?'present':'')+'"><button type="button" title="'+esc(desc)+'" aria-label="'+esc(desc)+'" onclick="inspectShift('+id+',\''+d+'\')">'+html+'</button></td>'
   }).join('')
@@ -782,7 +775,7 @@ function inspectShift(id,d){
   info+='<section class="shift-section"><h3>'+menus[i]+'</h3>'
   if(!list.length)info+='<small>등록된 내역이 없습니다.</small>'
   for(const {r,j} of list){
-   const text=i===3?r[4]:clockRange(r)+' · '+(i===1?shiftLabel(r[4]):attendanceLabel(r,rows(1)[0]?.r))
+   const text=i===3?leaveText(r)+(r[2]?' · '+hoursText(r[2],r[3]):''):clockRange(r)+' · '+(i===1?shiftLabel(r[4]):attendanceLabel(r,rows(1)[0]?.r))
    info+=bar('<span>'+esc(text)+'</span>',emp?'':btn('수정','edit('+i+','+j+')'))
   }
   info+='</section>'
@@ -798,7 +791,7 @@ function newShift(id,d){
 
 ﻿/* Demo schedule, attendance and leave share staff IDs and work dates. */
 const shiftTimes={'주간':['09:00','18:00'],'중간':['13:00','22:00'],'야간':['22:00','07:00'],'오전 근무':['09:00','13:00'],'오후 근무':['14:00','18:00']}
-const leaveNames=['연차','오전 반차','오후 반차','병가','경조휴가']
+const seedLeaves=['연차','오전 반차','오후 반차','병가','경조휴가']
 const timeMin=t=>Number(t.slice(0,2))*60+Number(t.slice(3))
 const minuteTime=m=>String(Math.floor(((m+1440)%1440)/60)).padStart(2,'0')+':'+String((m+1440)%60).padStart(2,'0')
 const recordKey=r=>r[0]+'|'+r[1]
@@ -820,7 +813,7 @@ function seedRecords(){
    if(date==='2026-12-29'&&shift==='야간')shift='중간'
    if(date==='2026-12-31'&&id>=38&&id<56)shift='중간'
    const code=n*37+id*13
-   if(shift&&code%23===0)leave=leaveNames[(n+id)%5]
+   if(shift&&code%23===0)leave=seedLeaves[(n+id)%5]
    if(id===0&&date.startsWith('2026-12')){
     const num=+date.slice(-2)
     leave=({4:'연차',11:'오전 반차',16:'오후 반차',24:'연차'})[num]||''
@@ -851,6 +844,7 @@ function seedRecords(){
 let filterPerson='all',filterType='전체 유형',listPage=0
 function resetRecords(){filterPerson='all';filterType='전체 유형';listPage=0}
 function attendanceLabel(r,s){
+ if(s)s=expectedShift(s)
  const late=matrixActive()?lateGrace:0,early=matrixActive()?earlyGrace:0
  if(!r[3])return r[1]<day?'퇴근 누락':s&&timeMin(r[2])-timeMin(s[2])>late?'지각':'근무 중'
  if(!s)return '일정 없음'
@@ -876,16 +870,17 @@ function recordData(){
  const rows=all.filter(x=>filterType==='전체 유형'||filterType===x.label).sort((x,y)=>y.r[1].localeCompare(x.r[1])||x.r[0]-y.r[0])
  return {rows,options,staffList}
 }
-const halfDays=rows=>rows.reduce((v,x)=>v+(x.label.includes('반차')?.5:1),0)
+const halfDays=rows=>rows.reduce((v,x)=>v+leaveDays(x.r),0)
 const clockRange=r=>r?r[2]+' – '+(r[3]?(r[3]<r[2]?'익일 ':'')+r[3]:'미기록'):'일정 없음'
 function monthSummary(rows){
  const count=(...labels)=>rows.filter(r=>labels.includes(r.label)).length
  const metrics=p===1?[['근무 일정',rows.length+'건'],['주간',count('주간')+'건'],['중간',count('중간')+'건'],['야간',count('야간')+'건'],['반일 근무',count('오전 근무','오후 근무')+'건']]:
  p===2?[['출근 기록',rows.length+'건'],['지각',count('지각')+'건'],['조퇴',count('조퇴')+'건'],['퇴근 누락',count('퇴근 누락')+'건'],['연장근무',count('연장근무')+'건']]:
- [['휴가 합계',halfDays(rows)+'일'],['연차',count('연차')+'일'],['반차',count('오전 반차','오후 반차')+'건'],['병가',count('병가')+'일'],['경조휴가',count('경조휴가')+'일']]
+ [['휴가 합계',halfDays(rows)+'일'],['연차',count('연차')+'일'],['반차',count('오전반차','오후반차')+'건'],['시차',rows.reduce((v,x)=>v+leaveHours(x.r),0)+'시간'],['경조휴가',count('경조휴가')+'일']]
  return '<div class="month-summary">'+metrics.map(([name,value])=>'<div><small>'+name+'</small><strong>'+value+'</strong></div>').join('')+'</div>'
 }
 function calendarCell(d,a){
+ if(p===3)return btn('<span class="cal-day">'+Number(d.slice(-2))+(d===day?'<small>오늘</small>':'')+'</span><span class="leave-list">'+a.map(x=>'<span><b>'+esc(person(x.r[0])[0])+'</b> '+esc(leaveText(x.r))+'</span>').join('')+'</span>',"daily('"+d+"')",d===day?'on':'')
  const n=Number(d.slice(-2)),personal=emp||filterPerson!=='all'
  let line='',sub='',short='',flag=false
  if(a.length){
@@ -911,7 +906,7 @@ function recordCalendar(rows){
 }
 function recordColumns({r,s,label}){
  const [name,job,org]=person(r[0])
- const info=p===1?[label,clockRange(r)]:p===2?[clockRange(s),clockRange(r),label]:[label,label.includes('반차')?'0.5일':'1일']
+ const info=p===1?[label,clockRange(r)]:p===2?[clockRange(s),clockRange(r),label]:[r[4]==='시차'?'시차 '+hoursText(r[2],r[3]):label,leaveAmount(r)]
  return [r[1],name,org+' · '+job,...info]
 }
 function recordHeaders(){return ['날짜','직원','조직 / 직무',...(p===1?['근무 유형','예정 시간']:p===2?['예정 시간','실제 기록','상태']:['휴가 유형','사용 일수'])]}
@@ -933,12 +928,12 @@ function records(){
  const {rows,options,staffList}=recordData(),size=20,total=Math.max(1,Math.ceil(rows.length/size))
  listPage=Math.max(0,Math.min(listPage,total-1))
  const personPicker=emp?'':'<select aria-label="직원 선택" onchange="filterPerson=this.value;filterType=\'전체 유형\';listPage=0;render()"><option value="all">전체 직원</option>'+staffList.map(({x,id})=>'<option value="'+id+'" '+(String(id)===filterPerson?'selected':'')+'>'+esc(x[0])+'</option>').join('')+'</select>'
- const views=viewOptions(p)
+ const views=viewOptions()
  const controls=bar('<div class="actions">'+(matrixActive()?'':datePicker())+personPicker+sel(options,filterType,'filterType=this.value;listPage=0;render()')+'</div>','<div class="actions">'+views+btn('CSV 다운로드','download()')+'</div>','record-tools')
 ﻿ if(matrixActive()){
   const days=periodDates(),data={rows,options,staffList}
-  const tools=bar(viewOptions(p),'<div class="actions '+(p===1?'roster-tools':'')+'">'+(p===1&&!emp?btn('엑셀 근무표 등록','uploadRoster()')+btn('템플릿 설정','openTemplates()'):'')+btn('CSV 다운로드','download()')+btn(icon('plus')+'추가',"edit("+p+",-1,focusedDay)",'primary')+'</div>','matrix-tools')
-  const filters='<div class="actions matrix-filters">'+(p===1&&!emp?pickBar():personPicker)+sel(options,filterType,'filterType=this.value;render()')+scheduleControls()+'</div>'
+  const tools=bar('','<div class="actions roster-tools">'+(p===1&&!emp?btn('엑셀 근무표 등록','uploadRoster()')+btn('템플릿 설정','openTemplates()'):'')+btn('CSV 다운로드','download()')+btn(icon('plus')+'추가',"edit("+p+",-1,focusedDay)",'primary')+'</div>','matrix-tools')
+  const filters='<div class="actions matrix-filters">'+(emp?'':pickBar())+sel(options,filterType,'filterType=this.value;render()')+scheduleControls()+'</div>'
   return box(menus[p],periodPicker(days)+filters+'<div class="roster-area">'+matrixGrid(data,days)+'</div>',tools,'records expanded')
  }
 
@@ -1119,6 +1114,7 @@ function initWorkforce(){
   })
   db.workforceVersion=1
  }
+ initRequests()
  syncLists()
 }
 
@@ -1126,7 +1122,7 @@ function initWorkforce(){
 const picks={person:new Set,org:new Set,role:new Set}
 const pickNames={person:'직원',org:'팀',role:'직무'}
 const inPick=(x,skip)=>(!picks.org.size||picks.org.has(x[2]))&&(!picks.role.size||picks.role.has(x[1]))
-const inScope=id=>p===1&&!emp?inPick(person(id))&&(!picks.person.size||picks.person.has(String(id))):match(id)
+const inScope=id=>(p===1||p===2)&&!emp?inPick(person(id))&&(!picks.person.size||picks.person.has(String(id))):match(id)
 function pickSummary(kind){
  const s=picks[kind]
  if(!s.size)return pickNames[kind]+' 전체'
@@ -1196,7 +1192,7 @@ function editTemplate(i=-1){
  f.onsubmit=e=>{
   e.preventDefault()
   const v=k=>f.elements[k].value.trim(),code=v('code').toUpperCase(),next={code,name:v('name'),start:v('start'),end:v('end')}
-  const problem=!/^[A-Z0-9가-힣]+$/.test(code)?'템플릿 코드는 띄어쓰기 없이 한글, 영문, 숫자로 입력해 주세요.':offCodes.includes(code)?'‘'+code+'’은 휴무 표시로 쓰는 코드입니다. 다른 코드를 입력해 주세요.':db.templates.some((x,j)=>j!==i&&x.code===code)?'이미 등록된 코드입니다. 다른 코드를 입력해 주세요.':!next.name?'템플릿명을 입력해 주세요.':next.start===next.end?'시작 시간과 종료 시간을 다르게 입력해 주세요.':''
+  const problem=!/^[A-Z0-9가-힣]+$/.test(code)?'템플릿 코드는 띄어쓰기 없이 한글, 영문, 숫자로 입력해 주세요.':[...offCodes,...excelLeave].includes(code)?'‘'+code+'’은 휴무·휴가 표시로 쓰는 코드입니다. 다른 코드를 입력해 주세요.':db.templates.some((x,j)=>j!==i&&x.code===code)?'이미 등록된 코드입니다. 다른 코드를 입력해 주세요.':!next.name?'템플릿명을 입력해 주세요.':next.start===next.end?'시작 시간과 종료 시간을 다르게 입력해 주세요.':''
   if(problem){f.querySelector('[role=alert]').textContent=problem;return}
   if(i<0)db.templates.push(next)
   else{
@@ -1219,18 +1215,26 @@ function editShift(j=-1,d=day,who=employeeId){
  const codes=[...db.templates.map(t=>t.code)]
  if(!codes.includes(now[4]))codes.push(now[4])
  if(!codes.includes('직접 입력'))codes.push('직접 입력')
+ if(!emp)codes.push('OFF')
  show('근무일정 · '+(r?'수정':'등록'),'<form>'+(emp?'':'<label>직원<select name="who">'+db.people.map((x,id)=>'<option value="'+id+'" '+(id===fixed?'selected':'')+'>'+esc(x[0])+' · '+esc(x[2])+'</option>').join('')+'</select></label>')+
- '<label>날짜<input name="date" type="date" required value="'+now[1]+'"></label><label>근무 템플릿<select name="code">'+codes.map(c=>'<option value="'+esc(c)+'" '+(c===now[4]?'selected':'')+'>'+esc(shiftLabel(c))+'</option>').join('')+'</select></label>'+
- '<label>시작 시간<input name="start" type="time" required value="'+now[2]+'"></label><label>종료 시간<input name="end" type="time" required value="'+now[3]+'"></label><div class="bar">'+(r&&!emp?btn('근무 삭제','db.records[1].splice('+j+',1);save()','bad'):'<span></span>')+'<button class="primary">저장</button></div></form>')
+ '<label>날짜<input name="date" type="date" required value="'+now[1]+'"></label><label>근무 템플릿<select name="code">'+codes.map(c=>'<option value="'+esc(c)+'" '+(c===now[4]?'selected':'')+'>'+esc(c==='OFF'?'OFF 휴무':shiftLabel(c))+'</option>').join('')+'</select></label>'+
+ '<label>시작 시간<input name="start" type="time" required value="'+now[2]+'"></label><label>종료 시간<input name="end" type="time" required value="'+now[3]+'"></label><div class="bar">'+(r&&!emp?btn('근무 삭제','removeShift('+j+')','bad'):'<span></span>')+'<button class="primary">저장</button></div></form>')
  const f=modal.querySelector('form').elements
- f.code.onchange=()=>{const t=template(f.code.value);if(t){f.start.value=t.start;f.end.value=t.end}}
+ f.code.onchange=()=>{f.start.disabled=f.end.disabled=f.code.value==='OFF';const t=template(f.code.value);if(t){f.start.value=t.start;f.end.value=t.end}}
  modal.querySelector('form').onsubmit=e=>{
   e.preventDefault()
   const v=[emp?employeeId:Number(f.who.value),f.date.value,f.start.value,f.end.value,f.code.value]
-  if(r)db.records[1][j]=v;else db.records[1].unshift(v)
+  if(v[4]==='OFF'){
+   db.records[1]=db.records[1].filter(x=>x!==r&&recordKey(x)!==recordKey(v));db.offs[recordKey(v)]=1
+  }else{
+   if(r)db.records[1][j]=v;else db.records[1].unshift(v)
+   delete db.offs[recordKey(v)]
+  }
   save()
  }
 }
+
+function removeShift(j){db.offs[recordKey(db.records[1][j])]=1;db.records[1].splice(j,1);save()}
 
 /* Excel helpers. Files are read in this browser and are never uploaded. */
 const cellText=v=>String(v??'').trim()
@@ -1291,7 +1295,7 @@ const errorList=errors=>errors.length?'<section class="upload-errors"><b class="
 
 /* Roster registration */
 const rosterName=x=>db.people.filter(y=>y[0]===x[0]).length>1?x[0]+'('+x[2]+')':x[0]
-const codeSheet=()=>['템플릿 코드',[['템플릿 코드','템플릿명','근무시간'],...db.templates.map(t=>[t.code,t.name,hoursText(t.start,t.end)]),['OFF','휴무','등록된 근무를 지웁니다']],[14,14,24]]
+const codeSheet=()=>['템플릿 코드',[['템플릿 코드','템플릿명','근무시간'],...db.templates.map(t=>[t.code,t.name,hoursText(t.start,t.end)]),['OFF','휴무','휴무로 표시'],['연차','연차','휴가에 함께 등록'],['오전반차','오전반차','14:00 – 18:00 근무'],['오후반차','오후반차','09:00 – 13:00 근무']],[14,14,24]]
 function rosterForm(grid){
  const names=db.people.filter((x,id)=>inScope(id)).map(rosterName)
  if(!grid)return saveExcel('근무표_이름코드_양식.xlsx',[['근무표',[['이름','코드'],...names.map(n=>[n,''])],[18,12]],codeSheet()])
@@ -1311,6 +1315,8 @@ function headDate(v,m){
  if(x=s.match(/^(\d{1,2})[\/.](\d{1,2})(?:\s*\(?[일월화수목금토]\)?)?$/))return makeDate(y,+x[1],+x[2])
  return excelDate(v)
 }
+const known=c=>!!template(c)||offCodes.includes(c)||excelLeave.includes(c)
+const halfShift={오전반차:['14:00','18:00','오후 근무'],오후반차:['09:00','13:00','오전 근무']}
 function planRoster({head,body},{month:m,start,end,weekdays}){
  const nameAt=nameColumn(head),codeAt=head.findIndex(v=>['코드','템플릿코드','근무코드'].includes(headName(v))),grid=codeAt<0
  const errors=[],cells=new Map(),seen=new Map()
@@ -1333,17 +1339,17 @@ function planRoster({head,body},{month:m,start,end,weekdays}){
   if(hit.error){errors.push(line+'행 '+label+' · '+hit.error);continue}
   if(seen.has(hit.id)){errors.push(line+'행 '+label+' · '+seen.get(hit.id)+'행과 이름이 겹칩니다');continue}
   seen.set(hit.id,line)
-  for(const c of codes)if(!template(c)&&!offCodes.includes(c))errors.push(line+'행 '+label+' · 등록되지 않은 코드 ‘'+c+'’')
+  for(const c of codes)if(!known(c))errors.push(line+'행 '+label+' · 등록되지 않은 코드 ‘'+c+'’')
   for(const c of columns){
    const code=cellText(row[c.i]).toUpperCase(),key=hit.id+'|'+c.date
-   if(!code||!template(code)&&!offCodes.includes(code))continue
+   if(!code||!known(code))continue
    if(template(code)&&off.has(key)){leaveSkip++;continue}
-   cells.set(key,{id:hit.id,date:c.date,code:template(code)?code:''})
+   cells.set(key,{id:hit.id,date:c.date,code:offCodes.includes(code)?'':code})
   }
  }
  const have=new Set(db.records[1].map(recordKey)),list=[...cells.values()]
  const count={add:0,change:0,off:0}
- for(const x of list){const old=have.has(x.id+'|'+x.date);if(!x.code)count.off+=old;else count[old?'change':'add']++}
+ for(const x of list){const old=have.has(x.id+'|'+x.date);if(!x.code)count.off+=old||!db.offs[x.id+'|'+x.date];else count[old?'change':'add']++}
  return {grid,errors,list,count,leaveSkip}
 }
 function uploadRoster(){
@@ -1351,7 +1357,7 @@ function uploadRoster(){
  const days=periodDates()
  show('엑셀 근무표 등록','<form class="upload"><section><b>1. 양식 내려받기</b><small>이름은 채워져 있으니 템플릿 코드만 적으면 됩니다.</small><div class="actions">'+btn('이름·코드 양식','rosterForm(false)')+btn('날짜별 코드 양식','rosterForm(true)')+'</div></section>'+
  '<section><b>2. 적용할 날짜</b><div class="pair-form"><label>시작일 <small>이름·코드 양식</small><input type="date" name="start" value="'+days[0]+'"></label><label>종료일 <small>이름·코드 양식</small><input type="date" name="end" value="'+days.at(-1)+'"></label><label class="check full"><input type="checkbox" name="weekdays">주말 제외</label><label class="full">적용 월 <small>날짜별 코드 양식</small><input type="month" name="month" value="'+focusedDay.slice(0,7)+'"></label></div></section>'+
- '<section><b>3. 작성한 파일 올리기</b><input type="file" name="file" aria-label="근무표 엑셀 파일" accept=".xlsx,.xlsm,.xls,.csv"><small>빈칸은 기존 근무를 그대로 두고, OFF는 등록된 근무를 지웁니다.</small></section><div class="upload-result" role="status"></div><button class="primary" disabled>근무표 등록</button></form>')
+ '<section><b>3. 작성한 파일 올리기</b><input type="file" name="file" aria-label="근무표 엑셀 파일" accept=".xlsx,.xlsm,.xls,.csv"><small>OFF, 연차, 오전반차, 오후반차도 코드 칸에 그대로 적을 수 있습니다. 빈칸은 기존 근무를 유지합니다.</small></section><div class="upload-result" role="status"></div><button class="primary" disabled>근무표 등록</button></form>')
  const f=modal.querySelector('form'),e=f.elements,out=f.querySelector('.upload-result'),submit=f.querySelector('.primary')
  let sheet=null,plan=null,turn=0
  function preview(){
@@ -1379,7 +1385,10 @@ function uploadRoster(){
   ev.preventDefault()
   if(!plan)return
   const keys=new Set(plan.list.map(x=>x.id+'|'+x.date))
-  db.records[1]=db.records[1].filter(r=>!keys.has(recordKey(r))).concat(plan.list.filter(x=>x.code).map(x=>{const t=template(x.code);return [x.id,x.date,t.start,t.end,x.code]}))
+  db.records[1]=db.records[1].filter(r=>!keys.has(recordKey(r))).concat(plan.list.flatMap(x=>{const t=template(x.code),h=halfShift[x.code];return t?[[x.id,x.date,t.start,t.end,x.code]]:h?[[x.id,x.date,...h]]:[]}))
+  const rests=plan.list.filter(x=>excelLeave.includes(x.code)&&!template(x.code)),restKeys=new Set(rests.map(x=>x.id+'|'+x.date))
+  db.records[3]=db.records[3].filter(r=>!restKeys.has(recordKey(r))).concat(rests.map(x=>[x.id,x.date,'','',x.code]))
+  for(const x of plan.list)if(x.code)delete db.offs[x.id+'|'+x.date];else db.offs[x.id+'|'+x.date]=1
   focusedDay=plan.list.map(x=>x.date).sort()[0];month=focusedDay.slice(0,7)
   const n=plan.list.length;save();toast('근무표 '+n+'건을 반영했습니다.')
  }
@@ -1469,16 +1478,285 @@ function uploadStaff(){
  }
 }
 
+/* Leave types, lateness reports, overtime requests and their settings. */
+const leaveNames=['연차','오전반차','오후반차','시차','경조휴가'],excelLeave=['연차','오전반차','오후반차']
+const lateType='지각 사유서'
+types.push(lateType)
+const isPartial=r=>/반차|시차/.test(r[4])
+const leaveHours=r=>r[4]==='시차'?(timeMin(r[3])-timeMin(r[2])+1440)%1440/60:0
+const leaveDays=r=>r[4]==='시차'?leaveHours(r)/8:r[4].includes('반차')?.5:1
+const leaveText=r=>r[4]==='시차'?'시차 '+leaveHours(r)+'시간':r[4]
+const leaveAmount=r=>r[4]==='시차'?leaveHours(r)+'시간':leaveDays(r)+'일'
+const minutesText=n=>(n>=60?Math.floor(n/60)+'시간':'')+(n%60?(n>=60?' ':'')+n%60+'분':'')||'0시간'
+const spanMinutes=(a,b)=>(timeMin(b)-timeMin(a)+1440)%1440
+const isDoctor=id=>person(id)[1]==='수의사'
+
+/* A partial leave moves the time at which the employee is expected. */
+function expectedShift(s){
+ const l=db.records[3].find(x=>x[0]===s[0]&&x[1]===s[1]&&isPartial(x))
+ if(!l)return s
+ const length=spanMinutes(s[2],s[3]),v=[...s]
+ if(l[4]==='시차'){
+  const from=spanMinutes(s[2],l[2])
+  if(from===0)v[2]=l[3]
+  else if(from<length&&from+leaveHours(l)*60>=length)v[3]=l[2]
+ }else if(length>=480){
+  if(l[4]==='오전반차')v[2]=plusTime(s[2],300)
+  else v[3]=plusTime(s[2],240)
+ }
+ return v
+}
+function isLate(r){
+ const s=db.records[1].find(x=>x[0]===r[0]&&x[1]===r[1])
+ if(!s||!r[2]||db.records[3].some(x=>x[0]===r[0]&&x[1]===r[1]&&!isPartial(x)))return false
+ return (timeMin(r[2])-timeMin(expectedShift(s)[2])+2160)%1440-720>0
+}
+function initRequests(){
+ db.offs??={}
+ db.otRules??={doctorLimit:300,staffLimit:300,steps:[8,2]}
+ if(db.requestVersion)return
+ for(const r of db.records[3])r[4]=r[4]==='병가'?'연차':r[4].replace(' 반차','반차')
+ const shifts=new Map(db.records[1].map(r=>[recordKey(r),r])),leave=new Set(db.records[3].map(recordKey)),punch=new Map(db.records[2].map(r=>[recordKey(r),r]))
+ ;['2026-12-08','2026-12-15','2026-12-22','2026-12-29','2026-12-31','2027-01-05','2027-01-12'].forEach((d,n)=>{
+  const id=db.people.findIndex((x,i)=>{const s=shifts.get(i+'|'+d);return i>9+n*3&&s&&spanMinutes(s[2],s[3])===540&&!leave.has(i+'|'+d)})
+  if(id<0)return
+  const s=shifts.get(id+'|'+d),from=plusTime(s[3],-60*(1+n%3)),r=punch.get(id+'|'+d)
+  db.records[3].push([id,d,from,s[3],'시차']);leave.add(id+'|'+d)
+  if(r?.[3])r[3]=plusTime(from,3)
+ })
+ for(let n=0;n<92;n++){
+  const d=iso(new Date(2026,10,1+n,12))
+  for(let id=0;id<Math.min(65,db.people.length);id++)if(!shifts.has(id+'|'+d)&&!leave.has(id+'|'+d))db.offs[id+'|'+d]=1
+ }
+ for(const r of db.req){
+  if(r[1]!=='연장근로'||r[6])continue
+  const [start,end]=(r[5]||'18:00–20:00').split('–')
+  r[6]=isDoctor(r[0])?{flow:'doctor',work:{date:r[2],start,end,reason:r[3]}}:{flow:'staff',when:'사후',steps:stepSnapshot(),done:[],work:{date:r[2],start,end,reason:r[3]}}
+ }
+ const stamp=ago(1)+'T18:00:00+09:00'
+ for(const [id,when,brief,ok] of [[4,'사전','연말 정산 자료 정리',1],[5,'사후','퇴근 직전 응급 접수 대응',0],[7,'사전','영상 장비 정기 점검 지원',2]]){
+  if(!db.people[id]||isDoctor(id))continue
+  const steps=stepSnapshot(),done=steps.slice(0,ok).map(s=>({...s,at:stamp}))
+  db.req.push([id,'연장근로',ago(1),brief,done.length>=steps.length?'승인':'미결재','',{flow:'staff',when,steps,done}])
+ }
+ /* Sample history counts as handled, except one report for the first employee and today's records. */
+ db.lateHandled={}
+ const first=db.records[2].filter(r=>r[0]===0&&isLate(r)).map(r=>r[1]).sort().at(-1)
+ for(const r of db.records[2])if(r[1]!==day&&!(r[0]===0&&r[1]===first)&&isLate(r))db.lateHandled[recordKey(r)]=1
+ db.requestVersion=1
+}
+function stepSnapshot(){return db.otRules.steps.filter(id=>db.people[id]).map(id=>({id,name:person(id)[0]}))}
+
+/* Lateness: the reminder returns until a report exists for every late day. */
+let openingLate=false
+const hasReport=(id,d)=>db.req.some(r=>r[0]===id&&r[1]===lateType&&r[6]?.date===d&&r[4]!=='반려')
+const lateDue=id=>db.records[2].filter(r=>r[0]===id&&!db.lateHandled[recordKey(r)]&&!hasReport(id,r[1])&&isLate(r)).sort((a,b)=>a[1].localeCompare(b[1]))
+function showLate(){
+ if(!emp||openingLate||modal.open||!app.querySelector('header'))return false
+ const due=lateDue(employeeId)
+ if(!due.length)return false
+ const r=due[0],s=expectedShift(db.records[1].find(x=>x[0]===r[0]&&x[1]===r[1])),n=(timeMin(r[2])-timeMin(s[2])+1440)%1440
+ show('지각 사유서를 작성해 주세요','<section class="late-notice"><p><b>'+esc(person(employeeId)[0])+'</b> 님, '+fmt(r[1])+' 출근이 근무일정보다 '+minutesText(n)+' 늦었습니다.</p><dl class="issue-info"><dt>근무일정</dt><dd>'+r[1]+' '+s[2]+'</dd><dt>출근 시각</dt><dd class="bad">'+r[1]+' '+r[2]+'</dd></dl><small>'+(due.length>1?'작성할 사유서가 '+due.length+'건 있습니다. ':'')+'작성을 마칠 때까지 이 알림이 다시 표시됩니다.</small></section><div class="actions dialog-end">'+btn('사유서 작성',"writeLate('"+r[1]+"')",'primary')+'</div>')
+ return true
+}
+setInterval(showLate,60000)
+function writeLate(d){
+ modal.close();openingLate=true;page(6);openingLate=false
+ lateForm(employeeId,d)
+}
+function lateForm(id=emp?employeeId:0,d=''){
+ const due=lateDue(id)
+ d||=due[0]?.[1]||day
+ const at=x=>{const r=db.records[2].find(r=>r[0]===id&&r[1]===x);return r?x+'T'+r[2]:''}
+ show(lateType+' 작성','<form class="pair-form"><label class="full">직원명'+(emp?'<input value="'+esc(person(id)[0])+'" readonly>':peopleSelect('who',id))+'</label><label>지각날짜<input type="date" name="date" required max="'+day+'" value="'+d+'"></label><label>출근일시<input type="datetime-local" name="at" required value="'+at(d)+'"></label><label class="full">사전보고여부<select name="told" required><option value="">선택해 주세요</option><option>사전보고함</option><option>사전보고하지 않음</option></select></label><label class="full">구체적인 사유<textarea name="reason" required maxlength="1000"></textarea></label><p class="bad full" role="alert"></p><button class="primary full">제출</button></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ if(f.who)f.who.onchange=()=>lateForm(Number(f.who.value))
+ f.date.onchange=()=>{f.at.value=at(f.date.value)}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const reason=f.reason.value.trim(),error=!reason?'구체적인 사유를 입력해 주세요.':hasReport(id,f.date.value)?'이 날짜의 사유서가 이미 제출되어 있습니다.':''
+  if(error){form.querySelector('[role=alert]').textContent=error;return}
+  db.req.unshift([id,lateType,day,reason,'미결재','',{date:f.date.value,at:f.at.value,told:f.told.value}])
+  month=day.slice(0,7);save();toast('지각 사유서를 제출했습니다.');showLate()
+ }
+}
+const peopleSelect=(name,id)=>'<select name="'+name+'">'+db.people.map((x,i)=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+esc(x[0])+' · '+esc(x[2])+' · '+esc(x[5]||x[1])+'</option>').join('')+'</select>'
+function watchType(){
+ const selects=[...modal.querySelectorAll('select')],type=selects.at(-1)
+ type.onchange=()=>{
+  const id=emp?employeeId:selects[0].selectedIndex
+  if(type.value===lateType)lateForm(id)
+  if(type.value==='휴가계')editLeave(-1,day,true,id)
+ }
+}
+
+/* Leave: employees send a request, administrators register directly. */
+function editLeave(j=-1,d=day,request=emp,id=emp?employeeId:filterPerson==='all'?0:Number(filterPerson)){
+ const r=db.records[3][j]
+ if(r)id=r[0]
+ const now=r||[id,d,'','','연차'],list=leaveNames.includes(now[4])?leaveNames:[...leaveNames,now[4]]
+ show(request?'휴가 신청':'휴가 · '+(r?'수정':'등록'),'<form class="pair-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+'<label>날짜<input type="date" name="date" required value="'+now[1]+'"></label><label>휴가 유형<select name="type">'+list.map(x=>'<option '+(x===now[4]?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'+
+ '<label data-hour>시작 시각<input type="time" name="start" value="'+(now[2]||'09:00')+'"></label><label data-hour>사용 시간<select name="hours">'+[1,2,3,4,5,6,7].map(n=>'<option value="'+n+'" '+(n===leaveHours(now)?'selected':'')+'>'+n+'시간</option>').join('')+'</select></label><small class="full" data-hour role="status"></small>'+
+ (request?'<label class="full">사유<textarea name="reason" required maxlength="500"></textarea></label>':'')+'<div class="bar full">'+(r?btn('휴가 삭제','db.records[3].splice('+j+',1);save()','bad'):'<span></span>')+'<button class="primary">'+(request?'신청':'저장')+'</button></div></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ const sync=()=>{
+  const hour=f.type.value==='시차'
+  for(const el of form.querySelectorAll('[data-hour]'))el.hidden=!hour
+  f.start.required=hour
+  if(hour&&f.start.value)form.querySelector('small[data-hour]').textContent=hoursText(f.start.value,plusTime(f.start.value,60*f.hours.value))+' · 연차 '+f.hours.value/8+'일 사용 (8시간을 1일로 계산)'
+ }
+ f.type.onchange=f.start.oninput=f.hours.onchange=sync;sync()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const hour=f.type.value==='시차',who=emp?employeeId:Number(f.who.value),a=hour?f.start.value:'',b=hour?plusTime(a,60*f.hours.value):''
+  if(request){
+   const reason=f.reason.value.trim()
+   if(!reason){f.reason.value='';form.reportValidity();return}
+   db.req.unshift([who,'휴가계',f.date.value,reason,'미결재','',{leave:f.type.value,start:a,end:b}])
+  }else{
+   const v=[who,f.date.value,a,b,f.type.value]
+   if(r)db.records[3][j]=v;else db.records[3].unshift(v)
+  }
+  save()
+ }
+}
+
+/* Overtime. Doctors: one form, one hour deducted. Others: staged approval, then the actual work. */
+function otMinutes(r){
+ const w=r[6]?.work
+ return w?Math.max(0,spanMinutes(w.start,w.end)-(r[6].flow==='doctor'?60:0)):null
+}
+const workFields=(limit,date)=>'<label class="full">날짜<input type="date" name="date" required value="'+date+'"></label><label>시작시간<input type="time" name="start" required value="18:00"></label><label>종료시간<input type="time" name="end" required value="20:00"></label><output class="full ot-total"></output><label class="full">상세 사유<textarea name="reason" required maxlength="'+limit+'"></textarea><small class="count"></small></label><p class="bad full" role="alert"></p>'
+function bindWork(form,cut,limit,submit){
+ const f=form.elements,minutes=()=>f.start.value&&f.end.value?Math.max(0,spanMinutes(f.start.value,f.end.value)-cut):0
+ const sync=()=>{
+  form.querySelector('.ot-total').innerHTML='<span>연장시간'+(cut?' <small>1시간 공제 후</small>':'')+'</span><b>'+minutesText(minutes())+'</b>'
+  form.querySelector('.count').textContent=f.reason.value.length+' / '+limit+'자'
+ }
+ f.start.oninput=f.end.oninput=f.reason.oninput=sync;sync()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const reason=f.reason.value.trim(),error=!minutes()?(cut?'1시간을 공제하면 남는 연장시간이 없습니다. 시작시간과 종료시간을 확인해 주세요.':'시작시간과 종료시간을 다르게 입력해 주세요.'):!reason?'상세 사유를 입력해 주세요.':reason.length>limit?'상세 사유는 '+limit+'자까지 입력할 수 있습니다.':''
+  if(error){form.querySelector('[role=alert]').textContent=error;return}
+  submit({date:f.date.value,start:f.start.value,end:f.end.value,reason})
+ }
+}
+function otForm(id=emp?employeeId:0){
+ const doctor=isDoctor(id),steps=stepSnapshot()
+ show('연장근로 요청','<form class="pair-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+(doctor?workFields(db.otRules.doctorLimit,day):
+ '<fieldset class="full"><legend>승인 요청 구분</legend><label class="check"><input type="radio" name="when" value="사전" checked>사전 승인 요청</label><label class="check"><input type="radio" name="when" value="사후">사후 승인 요청</label></fieldset><label class="full">간단한 사유<input name="brief" required maxlength="100"></label><div class="full"><b>승인 순서</b><p class="step-line">'+steps.map((s,i)=>(i+1)+'단계 '+esc(s.name)).join(' → ')+'</p><small>연장근로가 끝나면 요청 목록의 ‘추가 작성’에서 실제 근무 시간을 입력합니다.</small></div>')+'<button class="primary full">요청</button></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ if(f.who)f.who.onchange=()=>otForm(Number(f.who.value))
+ if(doctor)bindWork(form,60,db.otRules.doctorLimit,work=>{
+  db.req.unshift([id,'연장근로',work.date,work.reason,'미결재',work.start+'–'+work.end,{flow:'doctor',work}]);save()
+ })
+ else form.onsubmit=e=>{
+  e.preventDefault()
+  const brief=f.brief.value.trim()
+  if(!brief){f.brief.value='';form.reportValidity();return}
+  db.req.unshift([id,'연장근로',day,brief,'미결재','',{flow:'staff',when:f.when.value,steps,done:[]}]);save()
+ }
+}
+const canReport=r=>r[6]?.flow==='staff'&&!r[6].work&&['미결재','승인'].includes(r[4])
+function otReport(j){
+ const r=db.req[j],limit=db.otRules.staffLimit
+ if(!canReport(r))return
+ show('연장근로 추가 작성','<p>'+esc(r[3])+'</p><form class="pair-form">'+workFields(limit,day)+'<div class="bar full">'+(r[6].when==='사전'?btn('연장근무 안 함','otSkip('+j+')'):'<span></span>')+'<button class="primary">작성 완료</button></div></form>')
+ bindWork(modal.querySelector('form'),0,limit,work=>{r[6].work=work;r[5]=work.start+'–'+work.end;save();toast('연장근로 내용을 저장했습니다.')})
+}
+function otSkip(j){
+ show('연장근무 안 함','<p>'+esc(db.req[j][3])+'</p><p>연장근무를 하지 않은 것으로 기록하고 이 요청을 종료할까요?</p><div class="actions dialog-end">'+btn('돌아가기','otReport('+j+')')+btn('요청 종료','otClose('+j+')','primary')+'</div>')
+}
+function otClose(j){const r=db.req[j];if(!canReport(r)||r[6].when!=='사전')return;r[4]='종료';r[6].skipped=new Date().toISOString();save();toast('연장근무 안 함으로 종료했습니다.')}
+
+/* Request list, detail and decisions */
+const nextStep=r=>r[6]?.flow==='staff'&&r[4]==='미결재'?r[6].steps[r[6].done.length]:null
+function requestNote(r){
+ const x=r[6]
+ if(!x)return ''
+ if(r[1]===lateType)return '지각 '+fmt(x.date)+' · 출근 '+x.at.slice(11)+' · '+x.told
+ if(x.leave)return x.leave==='시차'?leaveText([0,0,x.start,x.end,x.leave])+' ('+hoursText(x.start,x.end)+')':x.leave
+ return x.flow==='staff'?x.when+' 승인 요청'+(x.skipped?' · 연장근무 안 함':''):''
+}
+function requestState(r,j){
+ const next=nextStep(r)
+ let html=''
+ if(r[4]==='미결재'&&!emp)html='<div class="row">'+[certificateNames.includes(r[1])?'발급':r[1].includes('사유서')?'확인':'승인','반려'].map((x,i)=>btn(x,'decide('+j+",'"+x+"')",i?'bad':x==='발급'?'issue':x==='확인'?'check':'ok')).join('')+'</div>'
+ else html=esc(r[4]==='종료'?'안 함 · 종료':r[4])
+ if(next)html+='<small class="state-note">'+(r[6].done.length+1)+'/'+r[6].steps.length+'단계 '+esc(next.name)+'</small>'
+ if(canReport(r)&&(emp||r[4]==='승인'))html+=emp?'<div class="row state-note">'+btn('추가 작성','otReport('+j+')')+'</div>':'<small class="state-note">추가 작성 전</small>'
+ return html
+}
+function requests(i,home=false){
+ const ot=i===4
+ const arr=db.req.map((r,j)=>({r,j})).filter(({r})=>match(r[0])&&ot===(r[1]==='연장근로')&&r[2].startsWith(month)&&(ot||kind==='전체 요청'||r[1]===kind)&&(status==='전체 상태'||r[4]===status))
+ const rows=arr.slice(0,home?4:undefined).map(({r,j})=>{
+  const x=person(r[0]),note=requestNote(r),w=r[6]?.work,n=ot?otMinutes(r):0
+  const reason='<button type="button" class="reason" onclick="requestDetail('+j+')"><span>'+esc(w?.reason||r[3])+'</span>'+(note?'<small>'+esc(note)+'</small>':'')+'</button>'
+  return [esc(x[0]),ot?esc(x[2])+'<br><small>'+esc(x[1])+'</small>':esc(r[1]),fmt(w?.date||r[2])+(w?'<span class="times">'+hoursText(w.start,w.end)+'</span>'+(ot?'<small class="ot-mini">연장 '+minutesText(n)+'</small>':''):''),...(ot?[n===null?'<small>'+(r[4]==='종료'?'—':'작성 전')+'</small>':minutesText(n)]:[]),reason,requestState(r,j)]
+ })
+ const tools=home?'':'<div class="actions">'+(ot&&!emp?btn('승인·글자 수 설정','openRequestRules()'):'')+btn(icon('plus')+'요청 작성','edit('+i+')','primary')+'</div>'
+ return box(ot?'연장근로 승인 요청 내역':'커스텀 요청',bar('<div class="actions">'+(ot?'':sel(['전체 요청',...types],kind,'kind=this.value;render()'))+sel(['전체 상태','미결재','승인','반려','발급','확인','종료'],status,'status=this.value;render()')+'</div>',datePicker())+table('요청자|'+(ot?'부서 / 직무|요청 일시|연장 근로 시간|사유':'요청 종류|신청일|내용 / 요약')+'|상태 / 결재',rows)+(home?more(i,arr.length):''),tools,'wide')
+}
+function requestDetail(j){
+ const r=db.req[j],x=r[6]||{},who=person(r[0]),info=[['요청자',who[0]],['조직 · 직무',who[2]+' · '+who[1]]]
+ if(r[1]===lateType)info.push(['지각날짜',x.date],['출근일시',x.at.replace('T',' ')],['사전보고여부',x.told],['구체적인 사유',r[3]])
+ else if(r[1]==='연장근로'){
+  if(x.flow==='staff')info.push(['요청 구분',x.when+' 승인 요청'],['간단한 사유',r[3]])
+  if(x.work)info.push(['날짜',x.work.date],['근무 시간',hoursText(x.work.start,x.work.end)],['연장시간',minutesText(otMinutes(r))+(x.flow==='doctor'?' (1시간 공제)':'')],['상세 사유',x.work.reason])
+  else info.push(['근무 결과',x.skipped?'연장근무 안 함':'추가 작성 전'])
+ }else info.push([x.leave?'휴가일':'신청일',r[2]],...(x.leave?[['휴가 유형',requestNote(r)]]:[]),['내용',r[3]])
+ info.push(['상태',r[4]])
+ const steps=x.steps?'<section class="step-list"><h3>승인 단계</h3>'+x.steps.map((s,i)=>bar('<span>'+(i+1)+'단계 · '+esc(s.name)+'</span>','<small>'+(x.done[i]?'승인 · '+esc(displayTime(x.done[i].at)):r[4]==='반려'&&i===x.done.length?'반려':r[4]==='미결재'&&i===x.done.length?'승인 대기':'—')+'</small>','line')).join('')+'</section>':''
+ show(r[1]+' 상세','<dl class="issue-info">'+info.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+steps+(emp&&canReport(r)?'<div class="actions dialog-end">'+btn('추가 작성','otReport('+j+')','primary')+'</div>':''))
+}
+function decide(j,v){
+ if(v==='발급')return issueDetails(j)
+ const r=db.req[j],next=nextStep(r)
+ show(v+' 처리','<p>'+esc(person(r[0])[0])+' · '+esc(r[3])+'</p>'+(next?'<p>'+(r[6].done.length+1)+'단계 승인권자 <b>'+esc(next.name)+'</b>의 '+v+'으로 기록합니다.</p>':'')+btn(v+' 확정','approve('+j+",'"+v+"')",'primary'))
+}
+function approve(j,v){
+ const r=db.req[j],x=r[6],next=nextStep(r)
+ if(next&&v==='승인'){
+  x.done.push({...next,at:new Date().toISOString()})
+  if(x.done.length<x.steps.length){save();toast((x.done.length)+'단계 승인했습니다. 다음은 '+x.steps[x.done.length].name+' 님입니다.');return}
+ }
+ r[4]=v
+ if(v==='승인'&&r[1]==='휴가계')db.records[3].push([r[0],r[2],x?.start||'',x?.end||'',x?.leave||'연차'])
+ save()
+}
+
+/* Administrator settings: 회사설정 > 요청 and 관리 > 승인 규칙 */
+function openRequestRules(){page(8);cat='요청';render()}
+let draftSteps=null
+function requestRules(){
+ draftSteps=[...db.otRules.steps]
+ const limit=(name,key)=>'<label class="rule-row"><span><b>'+name+' 상세 사유 글자 수 (자)</b><small>10자부터 5,000자까지 정할 수 있습니다.</small></span><input type="number" name="'+key+'" min="10" max="5000" step="1" required value="'+db.otRules[key]+'"></label>'
+ return box(menus[p],categoryTabs()+'<form class="rules" onsubmit="saveRules(event)"><section><h2>연장근로 글자 수 제한</h2>'+limit('수의사','doctorLimit')+limit('수의사 외 직원','staffLimit')+'</section><section><h2>연장근로 승인 단계</h2><small>수의사 외 직원의 요청은 위에서부터 차례로 승인합니다. 이미 접수된 요청은 접수 당시 단계를 따릅니다.</small><div class="step-edit">'+stepRows()+'</div>'+btn(icon('plus')+'단계 추가','changeSteps(-1)')+'</section><button class="primary">저장</button></form>')
+}
+const stepRows=()=>draftSteps.map((id,i)=>'<div class="rule-row"><b>'+(i+1)+'단계</b>'+peopleSelect('step',id).replace('<select','<select aria-label="'+(i+1)+'단계 승인권자" onchange="draftSteps['+i+']=Number(this.value)"')+(draftSteps.length>1?btn('삭제','changeSteps('+i+')','bad'):'')+'</div>').join('')
+function changeSteps(i){
+ if(i<0)draftSteps.push(db.people.findIndex((x,id)=>!draftSteps.includes(id)));else draftSteps.splice(i,1)
+ document.querySelector('.step-edit').innerHTML=stepRows()
+}
+function saveRules(e){
+ e.preventDefault()
+ if(new Set(draftSteps).size!==draftSteps.length){toast('같은 승인권자가 두 단계에 있습니다. 한 단계를 바꿔 주세요.');return}
+ const f=e.target.elements
+ db.otRules={doctorLimit:f.doctorLimit.valueAsNumber,staffLimit:f.staffLimit.valueAsNumber,steps:[...draftSteps]};save()
+}
+
 function key(){return p<9?menus[p]+cat:menus[p]}
-function extras(){if(p===8&&cat==='증명서 발급')return certSettings();if(p===8&&cat==='근무일정'||p===7&&cat==='근무일정 템플릿')return templatePage();if(p===7&&cat==='직원')return staffPage();let employees=p==7&&cat=='직원',arr=employees?db.people:db.etc[key()]||[],report=p==12
+function extras(){if(p===8&&cat==='증명서 발급')return certSettings();if(p===8&&cat==='근무일정'||p===7&&cat==='근무일정 템플릿')return templatePage();if(p===8&&cat==='요청'||p===7&&cat==='승인 규칙')return requestRules();if(p===7&&cat==='직원')return staffPage();let employees=p==7&&cat=='직원',arr=employees?db.people:db.etc[key()]||[],report=p==12
 return box(menus[p],(p==7||p==8?'<div class="actions">'+(p==7?groups:settings).map(x=>btn(x,"cat='"+x+"';render()",cat==x?'on':'plain')).join('')+'</div><hr>':'')+(report?datePicker()+table('직원|근무일정|출근 기록|휴가',staff().map(x=>[esc(x[0]),...[1,2,3].map(i=>db.records[i].filter(r=>person(r[0])==x&&r[1].startsWith(month)).length)])):'')+table(employees?'이름|직무|조직|관리':'항목|내용|관리',arr.map((x,j)=>[...x.slice(0,employees?3:2).map(esc),btn('수정','edit('+p+','+j+')')])),btn(icon('plus')+'추가','edit('+p+')','primary'))}
-function edit(i,j=-1,d=day){if(i===1)return editShift(j,d);if(i===9||i===7&&cat==='직원')return editStaff(j);let staffEdit=i==7&&cat=='직원',record=i<=3,request=i==4||i==6||emp&&i==3,arr=i==5?db.notes:request?db.req:record?db.records[i]:staffEdit?db.people:i==9?db.people:(db.etc[key()]??=[]),r=arr[j]||[],fields=[],add=(name,v='',type='text')=>fields.push('<label>'+name+(Array.isArray(type)?'<select name=f>'+type.map((s,k)=>'<option '+(s==v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>':type=='area'?'<textarea name=f required>'+esc(v)+'</textarea>':'<input name=f required type="'+type+'" value="'+esc(v)+'">')+'</label>')
+function edit(i,j=-1,d=day){if(i===1)return editShift(j,d);if(i===3)return editLeave(j,d);if(i===4)return otForm();if(i===9||i===7&&cat==='직원')return editStaff(j);let staffEdit=i==7&&cat=='직원',record=i<=3,request=i==4||i==6||emp&&i==3,arr=i==5?db.notes:request?db.req:record?db.records[i]:staffEdit?db.people:i==9?db.people:(db.etc[key()]??=[]),r=arr[j]||[],fields=[],add=(name,v='',type='text')=>fields.push('<label>'+name+(Array.isArray(type)?'<select name=f>'+type.map((s,k)=>'<option '+(s==v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>':type=='area'?'<textarea name=f required>'+esc(v)+'</textarea>':'<input name=f required type="'+type+'" value="'+esc(v)+'">')+'</label>')
 if((record||request)&&!emp)add('직원',person(r[0]??(record&&filterPerson!=='all'?+filterPerson:0))[0],db.people.map(x=>x[0]))
 if(i==5){add('제목',r[0]);add('내용',r[2],'area')}
 else if(record||request){if(i==6)add('요청 종류','',types);add('날짜',r[1]||d,'date');if(i!=3&&i!=6){add('시작 시간',r[2]||(i==4?'18:00':'09:00'),'time');add('종료 시간',r[3]||(i==4?'20:00':'18:00'),'time')}if(i!=2)add(request?'사유':i==3?'휴가 유형':'근무 유형',r[4]||(request?'':i==3?'연차':'주간'))}
 else if(staffEdit||i==9){add('이름',r[0]);add('직무',r[1],roles.slice(1));add('조직',r[2],orgs.slice(1))}
 else{add('항목',r[0]);add('내용',r[1],'area')}
 show(menus[i]+' · '+(j<0?'등록':'수정'),'<form>'+fields.join('')+'<button class="primary">저장</button></form>')
+if(i===6)watchType()
 modal.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target).getAll('f'),id=(record||request)&&!emp?e.target.querySelector('select').selectedIndex:employeeId;if((record||request)&&!emp)f.shift()
 let k=i==6?f.shift():i==3?'휴가계':'연장근로',v=i==5?newNotice(f[0],f[1],arr[j]):request?[id,k,f[0],f.at(-1),'미결재',i==4?f[1]+'–'+f[2]:'']:record?[id,f[0],i==3?'':f[1],i==3?'':f[2],i==3?f[1]:f[3]||'']:staffEdit||i==9?[...f,r[3]??2]:f
 if(j<0){if(staffEdit)arr.push(v);else arr.unshift(v)}else arr[j]=v;save()}}
@@ -1508,7 +1786,7 @@ function updateFilter(field,value){resetRecords();
 function render(){
  syncLists()
  const side=theme!=='E'
- const filters=!emp&&p!==1&&(p<=6||p===10)?'<div class="'+(side?'nav-filters':'actions')+'"><span>총 직원 <b>'+staff().length+'명</b></span>'+
+ const filters=!emp&&p!==1&&p!==2&&(p<=6||p===10)?'<div class="'+(side?'nav-filters':'actions')+'"><span>총 직원 <b>'+staff().length+'명</b></span>'+
  sel(roles,role,"updateFilter('role',this.value)")+
  sel(orgs,org,"updateFilter('org',this.value)")+'</div>':''
  const inlineDate=theme!=='E'&&p===0, dateText='2026년 12월 30일(수)';document.body.className=theme;let tools=btn(icon('refresh-cw')+'새로고침','location.reload()','plain')+btn(icon('circle-help')+'도움말',`show('도움말','<p>직원 모드에서 요청을 등록하고 관리자 모드에서 결재할 수 있습니다.</p><p>예시 데이터는 현재 브라우저에만 저장됩니다. 실제 개인정보를 입력하지 마세요.</p>')`,'plain')+btn(icon('settings')+'설정',emp?'edit(9,emp?employeeId:0)':go(8),'plain')+btn(icon('log-out')+'로그아웃','logout()','plain')
