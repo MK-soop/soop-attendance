@@ -535,6 +535,37 @@ dialog:has(.notice-form),dialog:has(.notice-photo){width:min(640px,94vw)}
 .photo-add:hover{background:var(--soft)}.photo-add:has(:focus-visible){outline:2px solid #555}
 .notice-detail:has(.notice-photo) p{max-height:none}
 @media(max-width:755px){.matrix-filters:has(.pick)>select.company-pick{grid-column:1/-1}}
+
+/* Leave kinds, approval lines and the request type builder */
+.leave-list>.lv-day,.lv.lv-day,.roster .time-off.lv-day{background:#dcebf7;color:#1b5682}
+.leave-list>.lv-half,.lv.lv-half,.roster .time-off.lv-half{background:#f9d9c3;color:#7a3406}
+.leave-list>.lv-hour,.lv.lv-hour,.roster .time-off.lv-hour{background:#d3eee8;color:#0f5e54}
+.leave-list>.lv-etc,.lv.lv-etc,.roster .time-off.lv-etc{background:#e4e4e4;color:#2b2b2b}
+.lv{justify-self:start;padding:0 8px;border-radius:4px}
+.record-calendar button.on .leave-list>.lv-day{background:#dcebf7}.record-calendar button.on .leave-list>.lv-half{background:#f9d9c3}.record-calendar button.on .leave-list>.lv-hour{background:#d3eee8}.record-calendar button.on .leave-list>.lv-etc{background:#e4e4e4}
+.roster .office{--fill:#e6eefb;--mark:#8fb0e6}
+.role-flow{margin-top:24px}.role-flow .rule-row{padding:8px 0;border:0}.role-flow+.role-flow{border-top:1px solid var(--line);padding-top:24px}
+.step-edit .rule-row{padding:8px 0;border:0}.step-add,.field-add{margin-top:8px}
+.type-settings{width:min(100%,960px);margin:0 auto;display:grid;gap:16px}.type-settings td{height:64px}
+.type-form{display:grid;gap:24px;margin-top:16px}.type-form label{margin:0}.type-form>section{border-top:1px solid var(--line);padding-top:24px}.type-form p{margin:0}.type-form p:empty{display:none}
+.type-form input:not([type=checkbox]),.type-form select,.type-form textarea{width:100%}.type-form .rule-row select{width:auto}
+.field-edit{display:grid;gap:16px;margin-top:16px}
+.field-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.field-card legend{float:left;grid-column:1/-1;margin:0;font-weight:700}.field-card .full{grid-column:1/-1}.field-card .actions button{min-height:40px;padding:0 12px}
+dialog:has(.type-form),dialog:has(.custom-form){width:min(640px,94vw)}
+.custom-field{gap:8px}.custom-field>small{flex-basis:100%}.type-desc{color:var(--sub);white-space:pre-wrap}
+.custom-form .check input{width:16px}.people-field{width:100%}.people-field .pick-list{max-height:200px;margin-top:8px}
+.period-field{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%}
+.plan-count{font-weight:700}.events small .mine{color:var(--ink)}
+@media(max-width:480px){.field-card{grid-template-columns:1fr}.type-form .field-card .bar{gap:16px}}
+
+/* Payslips */
+dialog:has(.pay-detail),dialog:has(.pay-form){width:min(640px,94vw)}
+.pay-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.pay-part{margin-top:16px;min-width:0}
+.pay-part .line{min-height:40px;font-size:14px;font-weight:400}.pay-detail .pay-part .line:last-child{font-size:14px;font-weight:400}.pay-detail .pay-part .sum{border-top:1px solid var(--ink);box-shadow:none}
+.pay-detail>.net{margin-top:16px;border-top:1px solid var(--line)}.unread{color:#b02324}.pay-read{color:var(--sub)}.pay-warning{margin:0;color:#b02324}
+@media(max-width:480px){.pay-parts{grid-template-columns:1fr;gap:16px}}
+@media(max-width:480px){.step-edit .rule-row{gap:8px}.step-edit .rule-row>b{width:40px}.step-edit .rule-row .bad{padding:0 8px;flex:none}.rules,.role-flow,.step-edit,.rules>section{min-width:0}.rules{grid-template-columns:minmax(0,1fr)}}
 </style><div id="app"></div><dialog id="modal"></dialog><div id="toast" role=status></div>
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var XLSX={};function make_xlsx_lib(e){e.version="0.20.3";var r=1200,t=1252;var a;var n=[874,932,936,949,950,1250,1251,1252,1253,1254,1255,1256,1257,1258,1e4];var i={0:1252,1:65001,2:65001,77:1e4,128:932,129:949,130:1361,134:936,136:950,161:1253,162:1254,163:1258,177:1255,178:1256,186:1257,204:1251,222:874,238:1250,255:1252,69:6969};var s=function(e){if(n.indexOf(e)==-1)return;t=i[0]=e};function f(){s(1252)}var l=function(e){r=e;s(e)};function o(){l(1200);f()}function c(e){var r=[];for(var t=0,a=e.length;t<a;++t)r[t]=e.charCodeAt(t);return r}function u(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t)+(e.charCodeAt(2*t+1)<<8));return r.join("")}function h(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e[2*t]+(e[2*t+1]<<8));return r.join("")}function d(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t+1)+(e.charCodeAt(2*t)<<8));return r.join("")}var v=function(e){var r=e.charCodeAt(0),t=e.charCodeAt(1);if(r==255&&t==254)return u(e.slice(2));if(r==254&&t==255)return d(e.slice(2));if(r==65279)return e.slice(1);return e};var p=function fT(e){return String.fromCharCode(e)};var m=function lT(e){return String.fromCharCode(e)};function b(e){a=e;l=function(e){r=e;s(e)};v=function(e){if(e.charCodeAt(0)===255&&e.charCodeAt(1)===254){return a.utils.decode(1200,c(e.slice(2)))}return e};p=function n(e){if(r===1200)return String.fromCharCode(e);return a.utils.decode(r,[e&255,e>>8])[0]};m=function i(e){return a.utils.decode(t,[e])[0]};ma()}var g=null;var w=true;var k="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";function T(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);i=t>>2;a=e.charCodeAt(o++);s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function y(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);if(t>255)t=95;i=t>>2;a=e.charCodeAt(o++);if(a>255)a=95;s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);if(n>255)n=95;f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function E(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e[o++];i=t>>2;a=e[o++];s=(t&3)<<4|a>>4;n=e[o++];f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function _(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;if(e.slice(0,5)=="data:"){var o=e.slice(0,1024).indexOf(";base64,");if(o>-1)e=e.slice(o+8)}e=e.replace(/[^\w\+\/\=]/g,"");for(var o=0;o<e.length;){i=k.indexOf(e.charAt(o++));s=k.indexOf(e.charAt(o++));t=i<<2|s>>4;r+=String.fromCharCode(t);f=k.indexOf(e.charAt(o++));a=(s&15)<<4|f>>2;if(f!==64){r+=String.fromCharCode(a)}l=k.indexOf(e.charAt(o++));n=(f&3)<<6|l;if(l!==64){r+=String.fromCharCode(n)}}return r}var S=function(){return typeof Buffer!=="undefined"&&typeof undefined!=="undefined"&&typeof{}!=="undefined"&&!!{}.node}();var x=function(){if(typeof Buffer!=="undefined"){var e=!Buffer.from;if(!e)try{Buffer.from("foo","utf8")}catch(r){e=true}return e?function(e,r){return r?new Buffer(e,r):new Buffer(e)}:Buffer.from.bind(Buffer)}return function(){}}();var A=function(){if(typeof Buffer==="undefined")return false;var e=x([65,0]);if(!e)return false;var r=e.toString("utf16le");return r.length==1}();function C(e){if(S)return Buffer.alloc?Buffer.alloc(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}function I(e){if(S)return Buffer.allocUnsafe?Buffer.allocUnsafe(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}var O=function oT(e){if(S)return x(e,"binary");return e.split("").map(function(e){return e.charCodeAt(0)&255})};function R(e){if(typeof ArrayBuffer==="undefined")return O(e);var r=new ArrayBuffer(e.length),t=new Uint8Array(r);for(var a=0;a!=e.length;++a)t[a]=e.charCodeAt(a)&255;return r}function N(e){if(Array.isArray(e))return e.map(function(e){return String.fromCharCode(e)}).join("");var r=[];for(var t=0;t<e.length;++t)r[t]=String.fromCharCode(e[t]);return r.join("")}function F(e){if(typeof Uint8Array==="undefined")throw new Error("Unsupported");return new Uint8Array(e)}function D(e){if(typeof ArrayBuffer=="undefined")throw new Error("Unsupported");if(e instanceof ArrayBuffer)return D(new Uint8Array(e));var r=new Array(e.length);for(var t=0;t<e.length;++t)r[t]=e[t];return r}var P=S?function(e){return Buffer.concat(e.map(function(e){return Buffer.isBuffer(e)?e:x(e)}))}:function(e){if(typeof Uint8Array!=="undefined"){var r=0,t=0;for(r=0;r<e.length;++r)t+=e[r].length;var a=new Uint8Array(t);var n=0;for(r=0,t=0;r<e.length;t+=n,++r){n=e[r].length;if(e[r]instanceof Uint8Array)a.set(e[r],t);else if(typeof e[r]=="string")a.set(new Uint8Array(O(e[r])),t);else a.set(new Uint8Array(e[r]),t)}return a}return[].concat.apply([],e.map(function(e){return Array.isArray(e)?e:[].slice.call(e)}))};function L(e){var r=[],t=0,a=e.length+250;var n=C(e.length+255);for(var i=0;i<e.length;++i){var s=e.charCodeAt(i);if(s<128)n[t++]=s;else if(s<2048){n[t++]=192|s>>6&31;n[t++]=128|s&63}else if(s>=55296&&s<57344){s=(s&1023)+64;var f=e.charCodeAt(++i)&1023;n[t++]=240|s>>8&7;n[t++]=128|s>>2&63;n[t++]=128|f>>6&15|(s&3)<<4;n[t++]=128|f&63}else{n[t++]=224|s>>12&15;n[t++]=128|s>>6&63;n[t++]=128|s&63}if(t>a){r.push(n.slice(0,t));t=0;n=C(65535);a=65530}}r.push(n.slice(0,t));return P(r)}var M=/\u0000/g,U=/[\u0001-\u0006]/g;function B(e){var r="",t=e.length-1;while(t>=0)r+=e.charAt(t--);return r}function W(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}function z(e,r){var t=""+e;return t.length>=r?t:yr(" ",r-t.length)+t}function H(e,r){var t=""+e;return t.length>=r?t:t+yr(" ",r-t.length)}function V(e,r){var t=""+Math.round(e);return t.length>=r?t:yr("0",r-t.length)+t}function X(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}var G=Math.pow(2,32);function j(e,r){if(e>G||e<-G)return V(e,r);var t=Math.round(e);return X(t,r)}function K(e,r){r=r||0;return e.length>=7+r&&(e.charCodeAt(r)|32)===103&&(e.charCodeAt(r+1)|32)===101&&(e.charCodeAt(r+2)|32)===110&&(e.charCodeAt(r+3)|32)===101&&(e.charCodeAt(r+4)|32)===114&&(e.charCodeAt(r+5)|32)===97&&(e.charCodeAt(r+6)|32)===108}var Y=[["Sun","Sunday"],["Mon","Monday"],["Tue","Tuesday"],["Wed","Wednesday"],["Thu","Thursday"],["Fri","Friday"],["Sat","Saturday"]];var Z=[["J","Jan","January"],["F","Feb","February"],["M","Mar","March"],["A","Apr","April"],["M","May","May"],["J","Jun","June"],["J","Jul","July"],["A","Aug","August"],["S","Sep","September"],["O","Oct","October"],["N","Nov","November"],["D","Dec","December"]];function J(e){if(!e)e={};e[0]="General";e[1]="0";e[2]="0.00";e[3]="#,##0";e[4]="#,##0.00";e[9]="0%";e[10]="0.00%";e[11]="0.00E+00";e[12]="# ?/?";e[13]="# ??/??";e[14]="m/d/yy";e[15]="d-mmm-yy";e[16]="d-mmm";e[17]="mmm-yy";e[18]="h:mm AM/PM";e[19]="h:mm:ss AM/PM";e[20]="h:mm";e[21]="h:mm:ss";e[22]="m/d/yy h:mm";e[37]="#,##0 ;(#,##0)";e[38]="#,##0 ;[Red](#,##0)";e[39]="#,##0.00;(#,##0.00)";e[40]="#,##0.00;[Red](#,##0.00)";e[45]="mm:ss";e[46]="[h]:mm:ss";e[47]="mmss.0";e[48]="##0.0E+0";e[49]="@";e[56]='"上午/下午 "hh"時"mm"分"ss"秒 "';return e}var q={0:"General",1:"0",2:"0.00",3:"#,##0",4:"#,##0.00",9:"0%",10:"0.00%",11:"0.00E+00",12:"# ?/?",13:"# ??/??",14:"m/d/yy",15:"d-mmm-yy",16:"d-mmm",17:"mmm-yy",18:"h:mm AM/PM",19:"h:mm:ss AM/PM",20:"h:mm",21:"h:mm:ss",22:"m/d/yy h:mm",37:"#,##0 ;(#,##0)",38:"#,##0 ;[Red](#,##0)",39:"#,##0.00;(#,##0.00)",40:"#,##0.00;[Red](#,##0.00)",45:"mm:ss",46:"[h]:mm:ss",47:"mmss.0",48:"##0.0E+0",49:"@",56:'"上午/下午 "hh"時"mm"分"ss"秒 "'};var Q={5:37,6:38,7:39,8:40,23:0,24:0,25:0,26:0,27:14,28:14,29:14,30:14,31:14,50:14,51:14,52:14,53:14,54:14,55:14,56:14,57:14,58:14,59:1,60:2,61:3,62:4,67:9,68:10,69:12,70:13,71:14,72:14,73:15,74:16,75:17,76:20,77:21,78:22,79:45,80:46,81:47,82:0};var ee={5:'"$"#,##0_);\\("$"#,##0\\)',63:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',41:'_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'};function re(e,r,t){var a=e<0?-1:1;var n=e*a;var i=0,s=1,f=0;var l=1,o=0,c=0;var u=Math.floor(n);while(o<r){u=Math.floor(n);f=u*s+i;c=u*o+l;if(n-u<5e-8)break;n=1/(n-u);i=s;s=f;l=o;o=c}if(c>r){if(o>r){c=l;f=i}else{c=o;f=s}}if(!t)return[0,a*f,c];var h=Math.floor(a*f/c);return[h,a*f-h*c,c]}function te(e){var r=e.toPrecision(16);if(r.indexOf("e")>-1){var t=r.slice(0,r.indexOf("e"));t=t.indexOf(".")>-1?t.slice(0,t.slice(0,2)=="0."?17:16):t.slice(0,15)+yr("0",t.length-15);return t+r.slice(r.indexOf("e"))}var a=r.indexOf(".")>-1?r.slice(0,r.slice(0,2)=="0."?17:16):r.slice(0,15)+yr("0",r.length-15);return Number(a)}function ae(e,r,t){if(e>2958465||e<0)return null;e=te(e);var a=e|0,n=Math.floor(86400*(e-a)),i=0;var s=[];var f={D:a,T:n,u:86400*(e-a)-n,y:0,m:0,d:0,H:0,M:0,S:0,q:0};if(Math.abs(f.u)<1e-6)f.u=0;if(r&&r.date1904)a+=1462;if(f.u>.9999){f.u=0;if(++n==86400){f.T=n=0;++a;++f.D}}if(a===60){s=t?[1317,10,29]:[1900,2,29];i=3}else if(a===0){s=t?[1317,8,29]:[1900,1,0];i=6}else{if(a>60)--a;var l=new Date(1900,0,1);l.setDate(l.getDate()+a-1);s=[l.getFullYear(),l.getMonth()+1,l.getDate()];i=l.getDay();if(a<60)i=(i+6)%7;if(t)i=ce(l,s)}f.y=s[0];f.m=s[1];f.d=s[2];f.S=n%60;n=Math.floor(n/60);f.M=n%60;n=Math.floor(n/60);f.H=n;f.q=i;return f}function ne(e){return e.indexOf(".")==-1?e:e.replace(/(?:\.0*|(\.\d*[1-9])0+)$/,"$1")}function ie(e){if(e.indexOf("E")==-1)return e;return e.replace(/(?:\.0*|(\.\d*[1-9])0+)[Ee]/,"$1E").replace(/(E[+-])(\d)$/,"$10$2")}function se(e){var r=e<0?12:11;var t=ne(e.toFixed(12));if(t.length<=r)return t;t=e.toPrecision(10);if(t.length<=r)return t;return e.toExponential(5)}function fe(e){var r=ne(e.toFixed(11));return r.length>(e<0?12:11)||r==="0"||r==="-0"?e.toPrecision(6):r}function le(e){if(!isFinite(e))return isNaN(e)?"#NUM!":"#DIV/0!";var r=Math.floor(Math.log(Math.abs(e))*Math.LOG10E),t;if(r>=-4&&r<=-1)t=e.toPrecision(10+r);else if(Math.abs(r)<=9)t=se(e);else if(r===10)t=e.toFixed(10).substr(0,12);else t=fe(e);return ne(ie(t.toUpperCase()))}function oe(e,r){switch(typeof e){case"string":return e;case"boolean":return e?"TRUE":"FALSE";case"number":return(e|0)===e?e.toString(10):le(e);case"undefined":return"";case"object":if(e==null)return"";if(e instanceof Date)return ze(14,dr(e,r&&r.date1904),r);}throw new Error("unsupported value in General format: "+e)}function ce(e,r){r[0]-=581;var t=e.getDay();if(e<60)t=(t+6)%7;return t}function ue(e,r,t,a){var n="",i=0,s=0,f=t.y,l,o=0;switch(e){case 98:f=t.y+543;case 121:switch(r.length){case 1:;case 2:l=f%100;o=2;break;default:l=f%1e4;o=4;break;}break;case 109:switch(r.length){case 1:;case 2:l=t.m;o=r.length;break;case 3:return Z[t.m-1][1];case 5:return Z[t.m-1][0];default:return Z[t.m-1][2];}break;case 100:switch(r.length){case 1:;case 2:l=t.d;o=r.length;break;case 3:return Y[t.q][0];default:return Y[t.q][1];}break;case 104:switch(r.length){case 1:;case 2:l=1+(t.H+11)%12;o=r.length;break;default:throw"bad hour format: "+r;}break;case 72:switch(r.length){case 1:;case 2:l=t.H;o=r.length;break;default:throw"bad hour format: "+r;}break;case 77:switch(r.length){case 1:;case 2:l=t.M;o=r.length;break;default:throw"bad minute format: "+r;}break;case 115:if(r!="s"&&r!="ss"&&r!=".0"&&r!=".00"&&r!=".000")throw"bad second format: "+r;if(t.u===0&&(r=="s"||r=="ss"))return W(t.S,r.length);if(a>=2)s=a===3?1e3:100;else s=a===1?10:1;i=Math.round(s*(t.S+t.u));if(i>=60*s)i=0;if(r==="s")return i===0?"0":""+i/s;n=W(i,2+a);if(r==="ss")return n.substr(0,2);return"."+n.substr(2,r.length-1);case 90:switch(r){case"[h]":;case"[hh]":l=t.D*24+t.H;break;case"[m]":;case"[mm]":l=(t.D*24+t.H)*60+t.M;break;case"[s]":;case"[ss]":l=((t.D*24+t.H)*60+t.M)*60+(a==0?Math.round(t.S+t.u):t.S);break;default:throw"bad abstime format: "+r;}o=r.length===3?1:2;break;case 101:l=f;o=1;break;}var c=o>0?W(l,o):"";return c}function he(e){var r=3;if(e.length<=r)return e;var t=e.length%r,a=e.substr(0,t);for(;t!=e.length;t+=r)a+=(a.length>0?",":"")+e.substr(t,r);return a}var de=/%/g;function ve(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function pe(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function me(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+me(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(t.indexOf("e")===-1){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);while(t.substr(0,2)==="0."){t=t.charAt(0)+t.substr(2,n)+"."+t.substr(2+n);t=t.replace(/^0+([1-9])/,"$1").replace(/^0+\./,"0.")}t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}var be=/# (\?+)( ?)\/( ?)(\d+)/;function ge(e,r,t){var a=parseInt(e[4],10),n=Math.round(r*a),i=Math.floor(n/a);var s=n-i*a,f=a;return t+(i===0?"":""+i)+" "+(s===0?yr(" ",e[1].length+1+e[4].length):z(s,e[1].length)+e[2]+"/"+e[3]+W(f,e[4].length))}function we(e,r,t){return t+(r===0?"":""+r)+yr(" ",e[1].length+2+e[4].length)}var ke=/^#*0*\.([0#]+)/;var Te=/\)[^)]*[0#]/;var ye=/\(###\) ###\\?-####/;function Ee(e){var r="",t;for(var a=0;a!=e.length;++a)switch(t=e.charCodeAt(a)){case 35:break;case 63:r+=" ";break;case 48:r+="0";break;default:r+=String.fromCharCode(t);}return r}function _e(e,r){var t=Math.pow(10,r);return""+Math.round(e*t)/t}function Se(e,r){var t=e-Math.floor(e),a=Math.pow(10,r);if(r<(""+Math.round(t*a)).length)return 0;return Math.round(t*a)}function xe(e,r){if(r<(""+Math.round((e-Math.floor(e))*Math.pow(10,r))).length){return 1}return 0}function Ae(e){if(e<2147483647&&e>-2147483648)return""+(e>=0?e|0:e-1|0);return""+Math.floor(e)}function Ce(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ce("n",a,t);return"("+Ce("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return pe(e,r,t);if(r.indexOf("%")!==-1)return ve(e,r,t);if(r.indexOf("E")!==-1)return me(r,t);if(r.charCodeAt(0)===36)return"$"+Ce(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+j(l,r.length);if(r.match(/^[#?]+$/)){n=j(t,0);if(n==="0")n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return ge(i,l,o);if(r.match(/^#+0+$/))return o+j(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=_e(t,i[1].length).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1])).replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+_e(l,i[2].length).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(j(l,0));if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ce(e,r,-t):he(""+(Math.floor(t)+xe(t,i[1].length)))+"."+W(Se(t,i[1].length),i[1].length)}if(i=r.match(/^#,#*,#0/))return Ce(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ce(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ce(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=j(t,0);if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0?]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){s=Se(t,i[1].length);return t<0?"-"+Ce(e,r,-t):he(Ae(t)).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(s,i[1].length)}switch(r){case"###,##0.00":return Ce(e,"#,##0.00",t);case"###,###":;case"##,###":;case"#,###":var d=he(j(l,0));return d!=="0"?o+d:"";case"###,###.00":return Ce(e,"###,##0.00",t).replace(/^0\./,".");case"#,###.00":return Ce(e,"#,##0.00",t).replace(/^0\./,".");default:;}throw new Error("unsupported format |"+r+"|")}function Ie(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function Oe(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function Re(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+Re(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(!t.match(/[Ee]/)){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}function Ne(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ne("n",a,t);return"("+Ne("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return Ie(e,r,t);if(r.indexOf("%")!==-1)return Oe(e,r,t);if(r.indexOf("E")!==-1)return Re(r,t);if(r.charCodeAt(0)===36)return"$"+Ne(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+W(l,r.length);if(r.match(/^[#?]+$/)){n=""+t;if(t===0)n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return we(i,l,o);if(r.match(/^#+0+$/))return o+W(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=(""+t).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1]));n=n.replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+(""+l).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(""+l);if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t)+"."+yr("0",i[1].length)}if(i=r.match(/^#,#*,#0/))return Ne(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ne(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ne(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=""+t;if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(0,i[1].length)}switch(r){case"###,###":;case"##,###":;case"#,###":var d=he(""+l);return d!=="0"?o+d:"";default:if(r.match(/\.[0#?]*$/))return Ne(e,r.slice(0,r.lastIndexOf(".")),t)+Ee(r.slice(r.lastIndexOf(".")));}throw new Error("unsupported format |"+r+"|")}function Fe(e,r,t){return(t|0)===t?Ne(e,r,t):Ce(e,r,t)}function De(e){var r=[];var t=false;for(var a=0,n=0;a<e.length;++a)switch(e.charCodeAt(a)){case 34:t=!t;break;case 95:;case 42:;case 92:++a;break;case 59:r[r.length]=e.substr(n,a-n);n=a+1;}r[r.length]=e.substr(n);if(t===true)throw new Error("Format |"+e+"| unterminated string ");return r}var Pe=/\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;function Le(e){var r=0,t="",a="";while(r<e.length){switch(t=e.charAt(r)){case"G":if(K(e,r))r+=6;r++;break;case'"':for(;e.charCodeAt(++r)!==34&&r<e.length;){}++r;break;case"\\":r+=2;break;case"_":r+=2;break;case"@":++r;break;case"B":;case"b":if(e.charAt(r+1)==="1"||e.charAt(r+1)==="2")return true;case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":;case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":return true;case"A":;case"a":;case"上":if(e.substr(r,3).toUpperCase()==="A/P")return true;if(e.substr(r,5).toUpperCase()==="AM/PM")return true;if(e.substr(r,5).toUpperCase()==="上午/下午")return true;++r;break;case"[":a=t;while(e.charAt(r++)!=="]"&&r<e.length)a+=e.charAt(r);if(a.match(Pe))return true;break;case".":;case"0":;case"#":while(r<e.length&&("0#?.,E+-%".indexOf(t=e.charAt(++r))>-1||t=="\\"&&e.charAt(r+1)=="-"&&"0#".indexOf(e.charAt(r+2))>-1)){}break;case"?":while(e.charAt(++r)===t){}break;case"*":++r;if(e.charAt(r)==" "||e.charAt(r)=="*")++r;break;case"(":;case")":++r;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":while(r<e.length&&"0123456789".indexOf(e.charAt(++r))>-1){}break;case" ":++r;break;default:++r;break;}}return false}function Me(e,r,t,a){var n=[],i="",s=0,f="",l="t",o,c,u;var h="H";while(s<e.length){switch(f=e.charAt(s)){case"G":if(!K(e,s))throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"G",v:"General"};s+=7;break;case'"':for(i="";(u=e.charCodeAt(++s))!==34&&s<e.length;)i+=String.fromCharCode(u);n[n.length]={t:"t",v:i};++s;break;case"\\":var d=e.charAt(++s),v=d==="("||d===")"?d:"t";n[n.length]={t:v,v:d};++s;break;case"_":n[n.length]={t:"t",v:" "};s+=2;break;case"@":n[n.length]={t:"T",v:r};++s;break;case"B":;case"b":if(e.charAt(s+1)==="1"||e.charAt(s+1)==="2"){if(o==null){o=ae(r,t,e.charAt(s+1)==="2");if(o==null)return""}n[n.length]={t:"X",v:e.substr(s,2)};l=f;s+=2;break};case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":f=f.toLowerCase();case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":if(r<0)return"";if(o==null){o=ae(r,t);if(o==null)return""}i=f;while(++s<e.length&&e.charAt(s).toLowerCase()===f)i+=f;if(f==="m"&&l.toLowerCase()==="h")f="M";if(f==="h")f=h;n[n.length]={t:f,v:i};l=f;break;case"A":;case"a":;case"上":var p={t:f,v:f};if(o==null)o=ae(r,t);if(e.substr(s,3).toUpperCase()==="A/P"){if(o!=null)p.v=o.H>=12?e.charAt(s+2):f;p.t="T";h="h";s+=3}else if(e.substr(s,5).toUpperCase()==="AM/PM"){if(o!=null)p.v=o.H>=12?"PM":"AM";p.t="T";s+=5;h="h"}else if(e.substr(s,5).toUpperCase()==="上午/下午"){if(o!=null)p.v=o.H>=12?"下午":"上午";p.t="T";s+=5;h="h"}else{p.t="t";++s}if(o==null&&p.t==="T")return"";n[n.length]=p;l=f;break;case"[":i=f;while(e.charAt(s++)!=="]"&&s<e.length)i+=e.charAt(s);if(i.slice(-1)!=="]")throw'unterminated "[" block: |'+i+"|";if(i.match(Pe)){if(o==null){o=ae(r,t);if(o==null)return""}n[n.length]={t:"Z",v:i.toLowerCase()};l=i.charAt(1)}else if(i.indexOf("$")>-1){i=(i.match(/\$([^-\[\]]*)/)||[])[1]||"$";if(!Le(e))n[n.length]={t:"t",v:i}}break;case".":if(o!=null){i=f;while(++s<e.length&&(f=e.charAt(s))==="0")i+=f;n[n.length]={t:"s",v:i};break};case"0":;case"#":i=f;while(++s<e.length&&"0#?.,E+-%".indexOf(f=e.charAt(s))>-1)i+=f;n[n.length]={t:"n",v:i};break;case"?":i=f;while(e.charAt(++s)===f)i+=f;n[n.length]={t:f,v:i};l=f;break;case"*":++s;if(e.charAt(s)==" "||e.charAt(s)=="*")++s;break;case"(":;case")":n[n.length]={t:a===1?"t":f,v:f};++s;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":i=f;while(s<e.length&&"0123456789".indexOf(e.charAt(++s))>-1)i+=e.charAt(s);n[n.length]={t:"D",v:i};break;case" ":n[n.length]={t:f,v:f};++s;break;case"$":n[n.length]={t:"t",v:"$"};++s;break;default:if(",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(f)===-1)throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"t",v:f};++s;break;}}var m=0,b=0,g;for(s=n.length-1,l="t";s>=0;--s){switch(n[s].t){case"h":;case"H":n[s].t=h;l="h";if(m<1)m=1;break;case"s":if(g=n[s].v.match(/\.0+$/)){b=Math.max(b,g[0].length-1);m=4}if(m<3)m=3;case"d":;case"y":;case"e":l=n[s].t;break;case"M":l=n[s].t;if(m<2)m=2;break;case"m":if(l==="s"){n[s].t="M";if(m<2)m=2}break;case"X":break;case"Z":if(m<1&&n[s].v.match(/[Hh]/))m=1;if(m<2&&n[s].v.match(/[Mm]/))m=2;if(m<3&&n[s].v.match(/[Ss]/))m=3;}}var w;switch(m){case 0:break;case 1:;case 2:;case 3:if(o.u>=.5){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;case 4:switch(b){case 1:o.u=Math.round(o.u*10)/10;break;case 2:o.u=Math.round(o.u*100)/100;break;case 3:o.u=Math.round(o.u*1e3)/1e3;break;}if(o.u>=1){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;}var k="",T;for(s=0;s<n.length;++s){switch(n[s].t){case"t":;case"T":;case" ":;case"D":break;case"X":n[s].v="";n[s].t=";";break;case"d":;case"m":;case"y":;case"h":;case"H":;case"M":;case"s":;case"e":;case"b":;case"Z":n[s].v=ue(n[s].t.charCodeAt(0),n[s].v,o,b);n[s].t="t";break;case"n":;case"?":T=s+1;while(n[T]!=null&&((f=n[T].t)==="?"||f==="D"||(f===" "||f==="t")&&n[T+1]!=null&&(n[T+1].t==="?"||n[T+1].t==="t"&&n[T+1].v==="/")||n[s].t==="("&&(f===" "||f==="n"||f===")")||f==="t"&&(n[T].v==="/"||n[T].v===" "&&n[T+1]!=null&&n[T+1].t=="?"))){n[s].v+=n[T].v;n[T]={v:"",t:";"};++T}k+=n[s].v;s=T-1;break;case"G":n[s].t="t";n[s].v=oe(r,t);break;}}var y="",E,_;if(k.length>0){if(k.charCodeAt(0)==40){E=r<0&&k.charCodeAt(0)===45?-r:r;_=Fe("n",k,E)}else{E=r<0&&a>1?-r:r;_=Fe("n",k,E);if(E<0&&n[0]&&n[0].t=="t"){_=_.substr(1);n[0].v="-"+n[0].v}}T=_.length-1;var S=n.length;for(s=0;s<n.length;++s)if(n[s]!=null&&n[s].t!="t"&&n[s].v.indexOf(".")>-1){S=s;break}var x=n.length;if(S===n.length&&_.indexOf("E")===-1){for(s=n.length-1;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;if(T>=n[s].v.length-1){T-=n[s].v.length;n[s].v=_.substr(T+1,n[s].v.length)}else if(T<0)n[s].v="";else{n[s].v=_.substr(0,T+1);T=-1}n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v}else if(S!==n.length&&_.indexOf("E")===-1){T=_.indexOf(".")-1;for(s=S;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")-1:n[s].v.length-1;y=n[s].v.substr(c+1);for(;c>=0;--c){if(T>=0&&(n[s].v.charAt(c)==="0"||n[s].v.charAt(c)==="#"))y=_.charAt(T--)+y}n[s].v=y;n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v;T=_.indexOf(".")+1;for(s=S;s<n.length;++s){if(n[s]==null||"n?(".indexOf(n[s].t)===-1&&s!==S)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")+1:0;y=n[s].v.substr(0,c);for(;c<n[s].v.length;++c){if(T<_.length)y+=_.charAt(T++)}n[s].v=y;n[s].t="t";x=s}}}for(s=0;s<n.length;++s)if(n[s]!=null&&"n?".indexOf(n[s].t)>-1){E=a>1&&r<0&&s>0&&n[s-1].v==="-"?-r:r;n[s].v=Fe(n[s].t,n[s].v,E);n[s].t="t"}var A="";for(s=0;s!==n.length;++s)if(n[s]!=null)A+=n[s].v;return A}var Ue=/\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;function Be(e,r){if(r==null)return false;var t=parseFloat(r[2]);switch(r[1]){case"=":if(e==t)return true;break;case">":if(e>t)return true;break;case"<":if(e<t)return true;break;case"<>":if(e!=t)return true;break;case">=":if(e>=t)return true;break;case"<=":if(e<=t)return true;break;}return false}function We(e,r){var t=De(e);var a=t.length,n=t[a-1].indexOf("@");if(a<4&&n>-1)--a;if(t.length>4)throw new Error("cannot find right format for |"+t.join("|")+"|");if(typeof r!=="number")return[4,t.length===4||n>-1?t[t.length-1]:"@"];if(typeof r==="number"&&!isFinite(r))r=0;switch(t.length){case 1:t=n>-1?["General","General","General",t[0]]:[t[0],t[0],t[0],"@"];break;case 2:t=n>-1?[t[0],t[0],t[0],t[1]]:[t[0],t[1],t[0],"@"];break;case 3:t=n>-1?[t[0],t[1],t[0],t[2]]:[t[0],t[1],t[2],"@"];break;case 4:break;}var i=r>0?t[0]:r<0?t[1]:t[2];if(t[0].indexOf("[")===-1&&t[1].indexOf("[")===-1)return[a,i];if(t[0].match(/\[[=<>]/)!=null||t[1].match(/\[[=<>]/)!=null){var s=t[0].match(Ue);var f=t[1].match(Ue);return Be(r,s)?[a,t[0]]:Be(r,f)?[a,t[1]]:[a,t[s!=null&&f!=null?2:1]]}return[a,i]}function ze(e,r,t){if(t==null)t={};var a="";switch(typeof e){case"string":if(e=="m/d/yy"&&t.dateNF)a=t.dateNF;else a=e;break;case"number":if(e==14&&t.dateNF)a=t.dateNF;else a=(t.table!=null?t.table:q)[e];if(a==null)a=t.table&&t.table[Q[e]]||q[Q[e]];if(a==null)a=ee[e]||"General";break;}if(K(a,0))return oe(r,t);if(r instanceof Date)r=dr(r,t.date1904);var n=We(a,r);if(K(n[1]))return oe(r,t);if(r===true)r="TRUE";else if(r===false)r="FALSE";else if(r===""||r==null)return"";else if(isNaN(r)&&n[1].indexOf("0")>-1)return"#NUM!";else if(!isFinite(r)&&n[1].indexOf("0")>-1)return"#DIV/0!";return Me(n[1],r,t,n[0])}function He(e,r){if(typeof r!="number"){r=+r||-1;for(var t=0;t<392;++t){if(q[t]==undefined){if(r<0)r=t;continue}if(q[t]==e){r=t;break}}if(r<0)r=391}q[r]=e;return r}function Ve(e){for(var r=0;r!=392;++r)if(e[r]!==undefined)He(e[r],r)}function $e(){q=J()}var Xe={format:ze,load:He,_table:q,load_table:Ve,parse_date_code:ae,is_date:Le,get_table:function cT(){return Xe._table=q}};var Ge={5:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',23:"General",24:"General",25:"General",26:"General",27:"m/d/yy",28:"m/d/yy",29:"m/d/yy",30:"m/d/yy",31:"m/d/yy",32:"h:mm:ss",33:"h:mm:ss",34:"h:mm:ss",35:"h:mm:ss",36:"m/d/yy",41:'_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* (#,##0.00);_("$"* "-"??_);_(@_)',50:"m/d/yy",51:"m/d/yy",52:"m/d/yy",53:"m/d/yy",54:"m/d/yy",55:"m/d/yy",56:"m/d/yy",57:"m/d/yy",58:"m/d/yy",59:"0",60:"0.00",61:"#,##0",62:"#,##0.00",63:'"$"#,##0_);\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',67:"0%",68:"0.00%",69:"# ?/?",70:"# ??/??",71:"m/d/yy",72:"m/d/yy",73:"d-mmm-yy",74:"d-mmm",75:"mmm-yy",76:"h:mm",77:"h:mm:ss",78:"m/d/yy h:mm",79:"mm:ss",80:"[h]:mm:ss",81:"mmss.0"};var je=/[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g;function Ke(e){var r=typeof e=="number"?q[e]:e;r=r.replace(je,"(\\d+)");je.lastIndex=0;return new RegExp("^"+r+"$");
@@ -559,7 +590,7 @@ format_cell:tn,sheet_new:nn,sheet_add_aoa:sn,sheet_add_json:Wk,sheet_add_dom:Cg,
 const icons={"plus":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n","house":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-house\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n</svg>\n","calendar-days":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>\n","clock-3":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-clock-3\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6h4\" />\n</svg>\n","plane":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-plane\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\" />\n</svg>\n","send":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-send\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />\n  <path d=\"M20.7 3.3 9.34 14.66\" />\n</svg>\n","megaphone":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-megaphone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" />\n  <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" />\n  <path d=\"M8 6v8\" />\n</svg>\n","clipboard-list":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-clipboard-list\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />\n  <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />\n  <path d=\"M12 11h4\" />\n  <path d=\"M12 16h4\" />\n  <path d=\"M8 11h.01\" />\n  <path d=\"M8 16h.01\" />\n</svg>\n","users":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>\n","settings":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-settings\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n","user-round":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-user-round\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" />\n</svg>\n","mail":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-mail\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" />\n  <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />\n</svg>\n","file-pen-line":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-file-pen-line\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\" />\n  <path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\" />\n  <path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\" />\n  <path d=\"M8 18h1\" />\n</svg>\n","chart-column":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-column\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" />\n</svg>\n","wallet":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-wallet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n</svg>\n","repeat-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-repeat-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2 9 3-3 3 3\" />\n  <path d=\"M13 18H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"m22 15-3 3-3-3\" />\n  <path d=\"M11 6h6a2 2 0 0 1 2 2v10\" />\n</svg>\n","refresh-cw":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-refresh-cw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" />\n  <path d=\"M21 3v5h-5\" />\n  <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" />\n  <path d=\"M8 16H3v5\" />\n</svg>\n","circle-help":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle-help\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />\n</svg>\n","log-out":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-log-out\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16 17 5-5-5-5\" />\n  <path d=\"M21 12H9\" />\n  <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />\n</svg>\n","menu":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-menu\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />\n</svg>\n","chevron-right":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n","x":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n"},icon=k=>icons[k]||'',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const btn=(s,a,c='')=>'<button type="button" class="'+c+'" onclick="'+esc(a)+'">'+s+'</button>',go=i=>'page('+i+')',bar=(a,b,c='')=>'<div class="bar '+c+'">'+a+b+'</div>',row=(a,b,a1)=>btn('<span>'+a+'</span>'+b+icon('chevron-right'),a1,'line'),box=(t,s,b='',c='')=>'<article class="'+c+(t=='병원 공지사항'?' notices':'')+'">'+bar('<h2>'+t+'</h2>',b)+s+'</article>',feed=s=>'<div class="feed">'+(s||'<p>해당 내역이 없습니다.</p>')+'</div>',sel=(list,v,a)=>'<select aria-label="'+esc(list[0])+'" onchange="'+a+'">'+list.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'
 const menus=['홈','근무일정','출퇴근기록','휴가','연장근로 요청','공지사항','커스텀 요청','관리','회사설정','프로필','급여명세서'],symbols='house calendar-days clock-3 plane send megaphone clipboard-list users settings user-round wallet'.split(' ')
-const roles=['전체 직무','수의사','테크니션','코디네이터','동물보건사'],orgs=['전체 조직','외과','내과','영상의학과','응급의학과','원무팀','행정','입원관리'],states=['출근','지각','미출근','조퇴','휴가'],types=['회식비 지원','재직증명서','휴가계','사유서'],today=new Date(2026,11,30,12),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),day=iso(today),ago=n=>iso(new Date(+today-n*86400000)),fmt=d=>d.slice(5).replace('-','/'),names='김하늘 이바다 백가람 박마루 노을찬 정다온 추보람 이도담 김새솔'.split(' ')
+const roles=['전체 직무','수의사','동물보건사','코디네이터','경영지원'],orgs=['전체 조직','외과','내과','영상의학과','응급의학과','원무팀','행정','입원관리'],states=['출근','지각','미출근','조퇴','휴가'],types=['회식비 지원','재직증명서','휴가계','사유서'],today=new Date(2026,11,30,12),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),day=iso(today),ago=n=>iso(new Date(+today-n*86400000)),fmt=d=>d.slice(5).replace('-','/'),names='김하늘 이바다 백가람 박마루 노을찬 정다온 추보람 이도담 김새솔'.split(' ')
 let p=0,emp=false,theme='D',role=roles[0],org=orgs[0],status='전체 상태',kind='전체 요청',month=day.slice(0,7),cal=true,cat='직원',timer
 const people=Array.from({length:65},(_,i)=>[names[i]||'김이박최정강윤한조장신오'[i%12]+['민서','예진','지훈','수빈','도윤','현우'][Math.floor(i/12)],i<3?roles[1]:roles[i%3+1],orgs[i<2?1:i==2?2:i%5+1],i<36?0:i<38?1:i<56?2:i<57?3:4])
 let db=JSON.parse(localStorage.getItem('forestDemo3')||'null')||{people,notes:['1월 원내 정기 세미나 일정 안내','신규 초음파 장비 사용 매뉴얼','연말 의료진 단체 사진 촬영 안내','신정 연휴 교대 근무 일정 확정'].map((t,i)=>[t,ago(i*3),['1월 8일 오후 2시, 2층 교육실에서 진행합니다.','사용 전 영상의학과에서 장비 교육을 받아 주세요.','오후 1시까지 로비에 모여 주세요.','근무일정에서 개인별 근무 시간을 확인해 주세요.'][i]]),req:['수술 지연 및 응급 환자 처치','입원 환자 야간 회진 및 차트 작성','내과 응급 초음파 검사 지원','외과 정기 회식 비용 청구','은행 제출용 증명서 발급','1월 초 연차 사용 신청','폭설로 인한 대중교통 지연'].map((s,i)=>[i,i<3?'연장근로':types[i-3],ago(Math.floor(i/2)),s,'미결재',i<3?'18:00–20:00':'']),records:{1:people.slice(0,56).map((x,i)=>[i,day,'09:00','18:00','주간']),2:people.slice(0,38).map((x,i)=>[i,day,i<36?'08:54':'09:12','','']),3:people.slice(57).map((x,i)=>[57+i,day,'','','연차'])},etc:{}}
@@ -629,44 +660,141 @@ window.addEventListener('storage',ev=>{
  }else if(ev.key?.startsWith('forest.confirm.')&&!modal.open&&(p===0||p===5))render()
 })
 const won=n=>Number(n).toLocaleString('ko-KR')+'원'
+initNotices()
+
+/* Payslips. The ledger uses two rows per employee; resident numbers in it are never read into storage. */
+const payRows=[['기본급','직책수당','자격수당등','식대보조비','차량유지비','육아보조비','일숙직비','휴일초과수당'],['야간수당','연장수당','휴일수당','연차수당','기타수당','교통비','상여금']]
+const cutRows=[['건강보험','국민연금','고용보험','갑근세'],['장기요양','중도소득정산','연말정산','주민세']]
+const total=a=>a.reduce((n,x)=>n+x[1],0)
+const slipKey=(id,m=month)=>id+'|'+m
 function initPayslips(){
- if(db.payslips)return
- db.payslips={}
- for(let id=0;id<Math.min(65,db.people.length);id++){
-  for(const m of ['2026-11','2026-12']){
-   const base=3000000,extra=(id%5+1)*30000,sub=310000
-   db.payslips[id+'|'+m]={base,extra,sub,published:true}
-  }
+ db.payslips??={}
+ if(db.payrollVersion)return
+ if(!Object.keys(db.payslips).length)for(let id=0;id<Math.min(65,db.people.length);id++)for(const m of ['2026-11','2026-12'])db.payslips[slipKey(id,m)]={base:3000000,extra:(id%5+1)*30000,sub:310000,published:true}
+ for(const k in db.payslips){
+  const v=db.payslips[k]
+  if(v.pay)continue
+  const cut=v.sub===310000?[['건강보험',106350],['국민연금',135000],['고용보험',27000],['갑근세',25000],['장기요양',13770],['주민세',2880]]:[['기타 공제',v.sub]]
+  db.payslips[k]={pay:[['기본급',v.base],['연장수당',v.extra]].filter(x=>x[1]),cut:cut.filter(x=>x[1]),work:[],gross:v.base+v.extra,ded:v.sub,net:v.base+v.extra-v.sub,published:v.published}
  }
+ db.payrollVersion=1
 }
+const readText=v=>v?.readAt?'확인 · '+displayTime(v.readAt):'미확인'
+let payFilter='전체'
 function payPage(){
- const data=db.people.map((x,id)=>({x,id,v:db.payslips[id+'|'+month]})).filter(({id,v})=>match(id)&&(!emp||v?.published))
- const trs=data.map(({x,id,v})=>{
-  const amount=v?won(v.base+v.extra-v.sub):'—'
-  const actions=btn('상세','viewPay('+id+')') 
-  return [esc(x[0]),esc(x[2]),amount,v?(v.published?'공개':'작성 중'):'미등록',v?actions:btn('작성','editPay('+id+')')]
- })
- return box('월별 급여명세서','<small>시안용 가상 금액입니다. 실제 급여 정보는 입력하지 마세요.</small><div class="record-table">'+table('직원|조직|실수령액|상태|명세서',trs)+'</div>',datePicker())
+ const all=db.people.map((x,id)=>({x,id,v:db.payslips[slipKey(id)]})).filter(({id,v})=>match(id)&&(!emp||v?.published)),open=all.filter(o=>o.v?.published)
+ const data=all.filter(({v})=>emp||payFilter==='전체'||(payFilter==='미등록'?!v:v?.published&&!!v.readAt===(payFilter==='확인')))
+ const trs=data.map(({x,id,v})=>[esc(x[0]),esc(x[2]),v?won(v.net):'—',!v?'미등록':!v.published?'비공개':v.readAt?esc(readText(v)):'<b class="unread">미확인</b>',v?btn('상세','viewPay('+id+')'):btn('작성','editPay('+id+')')])
+ const read=open.filter(o=>o.v.readAt).length
+ return box('월별 급여명세서',(emp?'':bar('<b>확인 '+read+'명 · 미확인 '+(open.length-read)+'명</b>',sel(['전체','확인','미확인','미등록'],payFilter,'payFilter=this.value;render()')))+'<small>시안에서는 실제 급여 정보 대신 가상 금액을 사용해 주세요.</small><div class="record-table">'+table('직원|조직|실수령액|직원 확인|명세서',trs)+'</div>','<div class="actions">'+(emp?'':btn('급여대장 업로드','uploadPay()','primary'))+monthInput()+'</div>')
 }
 function viewPay(id){
- const v=db.payslips[id+'|'+month]
+ const v=db.payslips[slipKey(id)]
  if(!v||emp&&(id!==employeeId||!v.published))return
- const x=person(id)
- show('급여명세서','<section class="pay-detail"><small>'+esc(month)+' · 시안용 예시</small><h2>'+esc(x[0])+'</h2><p>'+esc(x[2])+' · '+esc(x[1])+'</p>'+[['기본급',v.base],['수당',v.extra],['지급 합계',v.base+v.extra],['공제 합계',v.sub],['실수령액',v.base+v.extra-v.sub]].map(([s,value])=>bar(s,'<b>'+won(value)+'</b>','line')).join('')+'</section>'+bar(emp?'':btn('수정','editPay('+id+')'),btn('인쇄 / PDF 저장','window.print()','primary')))
+ const x=person(id),part=(title,rows,sum)=>'<section class="pay-part"><h3>'+title+'</h3>'+(rows.length?rows.map(([s,n])=>bar('<span>'+esc(s)+'</span>','<span>'+won(n)+'</span>','line')).join(''):'<small>해당 항목이 없습니다.</small>')+bar('<b>'+sum[0]+'</b>','<b>'+won(sum[1])+'</b>','line sum')+'</section>'
+ show('급여명세서','<section class="pay-detail"><small>'+month.replace('-','년 ')+'월'+(v.payDay?' · 지급일 '+esc(v.payDay):'')+'</small><h2>'+esc(x[0])+'</h2><p>'+esc(x[2])+' · '+esc(x[1])+'</p><div class="pay-parts">'+part('지급 내역',v.pay,['지급총액',v.gross])+part('공제 내역',v.cut,['공제총액',v.ded])+'</div>'+
+ (v.work?.length?'<section class="pay-part"><h3>근로시간·근태</h3>'+v.work.map(([s,n])=>bar('<span>'+esc(s)+'</span>','<span>'+(s==='통상시급'?won(n):n.toLocaleString('ko-KR'))+'</span>','line')).join('')+'</section>':'')+bar('실수령액','<b>'+won(v.net)+'</b>','line net')+'</section><p class="pay-read">'+(v.published?esc(emp&&!v.readAt?'내용을 확인한 뒤 ‘확인했습니다’를 눌러 주세요.':'직원 확인: '+readText(v)):'아직 직원에게 공개하지 않았습니다.')+'</p>'+
+ bar(emp?'':btn('수정','editPay('+id+')'),'<div class="actions">'+btn('인쇄 / PDF 저장','window.print()')+(emp&&!v.readAt?btn('확인했습니다','confirmPay('+id+')','primary'):'')+'</div>'))
+}
+function confirmPay(id){
+ const v=db.payslips[slipKey(id)]
+ if(!emp||id!==employeeId||!v?.published)return
+ v.readAt=new Date().toISOString();save();toast('급여명세서 확인을 기록했습니다.')
+}
+/* A changed payslip needs a new confirmation; an identical one keeps it. */
+function putSlip(id,m,next){
+ const old=db.payslips[slipKey(id,m)],same=v=>JSON.stringify([v.pay,v.cut,v.work||[],v.gross,v.ded,v.net])
+ if(old?.readAt&&same(old)===same(next))next.readAt=old.readAt
+ db.payslips[slipKey(id,m)]=next
 }
 function editPay(id){
  if(emp)return
- const key=id+'|'+month,v=db.payslips[key]||{base:0,extra:0,sub:0}
- show('급여명세서 작성','<p>'+esc(person(id)[0])+' · '+month+'</p><form>'+['기본급','수당','공제 합계'].map((name,i)=>'<label>'+name+' (원)<input min="0" step="1" type="number" required value="'+v[['base','extra','sub'][i]]+'"></label>').join('')+'<label class="confirm-notice"><input type="checkbox" '+(v.published?'checked':'')+'>해당 직원에게 공개</label><button class="primary">저장</button></form>')
- modal.querySelector('form').onsubmit=e=>{
+ const v=db.payslips[slipKey(id)]||{pay:[],cut:[],work:[],published:false}
+ const names=(rows,list)=>[...new Set([...rows.flat(),...list.map(x=>x[0])])],pay=names(payRows,v.pay),cut=names(cutRows,v.cut)
+ const inputs=(list,values,key)=>list.map(n=>'<label>'+esc(n)+' (원)<input type="number" step="1" name="'+key+'" value="'+(values.find(x=>x[0]===n)?.[1]??0)+'" required></label>').join('')
+ show('급여명세서 '+(v.pay.length?'수정':'작성'),'<p>'+esc(person(id)[0])+' · '+month+'</p><form class="pair-form pay-form"><h3 class="full">지급 내역</h3>'+inputs(pay,v.pay,'pay')+'<h3 class="full">공제 내역</h3>'+inputs(cut,v.cut,'cut')+'<output class="full ot-total"></output><label class="check full"><input type="checkbox" name="open" '+(v.published?'checked':'')+'>해당 직원에게 공개</label><button class="primary full">저장</button></form>')
+ const form=modal.querySelector('form'),values=(k,list)=>[...form.querySelectorAll('[name='+k+']')].map((el,i)=>[list[i],el.valueAsNumber||0]).filter(x=>x[1])
+ const sync=()=>{form.querySelector('.ot-total').innerHTML='<span>실수령액</span><b>'+won(total(values('pay',pay))-total(values('cut',cut)))+'</b>'}
+ form.oninput=sync;sync()
+ form.onsubmit=e=>{
   e.preventDefault()
-  const [base,extra,sub]=[...e.target.querySelectorAll('[type=number]')].map(el=>el.valueAsNumber)
-  db.payslips[key]={base,extra,sub,published:e.target.querySelector('[type=checkbox]').checked}
+  const a=values('pay',pay),b=values('cut',cut)
+  putSlip(id,month,{pay:a,cut:b,work:v.work||[],gross:total(a),ded:total(b),net:total(a)-total(b),payDay:v.payDay||'',published:form.elements.open.checked})
   save()
  }
 }
-initNotices()
-initPayslips()
+const headKey=v=>cellText(v).replace(/\s/g,'')
+function planPay({head,body,top}){
+ const second=body[0]?.cells||[],h1=head.map(headKey),h2=second.map(headKey),group=(top.at(-1)||[]).map(headKey),at=n=>h1.indexOf(n)
+ const nameAt=nameColumn(head),gross=at('지급총액'),ded=at('공제총액'),payAt=group.indexOf('월급여구성내역'),cutAt=group.indexOf('공제내역'),netAt=group.findIndex(x=>x.startsWith('실수령')),workAt=group.findIndex(x=>x.startsWith('법정수당')),joinAt=at('입사일')
+ if([gross,ded,payAt,cutAt].some(x=>x<0)||payAt>=gross||cutAt>=ded)return {error:'급여대장 양식을 알아볼 수 없습니다. ‘월급여구성내역’, ‘지급총액’, ‘공제내역’, ‘공제총액’ 제목이 있는 급여대장을 올려 주세요.'}
+ const title=top.flat().map(cellText).join(' ').match(/(\d{4})\s*년\s*(\d{1,2})\s*월/),payDay=(()=>{for(const r of top){const i=r.findIndex(v=>headKey(v)==='지급일');if(i>=0)return cellText(r.slice(i+1).find(v=>cellText(v)))}return ''})()
+ const lines=new Map(body.map(x=>[x.line,x.cells])),errors=[],items=[],seen=new Set
+ let blank=0
+ for(const {cells:a,line} of body.slice(1)){
+  const name=cellText(a[nameAt]).replace(/\s/g,'')
+  if(!name||['성명','이름','합계','총계','소계'].includes(name))continue
+  const b=lines.get(line+1)&&!cellText(lines.get(line+1)[nameAt])?lines.get(line+1):[],bad=[]
+  const money=(v,label)=>{const s=cellText(v).replace(/[,\s원]/g,'');if(!s||s==='-')return 0;const n=Number(s);if(!Number.isFinite(n)){bad.push(label);return 0}return Math.round(n*100)/100}
+  const take=(from,to)=>[[h1,a],[h2,b]].flatMap(([h,r])=>h.slice(from,to).map((n,i)=>n?[n,money(r[from+i],n)]:null)).filter(x=>x&&x[1])
+  const pay=take(payAt,gross).map(([n,v])=>[n,Math.round(v)]),cut=take(cutAt,ded).map(([n,v])=>[n,Math.round(v)]),work=workAt<0?[]:take(workAt,payAt)
+  const g=Math.round(money(a[gross],'지급총액'))||total(pay),d=Math.round(money(a[ded],'공제총액'))||total(cut),net=netAt<0?g-d:Math.round(money(a[netAt],'실수령액'))||g-d
+  if(bad.length){errors.push(line+'행 '+name+' · 금액을 읽을 수 없음: '+[...new Set(bad)].join(', '));continue}
+  if(!g&&!pay.length){blank++;continue}
+  let hit=findStaff(name)
+  if(hit.error&&joinAt>=0){
+   const day=excelDate(a[joinAt]),same=db.people.flatMap((x,id)=>x[0].replace(/\s/g,'')===name.replace(/\(.*\)$/,'')&&x[4]===day?[id]:[])
+   if(day&&same.length===1)hit={id:same[0]}
+  }
+  if(hit.error){errors.push(line+'행 '+name+' · '+(hit.error.startsWith('동명이인')?'동명이인이라 구분할 수 없습니다. 직원 정보의 입사일을 확인해 주세요':hit.error));continue}
+  if(seen.has(hit.id)){errors.push(line+'행 '+name+' · 같은 직원이 두 번 있습니다');continue}
+  seen.add(hit.id)
+  const gap=Math.abs(total(pay)-g)>10||Math.abs(total(cut)-d)>10||Math.abs(g-d-net)>10
+  items.push({id:hit.id,gap,slip:{pay,cut,work,gross:g,ded:d,net,payDay}})
+ }
+ return {errors,items,blank,month:title?title[1]+'-'+title[2].padStart(2,'0'):''}
+}
+function payForm(){
+ const [y,m]=month.split('-').map(Number),row=()=>Array(28).fill(''),put=(r,o)=>{for(const k in o)r[k]=o[k];return r}
+ const rows=[put(row(),{0:'급여 지급대장 ( '+y+'년'+m+'월 )'}),put(row(),{7:'지 급 일',9:'익월 5일'}),put(row(),{7:'산정기간',9:'매월 1일 ~ 말일'}),row(),
+  put(row(),{0:'인적사항',5:'법정수당근로시간',7:'근 태 현 황',11:'월급여구성내역',20:'실부과기준',21:'공제내역',26:'실수령액',27:'영수인'}),
+  put(row(),Object.fromEntries([['번호','성  명','입사일','','','야간근로','연장근로','야간감소','연장감소','일소정시간','통상시급',...payRows[0],'지급총액','',...cutRows[0],'공제총액']].flat().map((v,i)=>[i,v]))),
+  put(row(),{2:'퇴사일',5:'휴일근로',7:'휴일감소',8:'소정감소',9:'월소정시간',10:'미사용연차수',11:'야간수당',12:'연장수당',14:'휴일수당',15:'연차수당',16:'기타수당',17:'교통비',18:'상여금',21:'장기요양',22:'중도소득정산',23:'연말정산',24:'주민세'})]
+ db.people.forEach((x,i)=>rows.push(put(row(),{0:i+1,1:rosterName(x),2:x[4]||''}),row()))
+ saveExcel('급여대장_'+month+'_양식.xlsx',[['지급대장',rows,[6,14,12,4,4,...Array(23).fill(12)]]])
+}
+function uploadPay(){
+ if(emp)return
+ show('급여대장 업로드','<form class="upload"><section><b>1. 급여대장 올리기</b><input type="file" name="file" aria-label="급여대장 엑셀 파일" accept=".xlsx,.xlsm,.xls"><small>사용 중인 급여 지급대장을 그대로 올리면 성명을 찾아 각 직원의 명세서로 등록합니다. 주민번호는 저장하지 않습니다.</small><div class="actions">'+btn('빈 양식 내려받기','payForm()')+'</div></section><section><b>2. 귀속 월과 공개</b><label>귀속 월<input type="month" name="month" required value="'+month+'"></label><label class="check"><input type="checkbox" name="open" checked>등록 즉시 해당 직원에게 공개</label></section><p class="pay-warning">시안은 누구나 열 수 있는 페이지입니다. 파일은 외부로 전송되지 않지만 이 브라우저에 저장되므로 가상 금액으로 시험해 주세요.</p><div class="upload-result" role="status"></div><button class="primary" disabled>명세서 등록</button></form>')
+ const form=modal.querySelector('form'),f=form.elements,out=form.querySelector('.upload-result'),submit=form.querySelector('.primary')
+ let plan=null,turn=0
+ const draw=()=>{
+  if(!plan)return
+  const old=plan.items.filter(x=>db.payslips[slipKey(x.id,f.month.value)]).length,gaps=plan.items.filter(x=>x.gap)
+  out.innerHTML='<h3>'+f.month.value.replace('-','년 ')+'월 · '+plan.items.length+'명</h3><p>신규 '+(plan.items.length-old)+'명 · 기존 명세서 교체 '+old+'명'+(plan.blank?'<br>금액이 비어 있는 '+plan.blank+'명은 제외합니다.':'')+'</p>'+(gaps.length?'<p class="bad">항목 합계와 총액이 다른 직원: '+esc(gaps.map(x=>person(x.id)[0]).join(', '))+'. 급여대장의 금액 그대로 등록됩니다.</p>':'')+errorList(plan.errors)+
+  (plan.items.length?table('직원|지급총액|공제총액|실수령액',plan.items.map(({id,slip:s})=>[esc(person(id)[0]),won(s.gross),won(s.ded),won(s.net)])):'<p>등록할 명세서가 없습니다.</p>')
+  submit.disabled=!plan.items.length||!f.month.value;submit.textContent=plan.items.length?plan.items.length+'명 등록':'명세서 등록'
+ }
+ f.month.onchange=draw
+ f.file.onchange=async()=>{
+  const mine=++turn,file=f.file.files[0]
+  plan=null;submit.disabled=true;out.innerHTML=''
+  if(!file)return
+  let x
+  try{x=planPay(await readExcel(file))}catch(err){x={error:err.message}}
+  if(mine!==turn)return
+  if(x.error){out.innerHTML='<p class="bad">'+esc(x.error)+'</p>';return}
+  if(x.month)f.month.value=x.month
+  plan=x;draw()
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!plan?.items.length)return
+  for(const {id,slip} of plan.items)putSlip(id,f.month.value,{...slip,published:f.open.checked})
+  month=f.month.value;payFilter='전체'
+  const n=plan.items.length;save();toast('급여명세서 '+n+'건을 등록했습니다.')
+ }
+}
 
 function more(i,n){return '<div class="end">'+btn('전체 보기 ('+n+')'+icon('chevron-right'),go(i),'plain')+'</div>'}
 function employeeHome(current){
@@ -675,8 +803,8 @@ function employeeHome(current){
  const end=(x,i)=>'<div class="end">'+btn(x+icon('chevron-right'),go(i),'plain')+'</div>'
  const detail=(a,b)=>bar('<span>'+a+'</span>','<b>'+esc(b)+'</b>','line')
  return '<div class="grid employee">'+box('오늘의 근무','<div class="shift"><h1 id="clock">'+new Date().toTimeString().slice(0,5)+'</h1>'+detail('근무일정',shift?shift[2]+' – '+shift[3]:'일정 없음')+detail('출근 시각',last?.[2]||'미출근')+detail('퇴근 시각',last?.[3]||'미퇴근')+'</div><div class="end">'+btn(r?'퇴근하기':'출근하기','punch()','primary')+'</div>')+
- box('나의 신청',feed([3,4,6].map(i=>row(menus[i],'','edit('+i+')')).join(''))+end('근무일정',1))+notices(true)+
- box('결재 현황',feed(mine.slice(0,4).map(r=>row(esc(r[1])+'<br><small>'+esc(r[2])+'</small>',esc(r[4]),go(r[1]=='연장근로'?4:6))).join(''))+bar('미결재','<b>'+pend+'건</b>','end'))+requests(4,true)+requests(6,true)+'</div>'
+ box('나의 신청',feed([3,4,6].map(i=>row(menus[i],'','edit('+i+')')).join(''))+bar('미결재','<b>'+pend+'건</b>','end'))+notices(true)+eventsCard()+
+ requests(4,true)+requests(6,true)+'</div>'
 }
 setInterval(()=>{let c=document.getElementById('clock');if(c)c.textContent=new Date().toTimeString().slice(0,5)},10000)
 function home(){let team=staff(),current=db.records[2].filter(([i,d,a,b])=>match(i)&&d==day&&!b)
@@ -729,7 +857,7 @@ function scheduleControls(){
  return '<div class="actions matrix-options">'+sel(['기본 순서','이름순','조직순','직무순'],orderBy,'orderBy=this.value;render()')+
  (scales[p]==='week'?sel(['월요일 시작','일요일 시작'],firstWeekday?'월요일 시작':'일요일 시작','firstWeekday=1-this.selectedIndex;render()'):'')+
  (p===2?threshold('지각 허용','lateGrace',lateGrace)+threshold('조퇴 허용','earlyGrace',earlyGrace):'')+
- '<label class="leave-control"><input type="checkbox" '+(includeLeave?'checked':'')+' onchange="includeLeave=this.checked;render()">휴가 표시</label></div>'
+ (p===1?showControls():'')+'<label class="leave-control"><input type="checkbox" '+(includeLeave?'checked':'')+' onchange="includeLeave=this.checked;render()">휴가 표시</label></div>'
 }
 function matrixHours(entries){
  let minutes=0
@@ -740,15 +868,17 @@ function matrixHours(entries){
  }
  return Math.floor(minutes/60)+'시간'+(minutes%60?' '+minutes%60+'분':'')
 }
-const matrixRoles=['','doctor','tech','desk','tech']
+const matrixRoles=['','doctor','tech','desk','office']
 function rosterBlock(x,job,compact){
  const {r,label}=x,night=r[3]&&r[3]<r[2],key=matrixRoles[roles.indexOf(job)]||'desk'
  const start=esc(r[2]),end=r[3]?esc(r[3]):(label==='퇴근 누락'?'누락':'진행')
+ const time=p!==1||rosterShow.time,code=p!==1||rosterShow.code
  const range=start+' – '+(night?'익일 ':'')+end
+ if(p===1&&!compact&&time!==code)return '<span class="duty '+key+'"><b>'+(time?range:esc(r[4]))+'</b></span>'
  if(p===1&&!compact)return '<span class="duty '+key+'"><b>'+range+'</b><small>'+esc(job)+' · '+esc(shiftLabel(r[4]))+'</small></span>'
  const warnStart=label==='지각',warnEnd=['조퇴','퇴근 누락'].includes(label)
  if(!compact)return '<span class="duty punch '+key+'"><b><span class="'+(warnStart?'warn':'')+'">'+start+'</span> – <span class="'+(warnEnd?'warn':'')+'">'+(night?'익일 ':'')+end+'</span></b><small>'+esc(label)+'</small></span>'
- return '<span class="mini-duty '+key+'"><span class="'+(warnStart?'warn':'')+'">'+start+'</span><span class="'+(warnEnd?'warn':'')+'">'+end+'</span><small>'+esc(p===1?r[4].replace(' 근무',''):job==='코디네이터'?'코디':job)+'</small></span>'
+ return '<span class="mini-duty '+key+'">'+(time?'<span class="'+(warnStart?'warn':'')+'">'+start+'</span><span class="'+(warnEnd?'warn':'')+'">'+end+'</span>':'')+(code?'<small>'+esc(p===1?r[4].replace(' 근무',''):{코디네이터:'코디',동물보건사:'보건사',경영지원:'경영'}[job]||job)+'</small>':'')+'</span>'
 }
 function matrixGrid(data,days){
  const compact=scales[p]==='month',map=new Map(),leave=new Map(),away=new Set(db.records[3].filter(r=>!isPartial(r)).map(recordKey)),planned=new Set(db.records[1].map(recordKey))
@@ -770,7 +900,7 @@ function matrixGrid(data,days){
    entries.push(...items)
    const missed=p===2&&filterType==='전체 유형'&&planned.has(k)&&!away.has(k)&&!items.length&&d<=day
    const desc=[x[0],d,off,...items.map(v=>clockRange(v.r)+' '+v.label),missed?'미출근':'',free?'OFF':''].filter(Boolean).join(' · ')
-   let html=off?'<span class="time-off">'+esc(off)+'</span>':''
+   let html=off?'<span class="time-off '+leaveClass(rest)+'">'+esc(off)+'</span>':''
    html+=items.map(v=>rosterBlock(v,x[1],compact)).join('')
    if(free)html+='<span class="day-off">OFF</span>'
    if(missed)html+='<span class="absent">×</span>'
@@ -884,7 +1014,7 @@ function recordData(){
  })
  const options=['전체 유형',...new Set(all.map(x=>x.label))]
  if(!options.includes(filterType))filterType='전체 유형'
- const rows=all.filter(x=>filterType==='전체 유형'||filterType===x.label).sort((x,y)=>y.r[1].localeCompare(x.r[1])||x.r[0]-y.r[0])
+ const rows=all.filter(x=>filterType==='전체 유형'||filterType===x.label).sort((x,y)=>y.r[1].localeCompare(x.r[1])||(p===3?leaveRank(x.r)-leaveRank(y.r)||x.r[2].localeCompare(y.r[2]):0)||x.r[0]-y.r[0])
  return {rows,options,staffList}
 }
 const halfDays=rows=>rows.reduce((v,x)=>v+leaveDays(x.r),0)
@@ -894,10 +1024,10 @@ function monthSummary(rows){
  const metrics=p===1?[['근무 일정',rows.length+'건'],['주간',count('주간')+'건'],['중간',count('중간')+'건'],['야간',count('야간')+'건'],['반일 근무',count('오전 근무','오후 근무')+'건']]:
  p===2?[['출근 기록',rows.length+'건'],['지각',count('지각')+'건'],['조퇴',count('조퇴')+'건'],['퇴근 누락',count('퇴근 누락')+'건'],['연장근무',count('연장근무')+'건']]:
  [['휴가 합계',halfDays(rows)+'일'],['연차',count('연차')+'일'],['반차',count('오전반차','오후반차')+'건'],['시차',rows.reduce((v,x)=>v+leaveHours(x.r),0)+'시간'],['경조휴가',count('경조휴가')+'일']]
- return '<div class="month-summary">'+metrics.map(([name,value])=>'<div><small>'+name+'</small><strong>'+value+'</strong></div>').join('')+'</div>'
+ return '<div class="month-summary">'+metrics.map(([name,value])=>'<div><small'+(p===3&&name!=='휴가 합계'?' class="lv '+leaveClass([0,0,0,0,name])+'"':'')+'>'+name+'</small><strong>'+value+'</strong></div>').join('')+'</div>'
 }
 function calendarCell(d,a){
- if(p===3)return btn('<span class="cal-day">'+Number(d.slice(-2))+(d===day?'<small>오늘</small>':'')+'</span><span class="leave-list">'+a.map(x=>'<span><b>'+esc(person(x.r[0])[0])+'</b> '+esc(leaveText(x.r))+'</span>').join('')+'</span>',"daily('"+d+"')",d===day?'on':'')
+ if(p===3)return btn('<span class="cal-day">'+Number(d.slice(-2))+(d===day?'<small>오늘</small>':'')+'</span><span class="leave-list">'+a.map(x=>'<span class="'+leaveClass(x.r)+'"><b>'+esc(person(x.r[0])[0])+'</b> '+esc(leaveText(x.r))+'</span>').join('')+'</span>',"daily('"+d+"')",d===day?'on':'')
  const n=Number(d.slice(-2)),personal=emp||filterPerson!=='all'
  let line='',sub='',short='',flag=false
  if(a.length){
@@ -965,7 +1095,7 @@ function download(){
 }
 
 
-const groups=['직원','조직','출퇴근 장소','직무','근로정보','근무일정 템플릿','스케줄 패턴','자동 휴게규칙','휴가 유형','휴가 그룹','휴가 발생 규칙','커스텀 요청 유형','승인 규칙'],settings=['일반','증명서 발급','알림','권한','조직·직무·직원','근무일정','출퇴근기록','휴게시간·휴가·스케줄','요청','마감','보안','지원·결제·연동']
+const groups=['직원','조직','출퇴근 장소','직무','근로정보','근무일정 템플릿','스케줄 패턴','자동 휴게규칙','휴가 유형','휴가 그룹','휴가 발생 규칙','커스텀 요청 유형','승인 규칙'],settings=['일반','알림','권한','조직·직무·직원','근무일정','출퇴근기록','휴게시간·휴가·스케줄','요청','마감','보안','지원·결제·연동']
 ﻿const certificateNames=['재직증명서','경력증명서','근무확인서']
 types.push(...certificateNames.slice(1))
 const defaultText=[
@@ -997,8 +1127,7 @@ function certAddress(value){
  return u.href
 }
 function certSettings(){
- const tabs='<div class="actions">'+settings.map(x=>btn(x,"cat='"+x+"';render()",cat===x?'on':'plain')).join('')+'</div><hr>'
- return box('회사설정',tabs+'<section class="cert-settings"><h2>증명서 발급 설정</h2><p>증명서마다 발급 방법을 선택하세요. 양식과 파일은 이 브라우저에만 저장됩니다.</p>'+certificateNames.map((name,i)=>'<div class="bar cert-item"><div><h3>'+name+'</h3><small id="certSource'+i+'">불러오는 중…</small></div>'+btn('양식 설정','configureCert('+i+')')+'</div>').join('')+'</section>')
+ return box('증명서 발급 설정','<section class="cert-settings"><p>증명서마다 발급 방법을 선택하세요. 양식과 파일은 이 브라우저에만 저장됩니다.</p>'+certificateNames.map((name,i)=>'<div class="bar cert-item"><div><h3>'+name+'</h3><small id="certSource'+i+'">불러오는 중…</small></div>'+btn('양식 설정','configureCert('+i+')')+'</div>').join('')+'</section>',btn('요청 목록으로',"cat='직원';render()"))
 }
 function showSources(){
  certificateNames.forEach(async(_,i)=>{
@@ -1094,6 +1223,7 @@ const shiftLabel=code=>{const t=template(code);return t?t.code+' '+t.name:code}
 const hoursText=(a,b)=>a+' – '+(b<a?'익일 ':'')+b
 const plusTime=(t,n)=>minuteTime(((timeMin(t)+n)%1440+1440)%1440)
 function syncLists(){
+ if(db.reqTypes)types.splice(0,types.length,...db.reqTypes.map(t=>t.name))
  for(const [list,index,key] of [[roles,1,'관리직무'],[orgs,2,'관리조직']])
   for(const name of [...(db.etc[key]||[]).map(x=>x[0]),...db.people.map(x=>x[index])])if(name&&!list.includes(name))list.push(name)
 }
@@ -1133,6 +1263,8 @@ function initWorkforce(){
  }
  initRequests()
  initExtras()
+ initFlows()
+ initPayslips()
  syncLists()
 }
 
@@ -1296,7 +1428,7 @@ async function readExcel(file){
   const base=XLSX.utils.decode_range(ws['!ref']).s.r+1
   const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:'',blankrows:true})
   const at=rows.slice(0,10).findIndex(r=>r.some(v=>['이름','성명','직원','직원명'].includes(headName(v))))
-  if(at>=0)return {head:rows[at],body:rows.slice(at+1).map((cells,i)=>({cells,line:base+at+1+i})).filter(x=>x.cells.some(v=>cellText(v)))}
+  if(at>=0)return {top:rows.slice(0,at),head:rows[at],body:rows.slice(at+1).map((cells,i)=>({cells,line:base+at+1+i})).filter(x=>x.cells.some(v=>cellText(v)))}
  }
  throw Error('‘이름’ 열을 찾을 수 없습니다. 양식을 내려받아 첫 줄 제목을 그대로 두고 작성해 주세요.')
 }
@@ -1452,7 +1584,7 @@ function planStaff({head,body}){
   const v=[],bad=[]
   for(const [name,i] of staffFields){
    const raw=name in at?cellText(cells[at[name]]):''
-   v[i]=!raw?'':i===4||i===7?excelDate(raw):i===6?phoneText(raw):i===10?companies.find(c=>raw.replace(/\s/g,'').startsWith(c))||'':raw
+   v[i]=!raw?'':i===4||i===7?excelDate(raw):i===6?phoneText(raw):i===10?companies.find(c=>raw.replace(/\s/g,'').startsWith(c))||'':i===1&&raw==='테크니션'?'동물보건사':raw
    if(!raw&&!optionalStaff.includes(name))bad.push(name+' 없음')
    else if(raw&&!v[i])bad.push(name+' 형식 확인')
   }
@@ -1533,7 +1665,7 @@ function isLate(r){
 }
 function initRequests(){
  db.offs??={}
- db.otRules??={doctorLimit:300,staffLimit:300,steps:[8,2]}
+ db.otRules??={doctorLimit:300,staffLimit:300}
  if(db.requestVersion)return
  for(const r of db.records[3])r[4]=r[4]==='병가'?'연차':r[4].replace(' 반차','반차')
  const shifts=new Map(db.records[1].map(r=>[recordKey(r),r])),leave=new Set(db.records[3].map(recordKey)),punch=new Map(db.records[2].map(r=>[recordKey(r),r]))
@@ -1551,13 +1683,11 @@ function initRequests(){
  for(const r of db.req){
   if(r[1]!=='연장근로'||r[6])continue
   const [start,end]=(r[5]||'18:00–20:00').split('–')
-  r[6]=isDoctor(r[0])?{flow:'doctor',work:{date:r[2],start,end,reason:r[3]}}:{flow:'staff',when:'사후',steps:stepSnapshot(),done:[],work:{date:r[2],start,end,reason:r[3]}}
+  r[6]=isDoctor(r[0])?{flow:'doctor',work:{date:r[2],start,end,reason:r[3]}}:{flow:'staff',when:'사후',work:{date:r[2],start,end,reason:r[3]}}
  }
- const stamp=ago(1)+'T18:00:00+09:00'
  for(const [id,when,brief,ok] of [[4,'사전','연말 정산 자료 정리',1],[5,'사후','퇴근 직전 응급 접수 대응',0],[7,'사전','영상 장비 정기 점검 지원',2]]){
   if(!db.people[id]||isDoctor(id))continue
-  const steps=stepSnapshot(),done=steps.slice(0,ok).map(s=>({...s,at:stamp}))
-  db.req.push([id,'연장근로',ago(1),brief,done.length>=steps.length?'승인':'미결재','',{flow:'staff',when,steps,done}])
+  db.req.push([id,'연장근로',ago(1),brief,ok===2?'승인':'미결재','',{flow:'staff',when,sample:ok}])
  }
  /* Sample history counts as handled, except one report for the first employee and today's records. */
  db.lateHandled={}
@@ -1565,7 +1695,6 @@ function initRequests(){
  for(const r of db.records[2])if(r[1]!==day&&!(r[0]===0&&r[1]===first)&&isLate(r))db.lateHandled[recordKey(r)]=1
  db.requestVersion=1
 }
-function stepSnapshot(){return db.otRules.steps.filter(id=>db.people[id]).map(id=>({id,name:person(id)[0]}))}
 
 /* Lateness: the reminder returns until a report exists for every late day. */
 let openingLate=false
@@ -1596,19 +1725,11 @@ function lateForm(id=emp?employeeId:0,d=''){
   e.preventDefault()
   const reason=f.reason.value.trim(),error=!reason?'구체적인 사유를 입력해 주세요.':hasReport(id,f.date.value)?'이 날짜의 사유서가 이미 제출되어 있습니다.':''
   if(error){form.querySelector('[role=alert]').textContent=error;return}
-  db.req.unshift([id,lateType,day,reason,'미결재','',{date:f.date.value,at:f.at.value,told:f.told.value}])
+  db.req.unshift([id,lateType,day,reason,'미결재','',{date:f.date.value,at:f.at.value,told:f.told.value,steps:typeSteps(lateType,id),done:[]}])
   month=day.slice(0,7);save();toast('지각 사유서를 제출했습니다.');showLate()
  }
 }
 const peopleSelect=(name,id)=>'<select name="'+name+'">'+db.people.map((x,i)=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+esc(x[0])+' · '+esc(x[2])+' · '+esc(x[5]||x[1])+'</option>').join('')+'</select>'
-function watchType(){
- const selects=[...modal.querySelectorAll('select')],type=selects.at(-1)
- type.onchange=()=>{
-  const id=emp?employeeId:selects[0].selectedIndex
-  if(type.value===lateType)lateForm(id)
-  if(type.value==='휴가계')editLeave(-1,day,true,id)
- }
-}
 
 /* Leave: employees send a request, administrators register directly. */
 function editLeave(j=-1,d=day,request=emp,id=emp?employeeId:filterPerson==='all'?0:Number(filterPerson)){
@@ -1632,12 +1753,12 @@ function editLeave(j=-1,d=day,request=emp,id=emp?employeeId:filterPerson==='all'
   if(request){
    const reason=f.reason.value.trim()
    if(!reason){f.reason.value='';form.reportValidity();return}
-   db.req.unshift([who,'휴가계',f.date.value,reason,'미결재','',{leave:f.type.value,start:a,end:b}])
+   db.req.unshift([who,'휴가 신청',f.date.value,reason,'미결재','',{leave:f.type.value,start:a,end:b,steps:typeSteps('휴가 신청',who),done:[]}])
   }else{
    const v=[who,f.date.value,a,b,f.type.value]
    if(r)db.records[3][j]=v;else db.records[3].unshift(v)
   }
-  save()
+  save();showPlan()
  }
 }
 
@@ -1662,13 +1783,13 @@ function bindWork(form,cut,limit,submit){
  }
 }
 function otForm(id=emp?employeeId:0){
- const doctor=isDoctor(id),steps=stepSnapshot()
- show('연장근로 요청','<form class="pair-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+(doctor?workFields(db.otRules.doctorLimit,day):
- '<fieldset class="full"><legend>승인 요청 구분</legend><label class="check"><input type="radio" name="when" value="사전" checked>사전 승인 요청</label><label class="check"><input type="radio" name="when" value="사후">사후 승인 요청</label></fieldset><label class="full">간단한 사유<input name="brief" required maxlength="100"></label><div class="full"><b>승인 순서</b><p class="step-line">'+steps.map((s,i)=>(i+1)+'단계 '+esc(s.name)).join(' → ')+'</p><small>연장근로가 끝나면 요청 목록의 ‘추가 작성’에서 실제 근무 시간을 입력합니다.</small></div>')+'<button class="primary full">요청</button></form>')
+ const doctor=isDoctor(id),steps=otSteps(id)
+ show('연장근로 요청','<form class="pair-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+(doctor?workFields(db.otRules.doctorLimit,day)+stepLine(steps):
+ '<fieldset class="full"><legend>승인 요청 구분</legend><label class="check"><input type="radio" name="when" value="사전" checked>사전 승인 요청</label><label class="check"><input type="radio" name="when" value="사후">사후 승인 요청</label></fieldset><label class="full">간단한 사유<input name="brief" required maxlength="100"></label>'+stepLine(steps)+'<div class="full"><small>연장근로가 끝나면 요청 목록의 ‘추가 작성’에서 실제 근무 시간을 입력합니다.</small></div>')+'<button class="primary full">요청</button></form>')
  const form=modal.querySelector('form'),f=form.elements
  if(f.who)f.who.onchange=()=>otForm(Number(f.who.value))
  if(doctor)bindWork(form,60,db.otRules.doctorLimit,work=>{
-  db.req.unshift([id,'연장근로',work.date,work.reason,'미결재',work.start+'–'+work.end,{flow:'doctor',work}]);save()
+  db.req.unshift([id,'연장근로',work.date,work.reason,'미결재',work.start+'–'+work.end,{flow:'doctor',work,steps,done:[]}]);save()
  })
  else form.onsubmit=e=>{
   e.preventDefault()
@@ -1681,31 +1802,22 @@ const canReport=r=>r[6]?.flow==='staff'&&!r[6].work&&['미결재','승인'].incl
 function otReport(j){
  const r=db.req[j],limit=db.otRules.staffLimit
  if(!canReport(r))return
- show('연장근로 추가 작성','<p>'+esc(r[3])+'</p><form class="pair-form">'+workFields(limit,day)+'<div class="bar full">'+(r[6].when==='사전'?btn('연장근무 안 함','otSkip('+j+')'):'<span></span>')+'<button class="primary">작성 완료</button></div></form>')
+ show('연장근로 추가 작성','<p>'+esc(r[3])+'</p><form class="pair-form">'+workFields(limit,day)+'<div class="bar full">'+(r[6].when==='사전'?btn('연장근무 취소','otSkip('+j+')'):'<span></span>')+'<button class="primary">작성 완료</button></div></form>')
  bindWork(modal.querySelector('form'),0,limit,work=>{r[6].work=work;r[5]=work.start+'–'+work.end;save();toast('연장근로 내용을 저장했습니다.')})
 }
 function otSkip(j){
- show('연장근무 안 함','<p>'+esc(db.req[j][3])+'</p><p>연장근무를 하지 않은 것으로 기록하고 이 요청을 종료할까요?</p><div class="actions dialog-end">'+btn('돌아가기','otReport('+j+')')+btn('요청 종료','otClose('+j+')','primary')+'</div>')
+ show('연장근무 취소','<p>'+esc(db.req[j][3])+'</p><p>연장근무를 하지 않은 것으로 기록하고 이 요청을 취소할까요?</p><div class="actions dialog-end">'+btn('돌아가기','otReport('+j+')')+btn('취소 확정','otClose('+j+')','primary')+'</div>')
 }
-function otClose(j){const r=db.req[j];if(!canReport(r)||r[6].when!=='사전')return;r[4]='종료';r[6].skipped=new Date().toISOString();save();toast('연장근무 안 함으로 종료했습니다.')}
+function otClose(j){const r=db.req[j];if(!canReport(r)||r[6].when!=='사전')return;r[4]='취소';r[6].skipped=new Date().toISOString();save();toast('연장근무를 취소했습니다.')}
 
 /* Request list, detail and decisions */
-const nextStep=r=>r[6]?.flow==='staff'&&r[4]==='미결재'?r[6].steps[r[6].done.length]:null
 function requestNote(r){
  const x=r[6]
  if(!x)return ''
  if(r[1]===lateType)return '지각 '+fmt(x.date)+' · 출근 '+x.at.slice(11)+' · '+x.told
+ if(x.from)return fmt(x.from)+' – '+fmt(x.to)+' · '+dateSpan(x.from,x.to).length+'일'
  if(x.leave)return x.leave==='시차'?leaveText([0,0,x.start,x.end,x.leave])+' ('+hoursText(x.start,x.end)+')':x.leave
- return x.flow==='staff'?x.when+' 승인 요청'+(x.skipped?' · 연장근무 안 함':''):''
-}
-function requestState(r,j){
- const next=nextStep(r)
- let html=''
- if(r[4]==='미결재'&&!emp)html='<div class="row">'+[certificateNames.includes(r[1])?'발급':r[1].includes('사유서')?'확인':'승인','반려'].map((x,i)=>btn(x,'decide('+j+",'"+x+"')",i?'bad':x==='발급'?'issue':x==='확인'?'check':'ok')).join('')+'</div>'
- else html=esc(r[4]==='종료'?'안 함 · 종료':r[4])
- if(next)html+='<small class="state-note">'+(r[6].done.length+1)+'/'+r[6].steps.length+'단계 '+esc(next.name)+'</small>'
- if(canReport(r)&&(emp||r[4]==='승인'))html+=emp?'<div class="row state-note">'+btn('추가 작성','otReport('+j+')')+'</div>':'<small class="state-note">추가 작성 전</small>'
- return html
+ return x.flow==='staff'?x.when+' 승인 요청'+(x.skipped?' · 연장근무 취소':''):''
 }
 function requests(i,home=false){
  const ot=i===4
@@ -1713,10 +1825,10 @@ function requests(i,home=false){
  const rows=arr.slice(0,home?4:undefined).map(({r,j})=>{
   const x=person(r[0]),note=requestNote(r),w=r[6]?.work,n=ot?otMinutes(r):0
   const reason='<button type="button" class="reason" onclick="requestDetail('+j+')"><span>'+esc(w?.reason||r[3])+'</span>'+(note?'<small>'+esc(note)+'</small>':'')+'</button>'
-  return [esc(x[0]),ot?esc(x[2])+'<br><small>'+esc(x[1])+'</small>':esc(r[1]),fmt(w?.date||r[2])+(w?'<span class="times">'+hoursText(w.start,w.end)+'</span>'+(ot?'<small class="ot-mini">연장 '+minutesText(n)+'</small>':''):''),...(ot?[n===null?'<small>'+(r[4]==='종료'?'—':'작성 전')+'</small>':minutesText(n)]:[]),reason,requestState(r,j)]
+  return [esc(x[0]),ot?esc(x[2])+'<br><small>'+esc(x[1])+'</small>':esc(r[1]),fmt(w?.date||r[2])+(w?'<span class="times">'+hoursText(w.start,w.end)+'</span>'+(ot?'<small class="ot-mini">연장 '+minutesText(n)+'</small>':''):''),...(ot?[n===null?'<small>'+(r[4]==='취소'?'—':'작성 전')+'</small>':minutesText(n)]:[]),reason,requestState(r,j)]
  })
- const tools=home?'':'<div class="actions">'+(ot&&!emp?btn('승인·글자 수 설정','openRequestRules()'):'')+btn(icon('plus')+'요청 작성','edit('+i+')','primary')+'</div>'
- return box(ot?'연장근로 승인 요청 내역':'커스텀 요청',bar('<div class="actions">'+(ot?'':sel(['전체 요청',...types],kind,'kind=this.value;render()'))+sel(['전체 상태','미결재','승인','반려','발급','확인','종료'],status,'status=this.value;render()')+'</div>',datePicker())+table('요청자|'+(ot?'부서 / 직무|요청 일시|연장 근로 시간|사유':'요청 종류|신청일|내용 / 요약')+'|상태 / 결재',rows)+(home?more(i,arr.length):''),tools,'wide')
+ const tools=home?'':'<div class="actions">'+(ot&&!emp?btn('승인·글자 수 설정','openRequestRules()'):'')+(!ot&&!emp?btn('증명서 발급 설정',"cat='증명서 발급';render()")+btn('요청 유형 설정','openTypes()'):'')+btn(icon('plus')+'요청 작성','edit('+i+')','primary')+'</div>'
+ return box(ot?'연장근로 승인 요청 내역':'커스텀 요청',bar('<div class="actions">'+(ot?'':sel(['전체 요청',...new Set([...types,...db.req.map(r=>r[1]).filter(k=>k!=='연장근로')])],kind,'kind=this.value;render()'))+sel(['전체 상태','미결재','승인','반려','발급','확인','취소'],status,'status=this.value;render()')+'</div>',datePicker())+table('요청자|'+(ot?'부서 / 직무|요청 일시|연장 근로 시간|사유':'요청 종류|신청일|내용 / 요약')+'|상태 / 결재',rows)+(home?more(i,arr.length):''),tools,'wide')
 }
 function requestDetail(j){
  const r=db.req[j],x=r[6]||{},who=person(r[0]),info=[['요청자',who[0]],['조직 · 직무',who[2]+' · '+who[1]]]
@@ -1724,46 +1836,13 @@ function requestDetail(j){
  else if(r[1]==='연장근로'){
   if(x.flow==='staff')info.push(['요청 구분',x.when+' 승인 요청'],['간단한 사유',r[3]])
   if(x.work)info.push(['날짜',x.work.date],['근무 시간',hoursText(x.work.start,x.work.end)],['연장시간',minutesText(otMinutes(r))+(x.flow==='doctor'?' (1시간 공제)':'')],['상세 사유',x.work.reason])
-  else info.push(['근무 결과',x.skipped?'연장근무 안 함':'추가 작성 전'])
- }else info.push([x.leave?'휴가일':'신청일',r[2]],...(x.leave?[['휴가 유형',requestNote(r)]]:[]),['내용',r[3]])
+  else info.push(['근무 결과',x.skipped?'연장근무 취소':'추가 작성 전'])
+ }else if(x.fields)info.push(['신청일',r[2]],...x.fields.map(f=>[f.name,f.value||'—']))
+ else if(x.from)info.push(['신청일',r[2]],['시작 날짜',x.from],['종료 날짜',x.to],['기간','총 '+dateSpan(x.from,x.to).length+'일'],['사유',r[3]])
+ else info.push([x.leave?'휴가일':'신청일',r[2]],...(x.leave?[['휴가 유형',requestNote(r)]]:[]),['내용',r[3]])
  info.push(['상태',r[4]])
- const steps=x.steps?'<section class="step-list"><h3>승인 단계</h3>'+x.steps.map((s,i)=>bar('<span>'+(i+1)+'단계 · '+esc(s.name)+'</span>','<small>'+(x.done[i]?'승인 · '+esc(displayTime(x.done[i].at)):r[4]==='반려'&&i===x.done.length?'반려':r[4]==='미결재'&&i===x.done.length?'승인 대기':'—')+'</small>','line')).join('')+'</section>':''
+ const steps=x.steps?.length?'<section class="step-list"><h3>승인 단계</h3>'+x.steps.map((s,i)=>bar('<span>'+(i+1)+'단계 · '+esc(s.name)+(s.via?' <small>'+esc(s.via)+'</small>':'')+'</span>','<small>'+(x.done[i]?'승인 · '+esc(displayTime(x.done[i].at)):r[4]==='반려'&&i===x.done.length?'반려':r[4]==='미결재'&&i===x.done.length?'승인 대기':'—')+'</small>','line')).join('')+'</section>':''
  show(r[1]+' 상세','<dl class="issue-info">'+info.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+steps+(emp&&canReport(r)?'<div class="actions dialog-end">'+btn('추가 작성','otReport('+j+')','primary')+'</div>':''))
-}
-function decide(j,v){
- if(v==='발급')return issueDetails(j)
- const r=db.req[j],next=nextStep(r)
- show(v+' 처리','<p>'+esc(person(r[0])[0])+' · '+esc(r[3])+'</p>'+(next?'<p>'+(r[6].done.length+1)+'단계 승인권자 <b>'+esc(next.name)+'</b>의 '+v+'으로 기록합니다.</p>':'')+btn(v+' 확정','approve('+j+",'"+v+"')",'primary'))
-}
-function approve(j,v){
- const r=db.req[j],x=r[6],next=nextStep(r)
- if(next&&v==='승인'){
-  x.done.push({...next,at:new Date().toISOString()})
-  if(x.done.length<x.steps.length){save();toast((x.done.length)+'단계 승인했습니다. 다음은 '+x.steps[x.done.length].name+' 님입니다.');return}
- }
- r[4]=v
- if(v==='승인'&&r[1]==='휴가계')db.records[3].push([r[0],r[2],x?.start||'',x?.end||'',x?.leave||'연차'])
- save()
-}
-
-/* Administrator settings: 회사설정 > 요청 and 관리 > 승인 규칙 */
-function openRequestRules(){page(8);cat='요청';render()}
-let draftSteps=null
-function requestRules(){
- draftSteps=[...db.otRules.steps]
- const limit=(name,key)=>'<label class="rule-row"><span><b>'+name+' 상세 사유 글자 수 (자)</b><small>10자부터 5,000자까지 정할 수 있습니다.</small></span><input type="number" name="'+key+'" min="10" max="5000" step="1" required value="'+db.otRules[key]+'"></label>'
- return box(menus[p],categoryTabs()+'<form class="rules" onsubmit="saveRules(event)"><section><h2>연장근로 글자 수 제한</h2>'+limit('수의사','doctorLimit')+limit('수의사 외 직원','staffLimit')+'</section><section><h2>연장근로 승인 단계</h2><small>수의사 외 직원의 요청은 위에서부터 차례로 승인합니다. 이미 접수된 요청은 접수 당시 단계를 따릅니다.</small><div class="step-edit">'+stepRows()+'</div>'+btn(icon('plus')+'단계 추가','changeSteps(-1)')+'</section><button class="primary">저장</button></form>')
-}
-const stepRows=()=>draftSteps.map((id,i)=>'<div class="rule-row"><b>'+(i+1)+'단계</b>'+peopleSelect('step',id).replace('<select','<select aria-label="'+(i+1)+'단계 승인권자" onchange="draftSteps['+i+']=Number(this.value)"')+(draftSteps.length>1?btn('삭제','changeSteps('+i+')','bad'):'')+'</div>').join('')
-function changeSteps(i){
- if(i<0)draftSteps.push(db.people.findIndex((x,id)=>!draftSteps.includes(id)));else draftSteps.splice(i,1)
- document.querySelector('.step-edit').innerHTML=stepRows()
-}
-function saveRules(e){
- e.preventDefault()
- if(new Set(draftSteps).size!==draftSteps.length){toast('같은 승인권자가 두 단계에 있습니다. 한 단계를 바꿔 주세요.');return}
- const f=e.target.elements
- db.otRules={doctorLimit:f.doctorLimit.valueAsNumber,staffLimit:f.staffLimit.valueAsNumber,steps:[...draftSteps]};save()
 }
 
 /* Page entrance: option B at half speed. */
@@ -1775,7 +1854,7 @@ function enterPage(){
  else rise(document.querySelector('main'),8,360)
 }
 /* One popup at a time: today's event, then a missing lateness report, then unread notices. */
-function showAlerts(notices=false){return showEvent()||showLate()||notices&&showUnread()}
+function showAlerts(notices=false){return showEvent()||showLate()||showPlan()||notices&&showUnread()}
 
 const companies=['숲동물','숲애드']
 let rosterCompany=''
@@ -1784,14 +1863,14 @@ function initExtras(){
  if(db.extrasVersion)return
  db.people.forEach((x,id)=>{
   if(id>=10&&id<65&&String(x[6]).startsWith('010-0000-')){
-   if(x[1]==='테크니션'&&id%2===0){x[1]='동물보건사';if(['외과','내과'].includes(x[2]))x[2]='입원관리'}
+   if(['테크니션','동물보건사'].includes(x[1])&&id%2===0){if(['외과','내과'].includes(x[2]))x[2]='입원관리'}
    if(x[1]==='코디네이터'&&id%2&&x[2]!=='영상의학과')x[2]='행정'
   }
   x[10]||=x[2]==='행정'?'숲애드':'숲동물'
  })
  db.notes.forEach((n,i)=>{n[5]??=[2,1,1,3][i]||1;n[6]??=[]})
  const next=n=>iso(new Date(+today+n*86400000)),to=(r,o)=>({all:!r&&!o,roles:r||[],orgs:o||[],people:[]})
- db.events??=[['수의사 세미나',0,to(['수의사'])],['업무보고회',0,to(null,['원무팀','행정'])],['간호사 세미나',6,to(['테크니션','동물보건사'])],['외과 회식',9,to(null,['외과'])],['원무과 세미나',14,to(null,['원무팀'])]].map(([name,n,target],i)=>({id:'demo-'+i,name,date:next(n),target}))
+ db.events??=[['수의사 세미나',0,to(['수의사'])],['업무보고회',0,to(null,['원무팀','행정'])],['간호사 세미나',6,to(['동물보건사'])],['외과 회식',9,to(null,['외과'])],['원무과 세미나',14,to(null,['원무팀'])]].map(([name,n,target],i)=>({id:'demo-'+i,name,date:next(n),target}))
  db.extrasVersion=1
 }
 
@@ -1805,14 +1884,18 @@ function targetText(t){
 }
 const eventDate=d=>Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일 ('+'일월화수목금토'[localDate(d).getDay()]+')'
 const sortedEvents=()=>[...db.events].sort((a,b)=>a.date.localeCompare(b.date))
-const eventRow=e=>row('<span class="post"><span class="summary"><span class="subject" title="'+esc(e.name)+'">'+esc(e.name)+'</span><small>'+(e.date===day?'<b>오늘</b> · ':'')+eventDate(e.date)+' · '+esc(targetText(e.target))+'</small></span></span>','',"eventForm('"+esc(e.id)+"')")
+const eventRow=e=>row('<span class="post"><span class="summary"><span class="subject" title="'+esc(e.name)+'">'+esc(e.name)+'</span><small>'+(e.date===day?'<b>오늘</b> · ':'')+eventDate(e.date)+' · '+esc(targetText(e.target))+(emp&&eventHas(e,employeeId)?' · <b class="mine">내 일정</b>':'')+'</small></span></span>','',(emp?'eventDetail':'eventForm')+"('"+esc(e.id)+"')")
 function eventsCard(){
  const next=sortedEvents().filter(e=>e.date>=day)
- return box('병원 일정',next.length?feed(next.slice(0,4).map(eventRow).join('')):'<div class="feed"><p>예정된 병원 일정이 없습니다.</p></div>',btn(icon('plus')+'일정 등록','eventForm()','primary'),'events').replace('</article>','<div class="end">'+btn('전체 보기 ('+db.events.length+')'+icon('chevron-right'),'allEvents()','plain')+'</div></article>')
+ return box('병원 일정',next.length?feed(next.slice(0,4).map(eventRow).join('')):'<div class="feed"><p>예정된 병원 일정이 없습니다.</p></div>',emp?'':btn(icon('plus')+'일정 등록','eventForm()','primary'),'events').replace('</article>','<div class="end">'+btn('전체 보기 ('+db.events.length+')'+icon('chevron-right'),'allEvents()','plain')+'</div></article>')
 }
 function allEvents(){
  const list=sortedEvents(),part=(title,a)=>'<section class="event-list events"><h3>'+title+' '+a.length+'건</h3>'+(a.length?feed(a.map(eventRow).join('')):'<small>해당 일정이 없습니다.</small>')+'</section>'
- show('병원 일정 전체',part('예정된 일정',list.filter(e=>e.date>=day))+part('지난 일정',list.filter(e=>e.date<day).reverse())+btn(icon('plus')+'일정 등록','eventForm()','primary'))
+ show('병원 일정 전체',part('예정된 일정',list.filter(e=>e.date>=day))+part('지난 일정',list.filter(e=>e.date<day).reverse())+(emp?'':btn(icon('plus')+'일정 등록','eventForm()','primary')))
+}
+function eventDetail(id){
+ const e=db.events.find(e=>e.id===id)
+ show('병원 일정','<dl class="issue-info">'+[['일정명',e.name],['날짜',eventDate(e.date)],['대상자',targetText(e.target)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>')
 }
 function eventForm(id){
  if(emp)return
@@ -1929,17 +2012,331 @@ function noticeForm(j=-1){
  }
 }
 
+/* Approval lines (up to five steps), custom request types and the leave plan document. */
+const MAX_STEPS=5,findName=n=>db.people.findIndex(x=>x[0]===n)
+const fieldTypes=['텍스트','숫자','날짜','체크박스','단일선택','복수선택','자유양식','요청자 정보','기간','대상자']
+const newField=(name='',type='텍스트',required=true,extra={})=>({name,type,desc:'',required,options:[],...extra})
+
+/* A step is 'lead' (team leader of the requester's department), 't:직책' or 'p:직원번호'. */
+function stepLabel(s){return s==='lead'?'소속 조직 팀장':s.startsWith('t:')?'직책 · '+s.slice(2):person(+s.slice(2))?.[0]||'삭제된 직원'}
+function resolveSteps(list,id){
+ const out=[]
+ for(const s of list||[]){
+  const i=s[0]==='p'?+s.slice(2):db.people.findIndex((x,k)=>k!==id&&(s==='lead'?x[5]==='팀장'&&x[2]===person(id)[2]:x[5]===s.slice(2)))
+  if(i<0||i===id||!db.people[i]||out.some(x=>x.id===i))continue
+  out.push({id:i,name:person(i)[0],via:s==='lead'?person(id)[2]+' 팀장':s[0]==='t'?s.slice(2):''})
+ }
+ return out
+}
+const otFlow=role=>db.otRules.flows[role]||['lead']
+const otSteps=id=>resolveSteps(otFlow(person(id)[1]),id)
+const typeOf=name=>db.reqTypes.find(t=>t.name===name)
+const typeSteps=(name,id)=>resolveSteps(typeOf(name)?.steps,id)
+const stepLine=steps=>'<div class="full"><b>승인 순서</b><p class="step-line">'+(steps.length?steps.map((s,i)=>(i+1)+'단계 '+esc(s.name)+(s.via?' <small>'+esc(s.via)+'</small>':'')).join(' → '):'지정된 승인권자가 없어 관리자가 바로 처리합니다.')+'</p></div>'
+
+function initFlows(){
+ if(db.flowVersion)return
+ const demo=x=>String(x[6]).startsWith('010-0000-'),swap=v=>v==='테크니션'?'동물보건사':v
+ for(const x of db.people){x[1]=swap(x[1]);if(x[2]==='행정'&&demo(x))x[1]='경영지원'}
+ if(db.etc['관리직무'])db.etc['관리직무']=db.etc['관리직무'].filter((x,i,a)=>x[0]!=='테크니션'||!a.some(y=>y[0]==='동물보건사')).map(x=>[swap(x[0]),...x.slice(1)])
+ for(const e of db.events)e.target.roles=[...new Set(e.target.roles.map(swap))]
+ for(const r of db.records[1])if(r[4]==='테크니션')r[4]='동물보건사'
+ if(findName('이새봄')<0){
+  const i=db.people.findIndex(x=>x[2]==='행정'&&demo(x))
+  if(i>=0){db.people[i][0]='이새봄';db.people[i][5]='';db.people[i][10]=companies[0]}
+  else db.people.push(['이새봄','경영지원','행정',2,'','','','','','',companies[0]])
+ }
+ const last=findName('이새봄'),doctor=findName('노을찬')
+ for(const org of new Set(db.people.map(x=>x[2]))){
+  const team=db.people.filter((x,i)=>x[2]===org&&demo(x)&&i!==last&&i!==doctor)
+  for(const x of team)if(x[5]==='팀장')x[5]='주임'
+  if(db.people.some(x=>x[2]===org&&x[5]==='팀장'))continue
+  const lead=team.find(x=>x[1]!=='수의사')||team[0]
+  if(lead)lead[5]='팀장'
+ }
+ if(!db.people.some(x=>x[5]==='간호과장')){
+  const head=db.people.find(x=>x[1]==='동물보건사'&&x[2]==='입원관리'&&x[5]!=='팀장'&&demo(x))||db.people.find((x,i)=>x[1]==='동물보건사'&&x[5]!=='팀장'&&i!==doctor&&demo(x))
+  if(head)head[5]='간호과장'
+ }
+ const end='p:'+last
+ db.otRules.flows={수의사:doctor<0?[end]:['p:'+doctor,end],동물보건사:['lead','t:간호과장',end],경영지원:['lead',end],코디네이터:['lead',end]}
+ delete db.otRules.steps
+ const me=()=>newField('요청자','요청자 정보',false),cert=name=>({name,desc:'',builtin:'cert',fields:[me(),newField('용도')],steps:[end]})
+ db.reqTypes=[
+  {name:'회식비 지원',desc:'회식 비용을 청구합니다.',fields:[me(),newField('회식 날짜','날짜'),newField('금액 (원)','숫자'),newField('참석자','대상자'),newField('내용','자유양식')],steps:['lead',end]},
+  cert('재직증명서'),
+  {name:'휴가 신청',desc:'연차, 반차, 시차, 경조휴가를 신청합니다.',builtin:'leave',fields:[],steps:['lead',end]},
+  {name:'휴가계',desc:'휴무를 포함해 3일 이상 쉴 때 작성합니다.',builtin:'plan',fields:[],steps:['lead',end]},
+  {name:'사유서',desc:'',fields:[me(),newField('발생 날짜','날짜'),newField('구체적인 사유','자유양식')],steps:['lead']},
+  cert('경력증명서'),cert('근무확인서'),
+  {name:lateType,desc:'근무일정보다 늦게 출근했을 때 작성합니다.',builtin:'late',fields:[],steps:['lead']}]
+ for(const r of db.req){
+  if(r[4]==='종료')r[4]='취소'
+  if(r[1]==='휴가계'){if(r[6]?.leave)r[1]='휴가 신청';else r[6]??={from:'2027-01-05',to:'2027-01-07'}}
+  const x=r[6]??={}
+  if(x.steps||r[4]!=='미결재'&&x.sample===undefined)continue
+  x.steps=r[1]==='연장근로'?otSteps(r[0]):typeSteps(r[1],r[0])
+  x.done=x.sample?x.steps.slice(0,x.sample===2?MAX_STEPS:1).map(s=>({...s,at:ago(1)+'T18:00:00+09:00'})):[]
+  delete x.sample
+ }
+ db.flowVersion=1
+}
+
+/* Shared editor for approval lines: changes the given array in place. */
+function stepEditor(el,steps){
+ const titles=[...new Set([...db.people.map(x=>x[5]).filter(x=>x&&x!=='팀장'),...steps.filter(s=>s[0]==='t').map(s=>s.slice(2))])].sort((a,b)=>a.localeCompare(b,'ko'))
+ const opt=(v,label,now)=>'<option value="'+esc(v)+'" '+(v===now?'selected':'')+'>'+esc(label)+'</option>'
+ el.innerHTML=steps.map((s,i)=>'<div class="rule-row"><b>'+(i+1)+'단계</b><select aria-label="'+(i+1)+'단계 승인권자"><optgroup label="조직·직책으로 지정">'+opt('lead','소속 조직 팀장',s)+titles.map(t=>opt('t:'+t,'직책 · '+t,s)).join('')+'</optgroup><optgroup label="직원 지정">'+db.people.map((x,k)=>opt('p:'+k,x[0]+' · '+x[2]+' · '+(x[5]||x[1]),s)).join('')+'</optgroup></select>'+(steps.length>1?'<button type="button" class="bad">삭제</button>':'')+'</div>').join('')+
+ (steps.length<MAX_STEPS?'<button type="button" class="step-add">'+icon('plus')+'단계 추가</button>':'<small>승인 단계는 5단계까지 지정할 수 있습니다.</small>')
+ el.querySelectorAll('.rule-row').forEach((row,i)=>{
+  row.querySelector('select').onchange=e=>{steps[i]=e.target.value}
+  const del=row.querySelector('.bad');if(del)del.onclick=()=>{steps.splice(i,1);stepEditor(el,steps)}
+ })
+ const add=el.querySelector('.step-add')
+ if(add)add.onclick=()=>{steps.push(['lead',...db.people.map((x,k)=>'p:'+k)].find(s=>!steps.includes(s)));stepEditor(el,steps)}
+}
+const repeated=steps=>new Set(steps).size!==steps.length
+
+/* 회사설정 > 요청, 관리 > 승인 규칙 */
+let draftFlows=null
+function openRequestRules(){page(8);cat='요청';render()}
+function requestRules(){
+ draftFlows=Object.fromEntries(roles.slice(1).map(r=>[r,[...otFlow(r)]]))
+ const empty=orgs.slice(1).filter(o=>db.people.some(x=>x[2]===o)&&!db.people.some(x=>x[2]===o&&x[5]==='팀장'))
+ const limit=(name,key)=>'<label class="rule-row"><span><b>'+name+' 상세 사유 글자 수 (자)</b><small>10자부터 5,000자까지 정할 수 있습니다.</small></span><input type="number" name="'+key+'" min="10" max="5000" step="1" required value="'+db.otRules[key]+'"></label>'
+ return box(menus[p],categoryTabs()+'<form class="rules" onsubmit="saveRules(event)"><section><h2>직무별 연장근로 승인 단계</h2><small>1단계부터 차례로 승인합니다. ‘소속 조직 팀장’은 요청한 직원과 같은 조직에서 직책이 팀장인 직원입니다. 이미 접수된 요청은 접수 당시 단계를 따릅니다.</small>'+
+ (empty.length?'<p class="bad">팀장이 없는 조직: '+esc(empty.join(', '))+'. 관리 > 직원에서 직책을 ‘팀장’으로 지정해 주세요. 지정 전에는 팀장 단계를 건너뜁니다.</p>':'')+
+ roles.slice(1).map(r=>'<div class="role-flow"><h3>'+esc(r)+'</h3><div class="step-edit" data-role="'+esc(r)+'"></div></div>').join('')+'</section><section><h2>연장근로 글자 수 제한</h2>'+limit('수의사','doctorLimit')+limit('수의사 외 직원','staffLimit')+'</section><button class="primary">저장</button></form>')
+}
+function mountSteps(){for(const el of document.querySelectorAll('.step-edit[data-role]'))stepEditor(el,draftFlows[el.dataset.role])}
+function saveRules(e){
+ e.preventDefault()
+ const bad=Object.keys(draftFlows).find(r=>repeated(draftFlows[r]))
+ if(bad){toast(bad+'에 같은 승인권자가 두 번 있습니다. 한 단계를 바꿔 주세요.');return}
+ const f=e.target.elements
+ db.otRules={doctorLimit:f.doctorLimit.valueAsNumber,staffLimit:f.staffLimit.valueAsNumber,flows:{...db.otRules.flows,...draftFlows}};save()
+}
+
+/* Decisions */
+const nextStep=r=>r[4]==='미결재'?r[6]?.steps?.[r[6].done.length]:null
+const lastStep=r=>!nextStep(r)||r[6].done.length===r[6].steps.length-1
+const finalWord=r=>certificateNames.includes(r[1])?'발급':r[1].includes('사유서')?'확인':'승인'
+function requestState(r,j){
+ const next=nextStep(r)
+ let html=esc(r[4])
+ if(r[4]==='미결재'&&!emp)html='<div class="row">'+[lastStep(r)?finalWord(r):'승인','반려'].map((x,i)=>btn(x,'decide('+j+",'"+x+"')",i?'bad':x==='발급'?'issue':x==='확인'?'check':'ok')).join('')+'</div>'
+ if(next)html+='<small class="state-note">'+(r[6].done.length+1)+'/'+r[6].steps.length+'단계 '+esc(next.name)+'</small>'
+ if(canReport(r)&&(emp||r[4]==='승인'))html+=emp?'<div class="row state-note">'+btn('추가 작성','otReport('+j+')')+'</div>':'<small class="state-note">추가 작성 전</small>'
+ return html
+}
+function decide(j,v){
+ if(v==='발급')return issueDetails(j)
+ const r=db.req[j],next=nextStep(r)
+ show(v+' 처리','<p>'+esc(person(r[0])[0])+' · '+esc(r[3])+'</p>'+(next?'<p>'+(r[6].done.length+1)+'단계 승인권자 <b>'+esc(next.name)+'</b>의 '+v+(v==='승인'?'으로':'로')+' 기록합니다.</p>':'')+btn(v+' 확정','approve('+j+",'"+v+"')",'primary'))
+}
+function addLeave(row){
+ const key=recordKey(row),same=db.records[3].filter(r=>recordKey(r)===key)
+ if(isPartial(row)&&same.some(r=>!isPartial(r)))return
+ if(!isPartial(row))db.records[3]=db.records[3].filter(r=>recordKey(r)!==key)
+ db.records[3].push(row)
+}
+function approve(j,v){
+ const r=db.req[j],x=r[6],next=nextStep(r)
+ if(r[4]!=='미결재')return
+ if(next&&v!=='반려'){
+  x.done.push({...next,at:new Date().toISOString()})
+  if(x.done.length<x.steps.length){save();toast(x.done.length+'단계 승인했습니다. 다음은 '+x.steps[x.done.length].name+' 님입니다.');return}
+ }
+ r[4]=v
+ if(v==='승인'&&x?.leave)addLeave([r[0],r[2],x.start||'',x.end||'',x.leave])
+ if(v==='승인'&&x?.from)for(const d of dateSpan(x.from,x.to))if(!restDay(r[0],d))addLeave([r[0],d,'','','연차'])
+ save()
+}
+
+/* 휴가계: needed when days off and leave make three or more days in a row. */
+const dateSpan=(a,b)=>{const out=[];for(let d=a;d<=b&&out.length<400;d=dateStep(d,1))out.push(d);return out}
+const fullLeave=(id,d)=>db.records[3].some(r=>r[0]===id&&r[1]===d&&!isPartial(r))
+const restDay=(id,d)=>!!db.offs[id+'|'+d]||fullLeave(id,d)
+function restBlocks(id){
+ const asked=new Set(db.req.filter(r=>r[0]===id&&r[4]==='미결재'&&r[6]?.leave&&!/반차|시차/.test(r[6].leave)).map(r=>r[2]))
+ const plans=db.req.filter(r=>r[0]===id&&r[6]?.from&&r[4]!=='반려'),blocks=[]
+ let run=[]
+ for(let n=-30;n<=120;n++){
+  const d=dateStep(day,n)
+  if(restDay(id,d)||asked.has(d)){run.push(d);continue}
+  if(run.length>=3)blocks.push(run)
+  run=[]
+ }
+ if(run.length>=3)blocks.push(run)
+ const inside=d=>plans.some(r=>r[6].from<=d&&r[6].to>=d)
+ return blocks.filter(b=>{
+  if(b.at(-1)<day)return false
+  const leave=b.filter(d=>!db.offs[id+'|'+d])
+  return leave.length?!leave.every(inside):!b.some(inside)
+ })
+}
+const planSeen=new Set
+function showPlan(){
+ if(!emp||openingLate||modal.open||!app.querySelector('header'))return false
+ const b=restBlocks(employeeId).find(b=>!planSeen.has(employeeId+'|'+b[0]+'|'+b.at(-1)))
+ if(!b)return false
+ planSeen.add(employeeId+'|'+b[0]+'|'+b.at(-1))
+ const off=b.filter(d=>db.offs[employeeId+'|'+d]).length
+ show('휴가계를 작성해 주세요','<section class="plan-notice"><p><b>'+esc(person(employeeId)[0])+'</b> 님, 휴무를 포함해 <b>'+b.length+'일</b> 연속으로 쉽니다.</p><dl class="issue-info"><dt>기간</dt><dd>'+eventDate(b[0])+' – '+eventDate(b.at(-1))+'</dd><dt>구성</dt><dd>휴무 '+off+'일 · 휴가 '+(b.length-off)+'일</dd></dl></section><div class="actions dialog-end">'+btn('나중에','modal.close()')+btn('휴가계 작성',"planForm(employeeId,'"+b[0]+"','"+b.at(-1)+"')",'primary')+'</div>')
+ return true
+}
+function planForm(id=emp?employeeId:0,from='',to=''){
+ const b=restBlocks(id)[0]
+ if(!from&&b){from=b[0];to=b.at(-1)}
+ show('휴가계 작성','<form class="pair-form">'+(emp?'<label class="full">직원명<input value="'+esc(person(id)[0])+'" readonly></label>':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+'<label>시작 날짜<input type="date" name="from" required value="'+(from||day)+'"></label><label>종료 날짜<input type="date" name="to" required value="'+(to||dateStep(day,2))+'"></label><p class="full plan-count" role="status"></p><label class="full">사유<textarea name="reason" required maxlength="1000"></textarea></label>'+stepLine(typeSteps('휴가계',id))+'<p class="bad full" role="alert"></p><button class="primary full">신청</button></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ if(f.who)f.who.onchange=()=>planForm(Number(f.who.value))
+ const sync=()=>{
+  const days=f.from.value&&f.to.value?dateSpan(f.from.value,f.to.value):[],old=days.filter(d=>restDay(id,d)).length
+  form.querySelector('.plan-count').textContent=days.length?'총 '+days.length+'일 · 기존 휴무·휴가 '+old+'일 · 새로 쓰는 연차 '+(days.length-old)+'일':''
+  form.querySelector('[role=alert]').textContent=''
+ }
+ f.from.onchange=f.to.onchange=sync;sync()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const a=f.from.value,z=f.to.value,n=dateSpan(a,z).length,reason=f.reason.value.trim()
+  const error=z<a?'종료 날짜를 시작 날짜 이후로 입력해 주세요.':n<3?'휴가계는 휴무를 포함해 3일 이상일 때 작성합니다. 1~2일은 휴가 신청을 이용해 주세요.':n>90?'한 번에 90일까지 신청할 수 있습니다.':!reason?'사유를 입력해 주세요.':db.req.some(r=>r[0]===id&&r[6]?.from&&!['반려','취소'].includes(r[4])&&r[6].from<=z&&r[6].to>=a)?'이 기간과 겹치는 휴가계가 이미 있습니다.':''
+  if(error){form.querySelector('[role=alert]').textContent=error;return}
+  db.req.unshift([id,'휴가계',day,reason,'미결재','',{from:a,to:z,steps:typeSteps('휴가계',id),done:[]}])
+  month=day.slice(0,7);save();toast('휴가계를 신청했습니다.')
+ }
+}
+
+/* Request form built from the type definition */
+const pickList=(name,on=[])=>'<input type="search" class="people-search" aria-label="직원 검색" placeholder="이름 검색"><div class="pick-list">'+db.people.map((x,i)=>'<label data-name="'+esc(x[0])+'"><input type="checkbox" name="'+name+'" value="'+i+'" '+(on.includes(i)?'checked':'')+'><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></label>').join('')+'</div>'
+function fieldHtml(f,i,id){
+ const n='c'+i,need=f.required?' required':'',title=esc(f.name)+(f.required?'':' <small>선택</small>'),help=f.desc?'<small>'+esc(f.desc)+'</small>':''
+ const group=body=>'<fieldset class="full custom-field"><legend>'+title+'</legend>'+help+body+'</fieldset>'
+ const line=body=>'<label class="full">'+'<span>'+title+'</span>'+help+body+'</label>'
+ if(f.type==='요청자 정보'){const x=person(id);return line('<input readonly value="'+esc([x[0],x[2],x[1],x[5]].filter(Boolean).join(' · '))+'">')}
+ if(f.type==='체크박스')return group('<label class="check"><input type="checkbox" name="'+n+'" value="1">확인합니다</label>')
+ if(f.type==='단일선택')return line('<select name="'+n+'"'+need+'><option value="">선택해 주세요</option>'+f.options.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>')
+ if(f.type==='복수선택')return group(f.options.map(o=>'<label class="chip"><input type="checkbox" name="'+n+'" value="'+esc(o)+'">'+esc(o)+'</label>').join(''))
+ if(f.type==='대상자')return group('<div class="people-field">'+pickList(n)+'</div>')
+ if(f.type==='기간')return group('<div class="period-field"><input type="date" name="'+n+'" aria-label="'+esc(f.name)+' 시작 날짜"'+need+'><span>–</span><input type="date" name="'+n+'" aria-label="'+esc(f.name)+' 종료 날짜"'+need+'></div>')
+ if(f.type==='자유양식')return line('<textarea name="'+n+'" maxlength="3000"'+need+'></textarea>')
+ return line('<input name="'+n+'" maxlength="200" type="'+({숫자:'number',날짜:'date'}[f.type]||'text')+'"'+(f.type==='숫자'?' step="any"':'')+need+'>')
+}
+function fieldValue(form,f,i,id){
+ const all=[...form.querySelectorAll('[name=c'+i+']')],on=all.filter(x=>x.checked).map(x=>x.value)
+ if(f.type==='요청자 정보'){const x=person(id);return [x[0],x[2],x[1],x[5]].filter(Boolean).join(' · ')}
+ if(f.type==='체크박스')return on.length?'확인함':''
+ if(f.type==='복수선택')return on.join(', ')
+ if(f.type==='대상자')return on.map(k=>person(+k)[0]).join(', ')
+ if(f.type==='기간')return all.some(x=>x.value)?all.map(x=>x.value).join(' – '):''
+ const v=all[0].value.trim()
+ return f.type==='숫자'&&v?Number(v).toLocaleString('ko-KR',{maximumFractionDigits:10}):v
+}
+function requestForm(id=emp?employeeId:0,name=kind!=='전체 요청'&&typeOf(kind)?kind:db.reqTypes[0].name){
+ const t=typeOf(name)
+ if(t.builtin==='late')return lateForm(id)
+ if(t.builtin==='plan')return planForm(id)
+ if(t.builtin==='leave')return editLeave(-1,day,true,id)
+ show('커스텀 요청 작성','<form class="pair-form custom-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+'<label class="full">요청 종류<select name="type">'+db.reqTypes.map(x=>'<option '+(x===t?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'+(t.desc?'<p class="full type-desc">'+esc(t.desc)+'</p>':'')+t.fields.map((f,i)=>fieldHtml(f,i,id)).join('')+stepLine(resolveSteps(t.steps,id))+'<p class="bad full" role="alert"></p><button class="primary full">요청</button></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ if(f.who)f.who.onchange=()=>requestForm(Number(f.who.value),name)
+ f.type.onchange=()=>requestForm(id,f.type.value)
+ bindSearch(form)
+ form.onsubmit=e=>{
+  e.preventDefault()
+  let error=''
+  const fields=t.fields.map((x,i)=>{
+   const value=fieldValue(form,x,i,id)
+   if(!error&&x.required&&!value&&x.type!=='요청자 정보')error='‘'+x.name+'’ 항목을 입력해 주세요.'
+   if(!error&&x.type==='기간'&&value){const [a,b]=[...form.querySelectorAll('[name=c'+i+']')].map(x=>x.value);if(!a||!b||b<a)error='‘'+x.name+'’의 시작 날짜와 종료 날짜를 확인해 주세요.'}
+   return {name:x.name,type:x.type,value}
+  })
+  if(error){form.querySelector('[role=alert]').textContent=error;return}
+  const typed=fields.filter(x=>x.value&&x.type!=='요청자 정보'),reason=typed.length===1?typed[0].value:typed.map(x=>x.name+' '+x.value).join(' · ')
+  db.req.unshift([id,name,day,reason||'입력 내용 없음','미결재','',{fields,steps:resolveSteps(t.steps,id),done:[]}])
+  month=day.slice(0,7);save();toast('요청을 접수했습니다.')
+ }
+}
+function bindSearch(form){
+ for(const s of form.querySelectorAll('.people-search')){
+  s.oninput=()=>{for(const el of s.nextElementSibling.children)el.hidden=!el.dataset.name.includes(s.value.trim())}
+  s.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
+ }
+}
+
+/* 관리 > 커스텀 요청 유형 */
+function openTypes(){page(7);cat='커스텀 요청 유형';render()}
+function typePage(){
+ const rows=db.reqTypes.map((t,i)=>['<b>'+esc(t.name)+'</b>'+(t.desc?'<br><small>'+esc(t.desc)+'</small>':''),['late','plan','leave'].includes(t.builtin)?'<small>전용 양식</small>':t.fields.length+'개',esc(t.steps.map(stepLabel).join(' → ')),'<div class="row">'+btn('수정','editType('+i+')')+(t.builtin?'':btn('삭제','removeType('+i+')','bad'))+'</div>'])
+ return box(menus[p],categoryTabs()+'<section class="type-settings">'+bar('<div><h2>커스텀 요청 유형</h2><small>직원이 작성할 항목과 승인권자를 유형마다 정합니다.</small></div>',btn(icon('plus')+'요청 유형 추가','editType()','primary'))+'<div class="record-table">'+table('요청 유형|필드|승인 단계|관리',rows)+'</div></section>')
+}
+function removeType(i){
+ show('요청 유형 삭제','<p><b>'+esc(db.reqTypes[i].name)+'</b> 유형을 삭제할까요?</p><p>이미 접수된 요청은 그대로 남습니다.</p><div class="actions dialog-end">'+btn('취소','modal.close()')+btn('삭제','db.reqTypes.splice('+i+',1);save()','bad')+'</div>')
+}
+function editType(i=-1){
+ const old=db.reqTypes[i],t=structuredClone(old||{name:'',desc:'',fields:[newField('요청자','요청자 정보',false),newField()],steps:['lead']}),fixed=['late','plan','leave'].includes(t.builtin)
+ show('커스텀 요청 유형 '+(old?'수정':'추가'),'<form class="type-form"><label>커스텀 요청 유형명<input name="name" required maxlength="30" value="'+esc(t.name)+'" '+(t.builtin?'readonly':'placeholder="예: 비품 구매 요청"')+'></label><label>설명<textarea name="desc" maxlength="300">'+esc(t.desc)+'</textarea></label><section><h3>작성 항목</h3>'+(fixed?'<small>날짜와 근무 기록에 연결된 전용 양식이라 항목은 바꿀 수 없습니다.</small>':'<div class="field-edit"></div><button type="button" class="field-add">'+icon('plus')+'필드 추가</button>')+'</section><section><h3>승인 단계</h3><div class="step-edit"></div></section><p class="bad" role="alert"></p><button class="primary">저장</button></form>')
+ const form=modal.querySelector('form'),area=form.querySelector('.field-edit')
+ stepEditor(form.querySelector('.step-edit'),t.steps)
+ const draw=focus=>{
+  area.innerHTML=t.fields.map((f,k)=>'<fieldset class="field-card" data-k="'+k+'"><legend>'+(k+1)+'번 필드</legend><label>필드명<input data-p="name" maxlength="40" required value="'+esc(f.name)+'"></label><label>필드 유형<select data-p="type">'+fieldTypes.map(x=>'<option value="'+x+'" '+(x===f.type?'selected':'')+'>'+x+({'요청자 정보':' (자동기입)',대상자:' (복수선택)'}[x]||'')+'</option>').join('')+'</select></label>'+
+  (['단일선택','복수선택'].includes(f.type)?'<label class="full">선택 항목 <small>한 줄에 하나씩 적습니다.</small><textarea data-p="options" required>'+esc(f.options.join('\n'))+'</textarea></label>':'')+
+  '<label class="full">필드 설명 (선택)<input data-p="desc" maxlength="200" value="'+esc(f.desc)+'"></label><div class="bar full">'+(f.type==='요청자 정보'?'<small>직원 정보로 자동 입력됩니다.</small>':'<label class="check"><input type="checkbox" data-p="required" '+(f.required?'checked':'')+'>필수 항목</label>')+'<div class="actions"><button type="button" data-a="up" '+(k?'':'disabled')+'>위로</button><button type="button" data-a="down" '+(k<t.fields.length-1?'':'disabled')+'>아래로</button><button type="button" class="bad" data-a="del">삭제</button></div></div></fieldset>').join('')||'<small>필드를 추가해 주세요.</small>'
+  if(focus!==undefined)area.querySelector('[data-k="'+focus+'"] input')?.focus()
+ }
+ if(area){
+  draw()
+  const at=e=>+e.target.closest('.field-card').dataset.k
+  area.oninput=e=>{
+   const key=e.target.dataset.p;if(!key)return
+   t.fields[at(e)][key]=key==='required'?e.target.checked:key==='options'?e.target.value.split('\n').map(x=>x.trim()).filter(Boolean):e.target.value
+  }
+  area.onchange=e=>{if(e.target.dataset.p==='type')draw()}
+  area.onclick=e=>{
+   const a=e.target.dataset.a;if(!a)return
+   const k=at(e),[f]=t.fields.splice(k,1)
+   if(a!=='del')t.fields.splice(k+(a==='up'?-1:1),0,f)
+   draw()
+  }
+  form.querySelector('.field-add').onclick=()=>{t.fields.push(newField());draw(t.fields.length-1)}
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  t.name=form.elements.name.value.trim();t.desc=form.elements.desc.value.trim()
+  for(const f of t.fields){f.name=f.name.trim();f.options=[...new Set(f.options)]}
+  const error=!t.name?'유형명을 입력해 주세요.':['연장근로','전체 요청'].includes(t.name)||db.reqTypes.some((x,k)=>k!==i&&x.name===t.name)?'이미 사용 중인 유형명입니다. 다른 이름을 입력해 주세요.':!fixed&&!t.fields.some(f=>f.type!=='요청자 정보')?'직원이 작성할 필드를 하나 이상 추가해 주세요.':t.fields.some(f=>!f.name)?'필드명을 입력해 주세요.':t.fields.some(f=>['단일선택','복수선택'].includes(f.type)&&f.options.length<2)?'선택형 필드에는 선택 항목을 두 개 이상 적어 주세요.':repeated(t.steps)?'같은 승인권자가 두 단계에 있습니다. 한 단계를 바꿔 주세요.':''
+  if(error){form.querySelector('[role=alert]').textContent=error;return}
+  if(old)db.reqTypes[i]=t;else db.reqTypes.push(t)
+  save()
+ }
+}
+
+/* Roster display: time, template code or both */
+const rosterShow={time:true,code:true}
+function toggleShow(key,on){
+ rosterShow[key]=on
+ if(!rosterShow.time&&!rosterShow.code)rosterShow[key==='time'?'code':'time']=true
+ for(const el of document.querySelectorAll('[data-show]'))el.checked=rosterShow[el.dataset.show]
+ const area=document.querySelector('.roster-area'),left=area.firstElementChild.scrollLeft,top=area.firstElementChild.scrollTop
+ area.innerHTML=matrixGrid(recordData(),periodDates())
+ area.firstElementChild.scrollLeft=left;area.firstElementChild.scrollTop=top
+}
+const showControls=()=>[['time','근무시간'],['code','템플릿 코드']].map(([k,s])=>'<label class="leave-control"><input type="checkbox" data-show="'+k+'" '+(rosterShow[k]?'checked':'')+' onchange="toggleShow(\''+k+'\',this.checked)">'+s+'</label>').join('')
+
+/* Leave kinds share one order and one colour each. */
+const leaveRank=r=>r[4]==='연차'?0:r[4].includes('반차')?1:r[4]==='시차'?2:3
+const leaveClass=r=>'lv-'+['day','half','hour','etc'][leaveRank(r)]
+
 function key(){return p<9?menus[p]+cat:menus[p]}
-function extras(){if(p===8&&cat==='증명서 발급')return certSettings();if(p===8&&cat==='근무일정'||p===7&&cat==='근무일정 템플릿')return templatePage();if(p===8&&cat==='요청'||p===7&&cat==='승인 규칙')return requestRules();if(p===7&&cat==='직원')return staffPage();let employees=p==7&&cat=='직원',arr=employees?db.people:db.etc[key()]||[],report=p==12
+function extras(){if(p===8&&cat==='근무일정'||p===7&&cat==='근무일정 템플릿')return templatePage();if(p===8&&cat==='요청'||p===7&&cat==='승인 규칙')return requestRules();if(p===7&&cat==='커스텀 요청 유형')return typePage();if(p===7&&cat==='직원')return staffPage();let employees=p==7&&cat=='직원',arr=employees?db.people:db.etc[key()]||[],report=p==12
 return box(menus[p],(p==7||p==8?'<div class="actions">'+(p==7?groups:settings).map(x=>btn(x,"cat='"+x+"';render()",cat==x?'on':'plain')).join('')+'</div><hr>':'')+(report?datePicker()+table('직원|근무일정|출근 기록|휴가',staff().map(x=>[esc(x[0]),...[1,2,3].map(i=>db.records[i].filter(r=>person(r[0])==x&&r[1].startsWith(month)).length)])):'')+table(employees?'이름|직무|조직|관리':'항목|내용|관리',arr.map((x,j)=>[...x.slice(0,employees?3:2).map(esc),btn('수정','edit('+p+','+j+')')])),btn(icon('plus')+'추가','edit('+p+')','primary'))}
-function edit(i,j=-1,d=day){if(i===1)return editShift(j,d);if(i===3)return editLeave(j,d);if(i===4)return otForm();if(i===5)return noticeForm(j);if(i===9||i===7&&cat==='직원')return editStaff(j);let staffEdit=i==7&&cat=='직원',record=i<=3,request=i==4||i==6||emp&&i==3,arr=i==5?db.notes:request?db.req:record?db.records[i]:staffEdit?db.people:i==9?db.people:(db.etc[key()]??=[]),r=arr[j]||[],fields=[],add=(name,v='',type='text')=>fields.push('<label>'+name+(Array.isArray(type)?'<select name=f>'+type.map((s,k)=>'<option '+(s==v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>':type=='area'?'<textarea name=f required>'+esc(v)+'</textarea>':'<input name=f required type="'+type+'" value="'+esc(v)+'">')+'</label>')
+function edit(i,j=-1,d=day){if(i===1)return editShift(j,d);if(i===3)return editLeave(j,d);if(i===4)return otForm();if(i===5)return noticeForm(j);if(i===6)return requestForm();if(i===9||i===7&&cat==='직원')return editStaff(j);let staffEdit=i==7&&cat=='직원',record=i<=3,request=i==4||i==6||emp&&i==3,arr=i==5?db.notes:request?db.req:record?db.records[i]:staffEdit?db.people:i==9?db.people:(db.etc[key()]??=[]),r=arr[j]||[],fields=[],add=(name,v='',type='text')=>fields.push('<label>'+name+(Array.isArray(type)?'<select name=f>'+type.map((s,k)=>'<option '+(s==v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>':type=='area'?'<textarea name=f required>'+esc(v)+'</textarea>':'<input name=f required type="'+type+'" value="'+esc(v)+'">')+'</label>')
 if((record||request)&&!emp)add('직원',person(r[0]??(record&&filterPerson!=='all'?+filterPerson:0))[0],db.people.map(x=>x[0]))
 if(i==5){add('제목',r[0]);add('내용',r[2],'area')}
 else if(record||request){if(i==6)add('요청 종류','',types);add('날짜',r[1]||d,'date');if(i!=3&&i!=6){add('시작 시간',r[2]||(i==4?'18:00':'09:00'),'time');add('종료 시간',r[3]||(i==4?'20:00':'18:00'),'time')}if(i!=2)add(request?'사유':i==3?'휴가 유형':'근무 유형',r[4]||(request?'':i==3?'연차':'주간'))}
 else if(staffEdit||i==9){add('이름',r[0]);add('직무',r[1],roles.slice(1));add('조직',r[2],orgs.slice(1))}
 else{add('항목',r[0]);add('내용',r[1],'area')}
 show(menus[i]+' · '+(j<0?'등록':'수정'),'<form>'+fields.join('')+'<button class="primary">저장</button></form>')
-if(i===6)watchType()
 modal.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target).getAll('f'),id=(record||request)&&!emp?e.target.querySelector('select').selectedIndex:employeeId;if((record||request)&&!emp)f.shift()
 let k=i==6?f.shift():i==3?'휴가계':'연장근로',v=i==5?newNotice(f[0],f[1],arr[j]):request?[id,k,f[0],f.at(-1),'미결재',i==4?f[1]+'–'+f[2]:'']:record?[id,f[0],i==3?'':f[1],i==3?'':f[2],i==3?f[1]:f[3]||'']:staffEdit||i==9?[...f,r[3]??2]:f
 if(j<0){if(staffEdit)arr.push(v);else arr.unshift(v)}else arr[j]=v;save()}}
@@ -1973,7 +2370,7 @@ function render(){
  sel(roles,role,"updateFilter('role',this.value)")+
  sel(orgs,org,"updateFilter('org',this.value)")+'</div>':''
  const inlineDate=theme!=='E'&&p===0, dateText='2026년 12월 30일(수)';document.body.className=theme;let tools=btn(icon('refresh-cw')+'새로고침','location.reload()','plain')+btn(icon('circle-help')+'도움말',`show('도움말','<p>직원 모드에서 요청을 등록하고 관리자 모드에서 결재할 수 있습니다.</p><p>예시 데이터는 현재 브라우저에만 저장됩니다. 실제 개인정보를 입력하지 마세요.</p>')`,'plain')+btn(icon('settings')+'설정',emp?'edit(9,emp?employeeId:0)':go(8),'plain')+btn(icon('log-out')+'로그아웃','logout()','plain')
-app.innerHTML='<header><div class="brand"><button type="button" class="home-logo" aria-label="숲동물의료센터 홈으로 이동" title="홈으로 이동" onclick="page(0)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkgAAACUCAYAAABofdbSAAAACXBIWXMAAAsTAAALEwEAmpwYAAALamlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgNzkuNTY2ZWJjNSwgMjAyMi8wNS8wOS0wNzoyMjoyOSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0xMS0wNlQxNDo1NDozNyswOTowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNC0wNS0zMVQxNTowNzo1MyswOTowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjQtMDUtMzFUMTU6MDc6NTMrMDk6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjI4YjI2M2YyLTY3ZmItNjE0Zi1hMmI0LWQ4MWIyNjhiNTFlZiIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjEyYWE2ZmEwLWQyNzktZGU0ZS05NmJjLWUzYTNkMGFjYmNlZiIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjFlZTE4NWYwLThhMTgtYzQ0MC1hZDVkLTgyMGMxYjJiMjU1YyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgdGlmZjpPcmllbnRhdGlvbj0iMSIgdGlmZjpYUmVzb2x1dGlvbj0iNzIwMDAwLzEwMDAwIiB0aWZmOllSZXNvbHV0aW9uPSI3MjAwMDAvMTAwMDAiIHRpZmY6UmVzb2x1dGlvblVuaXQ9IjIiIGV4aWY6Q29sb3JTcGFjZT0iNjU1MzUiIGV4aWY6UGl4ZWxYRGltZW5zaW9uPSI1ODQiIGV4aWY6UGl4ZWxZRGltZW5zaW9uPSIxNDgiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjFlZTE4NWYwLThhMTgtYzQ0MC1hZDVkLTgyMGMxYjJiMjU1YyIgc3RFdnQ6d2hlbj0iMjAyMy0xMS0wNlQxNDo1NDozNyswOTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpiODFmYTc3Ny0zYWM2LWFmNDEtOTE1Yi01YzgwMzIzZmNmOWQiIHN0RXZ0OndoZW49IjIwMjMtMTEtMDZUMTU6MDI6MTArMDk6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy40IChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6YzlmMTBiZjctMjA0NC1hMzQxLTk5OTAtNjBkMzZkZGRlZGQ3IiBzdEV2dDp3aGVuPSIyMDI0LTA1LTMxVDE1OjA3OjUzKzA5OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjMuNCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNvbnZlcnRlZCIgc3RFdnQ6cGFyYW1ldGVycz0iZnJvbSBhcHBsaWNhdGlvbi92bmQuYWRvYmUucGhvdG9zaG9wIHRvIGltYWdlL3BuZyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iZGVyaXZlZCIgc3RFdnQ6cGFyYW1ldGVycz0iY29udmVydGVkIGZyb20gYXBwbGljYXRpb24vdm5kLmFkb2JlLnBob3Rvc2hvcCB0byBpbWFnZS9wbmciLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjI4YjI2M2YyLTY3ZmItNjE0Zi1hMmI0LWQ4MWIyNjhiNTFlZiIgc3RFdnQ6d2hlbj0iMjAyNC0wNS0zMVQxNTowNzo1MyswOTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDwvcmRmOlNlcT4gPC94bXBNTTpIaXN0b3J5PiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpjOWYxMGJmNy0yMDQ0LWEzNDEtOTk5MC02MGQzNmRkZGVkZDciIHN0UmVmOmRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo2YThlZmRjYS0zYWRjLTVhNDktODQ2NC1mYjY3ZWY4YzczZjEiIHN0UmVmOm9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDoxZWUxODVmMC04YTE4LWM0NDAtYWQ1ZC04MjBjMWIyYjI1NWMiLz4gPHBob3Rvc2hvcDpUZXh0TGF5ZXJzPiA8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" alt="숲동물의료센터"></button><h2>근태관리 '+(emp?'직원':'관리자')+'</h2>'+(inlineDate?'<time datetime="2026-12-30">'+dateText+'</time>':'')+'</div>'+btn(icon('menu')+'<span class="sr">메뉴</span>',"document.querySelector('nav').classList.toggle('open')",'mobile')+'<div class="grow"></div><div class="actions tools">'+tools+'</div>'+btn(icon('repeat-2')+(emp?'관리자':'직원')+(theme=='E'?' 모드로 전환':' 모드'), 'emp=!emp;role=roles[0];org=orgs[0];page(0)','soft')+'</header><div class="shell"><main>'+bar(inlineDate?'':'<h1>'+(p?menus[p]:dateText)+'</h1>',emp?employeePicker():(theme==='E'?filters:''),inlineDate?'top compact':'top')+(p==0?home():p<=3?records():p==5?notices(false):p<=6?requests(p):p==10?payPage():p==9?box('내 정보',esc(person(emp?employeeId:0).slice(0,3).join(' · ')),btn('수정','edit(9,emp?employeeId:0)')):extras())+'</main><nav>'+(side?filters:'')+[0,1,2,3,4,5,6,10,7,8,9].filter(i=>!emp||![7,8].includes(i)).map(i=>([7].includes(i)?'<hr>':'')+navigationItem(i)).join('')+'<div class="mobile">'+tools+'</div></nav></div>';if(inlineDate)for(const button of document.querySelectorAll('header .tools button')){button.title=button.textContent.trim();button.setAttribute('aria-label',button.title)}if(theme=='E'&&innerWidth>1260){const tools=document.querySelector('header .tools');tools.lastElementChild.before(document.querySelector('header>.soft'))}headerObserver.disconnect();headerObserver.observe(app.querySelector('header'));measureHeader();alignRequests();if(p===8&&cat==='증명서 발급')showSources()}
+app.innerHTML='<header><div class="brand"><button type="button" class="home-logo" aria-label="숲동물의료센터 홈으로 이동" title="홈으로 이동" onclick="page(0)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkgAAACUCAYAAABofdbSAAAACXBIWXMAAAsTAAALEwEAmpwYAAALamlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgNzkuNTY2ZWJjNSwgMjAyMi8wNS8wOS0wNzoyMjoyOSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0xMS0wNlQxNDo1NDozNyswOTowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNC0wNS0zMVQxNTowNzo1MyswOTowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjQtMDUtMzFUMTU6MDc6NTMrMDk6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjI4YjI2M2YyLTY3ZmItNjE0Zi1hMmI0LWQ4MWIyNjhiNTFlZiIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjEyYWE2ZmEwLWQyNzktZGU0ZS05NmJjLWUzYTNkMGFjYmNlZiIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjFlZTE4NWYwLThhMTgtYzQ0MC1hZDVkLTgyMGMxYjJiMjU1YyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgdGlmZjpPcmllbnRhdGlvbj0iMSIgdGlmZjpYUmVzb2x1dGlvbj0iNzIwMDAwLzEwMDAwIiB0aWZmOllSZXNvbHV0aW9uPSI3MjAwMDAvMTAwMDAiIHRpZmY6UmVzb2x1dGlvblVuaXQ9IjIiIGV4aWY6Q29sb3JTcGFjZT0iNjU1MzUiIGV4aWY6UGl4ZWxYRGltZW5zaW9uPSI1ODQiIGV4aWY6UGl4ZWxZRGltZW5zaW9uPSIxNDgiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjFlZTE4NWYwLThhMTgtYzQ0MC1hZDVkLTgyMGMxYjJiMjU1YyIgc3RFdnQ6d2hlbj0iMjAyMy0xMS0wNlQxNDo1NDozNyswOTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpiODFmYTc3Ny0zYWM2LWFmNDEtOTE1Yi01YzgwMzIzZmNmOWQiIHN0RXZ0OndoZW49IjIwMjMtMTEtMDZUMTU6MDI6MTArMDk6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy40IChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6YzlmMTBiZjctMjA0NC1hMzQxLTk5OTAtNjBkMzZkZGRlZGQ3IiBzdEV2dDp3aGVuPSIyMDI0LTA1LTMxVDE1OjA3OjUzKzA5OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjMuNCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNvbnZlcnRlZCIgc3RFdnQ6cGFyYW1ldGVycz0iZnJvbSBhcHBsaWNhdGlvbi92bmQuYWRvYmUucGhvdG9zaG9wIHRvIGltYWdlL3BuZyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iZGVyaXZlZCIgc3RFdnQ6cGFyYW1ldGVycz0iY29udmVydGVkIGZyb20gYXBwbGljYXRpb24vdm5kLmFkb2JlLnBob3Rvc2hvcCB0byBpbWFnZS9wbmciLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjI4YjI2M2YyLTY3ZmItNjE0Zi1hMmI0LWQ4MWIyNjhiNTFlZiIgc3RFdnQ6d2hlbj0iMjAyNC0wNS0zMVQxNTowNzo1MyswOTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDwvcmRmOlNlcT4gPC94bXBNTTpIaXN0b3J5PiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpjOWYxMGJmNy0yMDQ0LWEzNDEtOTk5MC02MGQzNmRkZGVkZDciIHN0UmVmOmRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo2YThlZmRjYS0zYWRjLTVhNDktODQ2NC1mYjY3ZWY4YzczZjEiIHN0UmVmOm9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDoxZWUxODVmMC04YTE4LWM0NDAtYWQ1ZC04MjBjMWIyYjI1NWMiLz4gPHBob3Rvc2hvcDpUZXh0TGF5ZXJzPiA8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" alt="숲동물의료센터"></button><h2>근태관리 '+(emp?'직원':'관리자')+'</h2>'+(inlineDate?'<time datetime="2026-12-30">'+dateText+'</time>':'')+'</div>'+btn(icon('menu')+'<span class="sr">메뉴</span>',"document.querySelector('nav').classList.toggle('open')",'mobile')+'<div class="grow"></div><div class="actions tools">'+tools+'</div>'+btn(icon('repeat-2')+(emp?'관리자':'직원')+(theme=='E'?' 모드로 전환':' 모드'), 'emp=!emp;role=roles[0];org=orgs[0];page(0)','soft')+'</header><div class="shell"><main>'+bar(inlineDate?'':'<h1>'+(p?menus[p]:dateText)+'</h1>',emp?employeePicker():(theme==='E'?filters:''),inlineDate?'top compact':'top')+(p==0?home():p<=3?records():p==5?notices(false):p===6&&!emp&&cat==='증명서 발급'?certSettings():p<=6?requests(p):p==10?payPage():p==9?box('내 정보',esc(person(emp?employeeId:0).slice(0,3).join(' · ')),btn('수정','edit(9,emp?employeeId:0)')):extras())+'</main><nav>'+(side?filters:'')+[0,1,2,3,4,5,6,10,7,8,9].filter(i=>!emp||![7,8].includes(i)).map(i=>([7].includes(i)?'<hr>':'')+navigationItem(i)).join('')+'<div class="mobile">'+tools+'</div></nav></div>';if(inlineDate)for(const button of document.querySelectorAll('header .tools button')){button.title=button.textContent.trim();button.setAttribute('aria-label',button.title)}if(theme=='E'&&innerWidth>1260){const tools=document.querySelector('header .tools');tools.lastElementChild.before(document.querySelector('header>.soft'))}headerObserver.disconnect();headerObserver.observe(app.querySelector('header'));measureHeader();alignRequests();if(p===6&&cat==='증명서 발급')showSources();mountSteps()}
 function logout(){app.innerHTML='<main style="max-width:448px;margin:10vh auto"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkgAAACUCAYAAABofdbSAAAACXBIWXMAAAsTAAALEwEAmpwYAAALamlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgNzkuNTY2ZWJjNSwgMjAyMi8wNS8wOS0wNzoyMjoyOSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0xMS0wNlQxNDo1NDozNyswOTowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNC0wNS0zMVQxNTowNzo1MyswOTowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjQtMDUtMzFUMTU6MDc6NTMrMDk6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjI4YjI2M2YyLTY3ZmItNjE0Zi1hMmI0LWQ4MWIyNjhiNTFlZiIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjEyYWE2ZmEwLWQyNzktZGU0ZS05NmJjLWUzYTNkMGFjYmNlZiIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjFlZTE4NWYwLThhMTgtYzQ0MC1hZDVkLTgyMGMxYjJiMjU1YyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgdGlmZjpPcmllbnRhdGlvbj0iMSIgdGlmZjpYUmVzb2x1dGlvbj0iNzIwMDAwLzEwMDAwIiB0aWZmOllSZXNvbHV0aW9uPSI3MjAwMDAvMTAwMDAiIHRpZmY6UmVzb2x1dGlvblVuaXQ9IjIiIGV4aWY6Q29sb3JTcGFjZT0iNjU1MzUiIGV4aWY6UGl4ZWxYRGltZW5zaW9uPSI1ODQiIGV4aWY6UGl4ZWxZRGltZW5zaW9uPSIxNDgiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjFlZTE4NWYwLThhMTgtYzQ0MC1hZDVkLTgyMGMxYjJiMjU1YyIgc3RFdnQ6d2hlbj0iMjAyMy0xMS0wNlQxNDo1NDozNyswOTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpiODFmYTc3Ny0zYWM2LWFmNDEtOTE1Yi01YzgwMzIzZmNmOWQiIHN0RXZ0OndoZW49IjIwMjMtMTEtMDZUMTU6MDI6MTArMDk6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy40IChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6YzlmMTBiZjctMjA0NC1hMzQxLTk5OTAtNjBkMzZkZGRlZGQ3IiBzdEV2dDp3aGVuPSIyMDI0LTA1LTMxVDE1OjA3OjUzKzA5OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjMuNCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNvbnZlcnRlZCIgc3RFdnQ6cGFyYW1ldGVycz0iZnJvbSBhcHBsaWNhdGlvbi92bmQuYWRvYmUucGhvdG9zaG9wIHRvIGltYWdlL3BuZyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iZGVyaXZlZCIgc3RFdnQ6cGFyYW1ldGVycz0iY29udmVydGVkIGZyb20gYXBwbGljYXRpb24vdm5kLmFkb2JlLnBob3Rvc2hvcCB0byBpbWFnZS9wbmciLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjI4YjI2M2YyLTY3ZmItNjE0Zi1hMmI0LWQ4MWIyNjhiNTFlZiIgc3RFdnQ6d2hlbj0iMjAyNC0wNS0zMVQxNTowNzo1MyswOTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDwvcmRmOlNlcT4gPC94bXBNTTpIaXN0b3J5PiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpjOWYxMGJmNy0yMDQ0LWEzNDEtOTk5MC02MGQzNmRkZGVkZDciIHN0UmVmOmRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo2YThlZmRjYS0zYWRjLTVhNDktODQ2NC1mYjY3ZWY4YzczZjEiIHN0UmVmOm9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDoxZWUxODVmMC04YTE4LWM0NDAtYWQ1ZC04MjBjMWIyYjI1NWMiLz4gPHBob3Rvc2hvcDpUZXh0TGF5ZXJzPiA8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"><h1>근태관리 시안</h1><p>예시 계정으로 둘러보기</p><div class="actions">'+btn('관리자 로그인','emp=false;page(0)')+btn('직원 로그인','emp=true;page(0)')+'</div></main>'}
 matchMedia('(min-width:1261px)').addEventListener('change',()=>{if(document.querySelector('header')&&theme=='E')render()});if(!localStorage.getItem('forestDemo3')){db.records[2].push([7,ago(1),'09:00','',''],[8,ago(1),'09:00','','']);db.etc['관리조직']=orgs.slice(1).map(x=>[x,'진료센터']);db.etc['관리직무']=roles.slice(1).map(x=>[x,'기본 직무']);db.etc['회사설정일반']=[['회사명','숲동물의료센터'],['시간대','Asia/Seoul']]}
 seedRecords()
