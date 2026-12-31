@@ -581,6 +581,14 @@ dialog:has(.issue-form){width:min(640px,94vw)}
 dialog .rules>.rule-row>b{width:144px}
 main>article.wide+.grid{margin-top:24px}
 @media(max-width:480px){dialog .rules>.rule-row{display:grid;gap:8px}dialog .rules>.rule-row>b{width:auto}}
+
+/* Employment status, annual leave, full payslip */
+.hr-part{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}.hr-part .bar{margin:0}.hr-part .line{min-height:40px;font-size:14px;font-weight:400}.hr-part .line:hover{background:none}
+.leave-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}.leave-sum>div{display:grid;gap:4px;padding:12px 8px;border:1px solid var(--line);border-radius:8px;text-align:center}.leave-sum b{font-size:16px}
+.hr-part summary{cursor:pointer;min-height:32px;font-size:14px}
+.staff-view{margin:0 0 16px}.type-move{min-width:40px;padding:0}.roster td.away{background:#f6f6f6}
+.pay-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;margin-top:8px}.pay-info>div{display:flex;justify-content:space-between;gap:8px;font-size:14px}.pay-info span{text-align:right;overflow-wrap:anywhere}.pay-info small{flex:none;max-width:60%}
+@media(max-width:480px){.leave-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.pay-info{grid-template-columns:1fr}.hr-part>.bar{flex-wrap:wrap}}
 </style><div id="app"></div><dialog id="modal"></dialog><div id="toast" role=status></div>
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var XLSX={};function make_xlsx_lib(e){e.version="0.20.3";var r=1200,t=1252;var a;var n=[874,932,936,949,950,1250,1251,1252,1253,1254,1255,1256,1257,1258,1e4];var i={0:1252,1:65001,2:65001,77:1e4,128:932,129:949,130:1361,134:936,136:950,161:1253,162:1254,163:1258,177:1255,178:1256,186:1257,204:1251,222:874,238:1250,255:1252,69:6969};var s=function(e){if(n.indexOf(e)==-1)return;t=i[0]=e};function f(){s(1252)}var l=function(e){r=e;s(e)};function o(){l(1200);f()}function c(e){var r=[];for(var t=0,a=e.length;t<a;++t)r[t]=e.charCodeAt(t);return r}function u(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t)+(e.charCodeAt(2*t+1)<<8));return r.join("")}function h(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e[2*t]+(e[2*t+1]<<8));return r.join("")}function d(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t+1)+(e.charCodeAt(2*t)<<8));return r.join("")}var v=function(e){var r=e.charCodeAt(0),t=e.charCodeAt(1);if(r==255&&t==254)return u(e.slice(2));if(r==254&&t==255)return d(e.slice(2));if(r==65279)return e.slice(1);return e};var p=function fT(e){return String.fromCharCode(e)};var m=function lT(e){return String.fromCharCode(e)};function b(e){a=e;l=function(e){r=e;s(e)};v=function(e){if(e.charCodeAt(0)===255&&e.charCodeAt(1)===254){return a.utils.decode(1200,c(e.slice(2)))}return e};p=function n(e){if(r===1200)return String.fromCharCode(e);return a.utils.decode(r,[e&255,e>>8])[0]};m=function i(e){return a.utils.decode(t,[e])[0]};ma()}var g=null;var w=true;var k="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";function T(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);i=t>>2;a=e.charCodeAt(o++);s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function y(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);if(t>255)t=95;i=t>>2;a=e.charCodeAt(o++);if(a>255)a=95;s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);if(n>255)n=95;f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function E(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e[o++];i=t>>2;a=e[o++];s=(t&3)<<4|a>>4;n=e[o++];f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function _(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;if(e.slice(0,5)=="data:"){var o=e.slice(0,1024).indexOf(";base64,");if(o>-1)e=e.slice(o+8)}e=e.replace(/[^\w\+\/\=]/g,"");for(var o=0;o<e.length;){i=k.indexOf(e.charAt(o++));s=k.indexOf(e.charAt(o++));t=i<<2|s>>4;r+=String.fromCharCode(t);f=k.indexOf(e.charAt(o++));a=(s&15)<<4|f>>2;if(f!==64){r+=String.fromCharCode(a)}l=k.indexOf(e.charAt(o++));n=(f&3)<<6|l;if(l!==64){r+=String.fromCharCode(n)}}return r}var S=function(){return typeof Buffer!=="undefined"&&typeof undefined!=="undefined"&&typeof{}!=="undefined"&&!!{}.node}();var x=function(){if(typeof Buffer!=="undefined"){var e=!Buffer.from;if(!e)try{Buffer.from("foo","utf8")}catch(r){e=true}return e?function(e,r){return r?new Buffer(e,r):new Buffer(e)}:Buffer.from.bind(Buffer)}return function(){}}();var A=function(){if(typeof Buffer==="undefined")return false;var e=x([65,0]);if(!e)return false;var r=e.toString("utf16le");return r.length==1}();function C(e){if(S)return Buffer.alloc?Buffer.alloc(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}function I(e){if(S)return Buffer.allocUnsafe?Buffer.allocUnsafe(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}var O=function oT(e){if(S)return x(e,"binary");return e.split("").map(function(e){return e.charCodeAt(0)&255})};function R(e){if(typeof ArrayBuffer==="undefined")return O(e);var r=new ArrayBuffer(e.length),t=new Uint8Array(r);for(var a=0;a!=e.length;++a)t[a]=e.charCodeAt(a)&255;return r}function N(e){if(Array.isArray(e))return e.map(function(e){return String.fromCharCode(e)}).join("");var r=[];for(var t=0;t<e.length;++t)r[t]=String.fromCharCode(e[t]);return r.join("")}function F(e){if(typeof Uint8Array==="undefined")throw new Error("Unsupported");return new Uint8Array(e)}function D(e){if(typeof ArrayBuffer=="undefined")throw new Error("Unsupported");if(e instanceof ArrayBuffer)return D(new Uint8Array(e));var r=new Array(e.length);for(var t=0;t<e.length;++t)r[t]=e[t];return r}var P=S?function(e){return Buffer.concat(e.map(function(e){return Buffer.isBuffer(e)?e:x(e)}))}:function(e){if(typeof Uint8Array!=="undefined"){var r=0,t=0;for(r=0;r<e.length;++r)t+=e[r].length;var a=new Uint8Array(t);var n=0;for(r=0,t=0;r<e.length;t+=n,++r){n=e[r].length;if(e[r]instanceof Uint8Array)a.set(e[r],t);else if(typeof e[r]=="string")a.set(new Uint8Array(O(e[r])),t);else a.set(new Uint8Array(e[r]),t)}return a}return[].concat.apply([],e.map(function(e){return Array.isArray(e)?e:[].slice.call(e)}))};function L(e){var r=[],t=0,a=e.length+250;var n=C(e.length+255);for(var i=0;i<e.length;++i){var s=e.charCodeAt(i);if(s<128)n[t++]=s;else if(s<2048){n[t++]=192|s>>6&31;n[t++]=128|s&63}else if(s>=55296&&s<57344){s=(s&1023)+64;var f=e.charCodeAt(++i)&1023;n[t++]=240|s>>8&7;n[t++]=128|s>>2&63;n[t++]=128|f>>6&15|(s&3)<<4;n[t++]=128|f&63}else{n[t++]=224|s>>12&15;n[t++]=128|s>>6&63;n[t++]=128|s&63}if(t>a){r.push(n.slice(0,t));t=0;n=C(65535);a=65530}}r.push(n.slice(0,t));return P(r)}var M=/\u0000/g,U=/[\u0001-\u0006]/g;function B(e){var r="",t=e.length-1;while(t>=0)r+=e.charAt(t--);return r}function W(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}function z(e,r){var t=""+e;return t.length>=r?t:yr(" ",r-t.length)+t}function H(e,r){var t=""+e;return t.length>=r?t:t+yr(" ",r-t.length)}function V(e,r){var t=""+Math.round(e);return t.length>=r?t:yr("0",r-t.length)+t}function X(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}var G=Math.pow(2,32);function j(e,r){if(e>G||e<-G)return V(e,r);var t=Math.round(e);return X(t,r)}function K(e,r){r=r||0;return e.length>=7+r&&(e.charCodeAt(r)|32)===103&&(e.charCodeAt(r+1)|32)===101&&(e.charCodeAt(r+2)|32)===110&&(e.charCodeAt(r+3)|32)===101&&(e.charCodeAt(r+4)|32)===114&&(e.charCodeAt(r+5)|32)===97&&(e.charCodeAt(r+6)|32)===108}var Y=[["Sun","Sunday"],["Mon","Monday"],["Tue","Tuesday"],["Wed","Wednesday"],["Thu","Thursday"],["Fri","Friday"],["Sat","Saturday"]];var Z=[["J","Jan","January"],["F","Feb","February"],["M","Mar","March"],["A","Apr","April"],["M","May","May"],["J","Jun","June"],["J","Jul","July"],["A","Aug","August"],["S","Sep","September"],["O","Oct","October"],["N","Nov","November"],["D","Dec","December"]];function J(e){if(!e)e={};e[0]="General";e[1]="0";e[2]="0.00";e[3]="#,##0";e[4]="#,##0.00";e[9]="0%";e[10]="0.00%";e[11]="0.00E+00";e[12]="# ?/?";e[13]="# ??/??";e[14]="m/d/yy";e[15]="d-mmm-yy";e[16]="d-mmm";e[17]="mmm-yy";e[18]="h:mm AM/PM";e[19]="h:mm:ss AM/PM";e[20]="h:mm";e[21]="h:mm:ss";e[22]="m/d/yy h:mm";e[37]="#,##0 ;(#,##0)";e[38]="#,##0 ;[Red](#,##0)";e[39]="#,##0.00;(#,##0.00)";e[40]="#,##0.00;[Red](#,##0.00)";e[45]="mm:ss";e[46]="[h]:mm:ss";e[47]="mmss.0";e[48]="##0.0E+0";e[49]="@";e[56]='"上午/下午 "hh"時"mm"分"ss"秒 "';return e}var q={0:"General",1:"0",2:"0.00",3:"#,##0",4:"#,##0.00",9:"0%",10:"0.00%",11:"0.00E+00",12:"# ?/?",13:"# ??/??",14:"m/d/yy",15:"d-mmm-yy",16:"d-mmm",17:"mmm-yy",18:"h:mm AM/PM",19:"h:mm:ss AM/PM",20:"h:mm",21:"h:mm:ss",22:"m/d/yy h:mm",37:"#,##0 ;(#,##0)",38:"#,##0 ;[Red](#,##0)",39:"#,##0.00;(#,##0.00)",40:"#,##0.00;[Red](#,##0.00)",45:"mm:ss",46:"[h]:mm:ss",47:"mmss.0",48:"##0.0E+0",49:"@",56:'"上午/下午 "hh"時"mm"分"ss"秒 "'};var Q={5:37,6:38,7:39,8:40,23:0,24:0,25:0,26:0,27:14,28:14,29:14,30:14,31:14,50:14,51:14,52:14,53:14,54:14,55:14,56:14,57:14,58:14,59:1,60:2,61:3,62:4,67:9,68:10,69:12,70:13,71:14,72:14,73:15,74:16,75:17,76:20,77:21,78:22,79:45,80:46,81:47,82:0};var ee={5:'"$"#,##0_);\\("$"#,##0\\)',63:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',41:'_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'};function re(e,r,t){var a=e<0?-1:1;var n=e*a;var i=0,s=1,f=0;var l=1,o=0,c=0;var u=Math.floor(n);while(o<r){u=Math.floor(n);f=u*s+i;c=u*o+l;if(n-u<5e-8)break;n=1/(n-u);i=s;s=f;l=o;o=c}if(c>r){if(o>r){c=l;f=i}else{c=o;f=s}}if(!t)return[0,a*f,c];var h=Math.floor(a*f/c);return[h,a*f-h*c,c]}function te(e){var r=e.toPrecision(16);if(r.indexOf("e")>-1){var t=r.slice(0,r.indexOf("e"));t=t.indexOf(".")>-1?t.slice(0,t.slice(0,2)=="0."?17:16):t.slice(0,15)+yr("0",t.length-15);return t+r.slice(r.indexOf("e"))}var a=r.indexOf(".")>-1?r.slice(0,r.slice(0,2)=="0."?17:16):r.slice(0,15)+yr("0",r.length-15);return Number(a)}function ae(e,r,t){if(e>2958465||e<0)return null;e=te(e);var a=e|0,n=Math.floor(86400*(e-a)),i=0;var s=[];var f={D:a,T:n,u:86400*(e-a)-n,y:0,m:0,d:0,H:0,M:0,S:0,q:0};if(Math.abs(f.u)<1e-6)f.u=0;if(r&&r.date1904)a+=1462;if(f.u>.9999){f.u=0;if(++n==86400){f.T=n=0;++a;++f.D}}if(a===60){s=t?[1317,10,29]:[1900,2,29];i=3}else if(a===0){s=t?[1317,8,29]:[1900,1,0];i=6}else{if(a>60)--a;var l=new Date(1900,0,1);l.setDate(l.getDate()+a-1);s=[l.getFullYear(),l.getMonth()+1,l.getDate()];i=l.getDay();if(a<60)i=(i+6)%7;if(t)i=ce(l,s)}f.y=s[0];f.m=s[1];f.d=s[2];f.S=n%60;n=Math.floor(n/60);f.M=n%60;n=Math.floor(n/60);f.H=n;f.q=i;return f}function ne(e){return e.indexOf(".")==-1?e:e.replace(/(?:\.0*|(\.\d*[1-9])0+)$/,"$1")}function ie(e){if(e.indexOf("E")==-1)return e;return e.replace(/(?:\.0*|(\.\d*[1-9])0+)[Ee]/,"$1E").replace(/(E[+-])(\d)$/,"$10$2")}function se(e){var r=e<0?12:11;var t=ne(e.toFixed(12));if(t.length<=r)return t;t=e.toPrecision(10);if(t.length<=r)return t;return e.toExponential(5)}function fe(e){var r=ne(e.toFixed(11));return r.length>(e<0?12:11)||r==="0"||r==="-0"?e.toPrecision(6):r}function le(e){if(!isFinite(e))return isNaN(e)?"#NUM!":"#DIV/0!";var r=Math.floor(Math.log(Math.abs(e))*Math.LOG10E),t;if(r>=-4&&r<=-1)t=e.toPrecision(10+r);else if(Math.abs(r)<=9)t=se(e);else if(r===10)t=e.toFixed(10).substr(0,12);else t=fe(e);return ne(ie(t.toUpperCase()))}function oe(e,r){switch(typeof e){case"string":return e;case"boolean":return e?"TRUE":"FALSE";case"number":return(e|0)===e?e.toString(10):le(e);case"undefined":return"";case"object":if(e==null)return"";if(e instanceof Date)return ze(14,dr(e,r&&r.date1904),r);}throw new Error("unsupported value in General format: "+e)}function ce(e,r){r[0]-=581;var t=e.getDay();if(e<60)t=(t+6)%7;return t}function ue(e,r,t,a){var n="",i=0,s=0,f=t.y,l,o=0;switch(e){case 98:f=t.y+543;case 121:switch(r.length){case 1:;case 2:l=f%100;o=2;break;default:l=f%1e4;o=4;break;}break;case 109:switch(r.length){case 1:;case 2:l=t.m;o=r.length;break;case 3:return Z[t.m-1][1];case 5:return Z[t.m-1][0];default:return Z[t.m-1][2];}break;case 100:switch(r.length){case 1:;case 2:l=t.d;o=r.length;break;case 3:return Y[t.q][0];default:return Y[t.q][1];}break;case 104:switch(r.length){case 1:;case 2:l=1+(t.H+11)%12;o=r.length;break;default:throw"bad hour format: "+r;}break;case 72:switch(r.length){case 1:;case 2:l=t.H;o=r.length;break;default:throw"bad hour format: "+r;}break;case 77:switch(r.length){case 1:;case 2:l=t.M;o=r.length;break;default:throw"bad minute format: "+r;}break;case 115:if(r!="s"&&r!="ss"&&r!=".0"&&r!=".00"&&r!=".000")throw"bad second format: "+r;if(t.u===0&&(r=="s"||r=="ss"))return W(t.S,r.length);if(a>=2)s=a===3?1e3:100;else s=a===1?10:1;i=Math.round(s*(t.S+t.u));if(i>=60*s)i=0;if(r==="s")return i===0?"0":""+i/s;n=W(i,2+a);if(r==="ss")return n.substr(0,2);return"."+n.substr(2,r.length-1);case 90:switch(r){case"[h]":;case"[hh]":l=t.D*24+t.H;break;case"[m]":;case"[mm]":l=(t.D*24+t.H)*60+t.M;break;case"[s]":;case"[ss]":l=((t.D*24+t.H)*60+t.M)*60+(a==0?Math.round(t.S+t.u):t.S);break;default:throw"bad abstime format: "+r;}o=r.length===3?1:2;break;case 101:l=f;o=1;break;}var c=o>0?W(l,o):"";return c}function he(e){var r=3;if(e.length<=r)return e;var t=e.length%r,a=e.substr(0,t);for(;t!=e.length;t+=r)a+=(a.length>0?",":"")+e.substr(t,r);return a}var de=/%/g;function ve(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function pe(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function me(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+me(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(t.indexOf("e")===-1){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);while(t.substr(0,2)==="0."){t=t.charAt(0)+t.substr(2,n)+"."+t.substr(2+n);t=t.replace(/^0+([1-9])/,"$1").replace(/^0+\./,"0.")}t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}var be=/# (\?+)( ?)\/( ?)(\d+)/;function ge(e,r,t){var a=parseInt(e[4],10),n=Math.round(r*a),i=Math.floor(n/a);var s=n-i*a,f=a;return t+(i===0?"":""+i)+" "+(s===0?yr(" ",e[1].length+1+e[4].length):z(s,e[1].length)+e[2]+"/"+e[3]+W(f,e[4].length))}function we(e,r,t){return t+(r===0?"":""+r)+yr(" ",e[1].length+2+e[4].length)}var ke=/^#*0*\.([0#]+)/;var Te=/\)[^)]*[0#]/;var ye=/\(###\) ###\\?-####/;function Ee(e){var r="",t;for(var a=0;a!=e.length;++a)switch(t=e.charCodeAt(a)){case 35:break;case 63:r+=" ";break;case 48:r+="0";break;default:r+=String.fromCharCode(t);}return r}function _e(e,r){var t=Math.pow(10,r);return""+Math.round(e*t)/t}function Se(e,r){var t=e-Math.floor(e),a=Math.pow(10,r);if(r<(""+Math.round(t*a)).length)return 0;return Math.round(t*a)}function xe(e,r){if(r<(""+Math.round((e-Math.floor(e))*Math.pow(10,r))).length){return 1}return 0}function Ae(e){if(e<2147483647&&e>-2147483648)return""+(e>=0?e|0:e-1|0);return""+Math.floor(e)}function Ce(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ce("n",a,t);return"("+Ce("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return pe(e,r,t);if(r.indexOf("%")!==-1)return ve(e,r,t);if(r.indexOf("E")!==-1)return me(r,t);if(r.charCodeAt(0)===36)return"$"+Ce(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+j(l,r.length);if(r.match(/^[#?]+$/)){n=j(t,0);if(n==="0")n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return ge(i,l,o);if(r.match(/^#+0+$/))return o+j(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=_e(t,i[1].length).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1])).replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+_e(l,i[2].length).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(j(l,0));if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ce(e,r,-t):he(""+(Math.floor(t)+xe(t,i[1].length)))+"."+W(Se(t,i[1].length),i[1].length)}if(i=r.match(/^#,#*,#0/))return Ce(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ce(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ce(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=j(t,0);if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0?]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){s=Se(t,i[1].length);return t<0?"-"+Ce(e,r,-t):he(Ae(t)).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(s,i[1].length)}switch(r){case"###,##0.00":return Ce(e,"#,##0.00",t);case"###,###":;case"##,###":;case"#,###":var d=he(j(l,0));return d!=="0"?o+d:"";case"###,###.00":return Ce(e,"###,##0.00",t).replace(/^0\./,".");case"#,###.00":return Ce(e,"#,##0.00",t).replace(/^0\./,".");default:;}throw new Error("unsupported format |"+r+"|")}function Ie(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function Oe(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function Re(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+Re(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(!t.match(/[Ee]/)){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}function Ne(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ne("n",a,t);return"("+Ne("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return Ie(e,r,t);if(r.indexOf("%")!==-1)return Oe(e,r,t);if(r.indexOf("E")!==-1)return Re(r,t);if(r.charCodeAt(0)===36)return"$"+Ne(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+W(l,r.length);if(r.match(/^[#?]+$/)){n=""+t;if(t===0)n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return we(i,l,o);if(r.match(/^#+0+$/))return o+W(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=(""+t).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1]));n=n.replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+(""+l).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(""+l);if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t)+"."+yr("0",i[1].length)}if(i=r.match(/^#,#*,#0/))return Ne(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ne(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ne(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=""+t;if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(0,i[1].length)}switch(r){case"###,###":;case"##,###":;case"#,###":var d=he(""+l);return d!=="0"?o+d:"";default:if(r.match(/\.[0#?]*$/))return Ne(e,r.slice(0,r.lastIndexOf(".")),t)+Ee(r.slice(r.lastIndexOf(".")));}throw new Error("unsupported format |"+r+"|")}function Fe(e,r,t){return(t|0)===t?Ne(e,r,t):Ce(e,r,t)}function De(e){var r=[];var t=false;for(var a=0,n=0;a<e.length;++a)switch(e.charCodeAt(a)){case 34:t=!t;break;case 95:;case 42:;case 92:++a;break;case 59:r[r.length]=e.substr(n,a-n);n=a+1;}r[r.length]=e.substr(n);if(t===true)throw new Error("Format |"+e+"| unterminated string ");return r}var Pe=/\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;function Le(e){var r=0,t="",a="";while(r<e.length){switch(t=e.charAt(r)){case"G":if(K(e,r))r+=6;r++;break;case'"':for(;e.charCodeAt(++r)!==34&&r<e.length;){}++r;break;case"\\":r+=2;break;case"_":r+=2;break;case"@":++r;break;case"B":;case"b":if(e.charAt(r+1)==="1"||e.charAt(r+1)==="2")return true;case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":;case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":return true;case"A":;case"a":;case"上":if(e.substr(r,3).toUpperCase()==="A/P")return true;if(e.substr(r,5).toUpperCase()==="AM/PM")return true;if(e.substr(r,5).toUpperCase()==="上午/下午")return true;++r;break;case"[":a=t;while(e.charAt(r++)!=="]"&&r<e.length)a+=e.charAt(r);if(a.match(Pe))return true;break;case".":;case"0":;case"#":while(r<e.length&&("0#?.,E+-%".indexOf(t=e.charAt(++r))>-1||t=="\\"&&e.charAt(r+1)=="-"&&"0#".indexOf(e.charAt(r+2))>-1)){}break;case"?":while(e.charAt(++r)===t){}break;case"*":++r;if(e.charAt(r)==" "||e.charAt(r)=="*")++r;break;case"(":;case")":++r;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":while(r<e.length&&"0123456789".indexOf(e.charAt(++r))>-1){}break;case" ":++r;break;default:++r;break;}}return false}function Me(e,r,t,a){var n=[],i="",s=0,f="",l="t",o,c,u;var h="H";while(s<e.length){switch(f=e.charAt(s)){case"G":if(!K(e,s))throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"G",v:"General"};s+=7;break;case'"':for(i="";(u=e.charCodeAt(++s))!==34&&s<e.length;)i+=String.fromCharCode(u);n[n.length]={t:"t",v:i};++s;break;case"\\":var d=e.charAt(++s),v=d==="("||d===")"?d:"t";n[n.length]={t:v,v:d};++s;break;case"_":n[n.length]={t:"t",v:" "};s+=2;break;case"@":n[n.length]={t:"T",v:r};++s;break;case"B":;case"b":if(e.charAt(s+1)==="1"||e.charAt(s+1)==="2"){if(o==null){o=ae(r,t,e.charAt(s+1)==="2");if(o==null)return""}n[n.length]={t:"X",v:e.substr(s,2)};l=f;s+=2;break};case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":f=f.toLowerCase();case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":if(r<0)return"";if(o==null){o=ae(r,t);if(o==null)return""}i=f;while(++s<e.length&&e.charAt(s).toLowerCase()===f)i+=f;if(f==="m"&&l.toLowerCase()==="h")f="M";if(f==="h")f=h;n[n.length]={t:f,v:i};l=f;break;case"A":;case"a":;case"上":var p={t:f,v:f};if(o==null)o=ae(r,t);if(e.substr(s,3).toUpperCase()==="A/P"){if(o!=null)p.v=o.H>=12?e.charAt(s+2):f;p.t="T";h="h";s+=3}else if(e.substr(s,5).toUpperCase()==="AM/PM"){if(o!=null)p.v=o.H>=12?"PM":"AM";p.t="T";s+=5;h="h"}else if(e.substr(s,5).toUpperCase()==="上午/下午"){if(o!=null)p.v=o.H>=12?"下午":"上午";p.t="T";s+=5;h="h"}else{p.t="t";++s}if(o==null&&p.t==="T")return"";n[n.length]=p;l=f;break;case"[":i=f;while(e.charAt(s++)!=="]"&&s<e.length)i+=e.charAt(s);if(i.slice(-1)!=="]")throw'unterminated "[" block: |'+i+"|";if(i.match(Pe)){if(o==null){o=ae(r,t);if(o==null)return""}n[n.length]={t:"Z",v:i.toLowerCase()};l=i.charAt(1)}else if(i.indexOf("$")>-1){i=(i.match(/\$([^-\[\]]*)/)||[])[1]||"$";if(!Le(e))n[n.length]={t:"t",v:i}}break;case".":if(o!=null){i=f;while(++s<e.length&&(f=e.charAt(s))==="0")i+=f;n[n.length]={t:"s",v:i};break};case"0":;case"#":i=f;while(++s<e.length&&"0#?.,E+-%".indexOf(f=e.charAt(s))>-1)i+=f;n[n.length]={t:"n",v:i};break;case"?":i=f;while(e.charAt(++s)===f)i+=f;n[n.length]={t:f,v:i};l=f;break;case"*":++s;if(e.charAt(s)==" "||e.charAt(s)=="*")++s;break;case"(":;case")":n[n.length]={t:a===1?"t":f,v:f};++s;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":i=f;while(s<e.length&&"0123456789".indexOf(e.charAt(++s))>-1)i+=e.charAt(s);n[n.length]={t:"D",v:i};break;case" ":n[n.length]={t:f,v:f};++s;break;case"$":n[n.length]={t:"t",v:"$"};++s;break;default:if(",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(f)===-1)throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"t",v:f};++s;break;}}var m=0,b=0,g;for(s=n.length-1,l="t";s>=0;--s){switch(n[s].t){case"h":;case"H":n[s].t=h;l="h";if(m<1)m=1;break;case"s":if(g=n[s].v.match(/\.0+$/)){b=Math.max(b,g[0].length-1);m=4}if(m<3)m=3;case"d":;case"y":;case"e":l=n[s].t;break;case"M":l=n[s].t;if(m<2)m=2;break;case"m":if(l==="s"){n[s].t="M";if(m<2)m=2}break;case"X":break;case"Z":if(m<1&&n[s].v.match(/[Hh]/))m=1;if(m<2&&n[s].v.match(/[Mm]/))m=2;if(m<3&&n[s].v.match(/[Ss]/))m=3;}}var w;switch(m){case 0:break;case 1:;case 2:;case 3:if(o.u>=.5){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;case 4:switch(b){case 1:o.u=Math.round(o.u*10)/10;break;case 2:o.u=Math.round(o.u*100)/100;break;case 3:o.u=Math.round(o.u*1e3)/1e3;break;}if(o.u>=1){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;}var k="",T;for(s=0;s<n.length;++s){switch(n[s].t){case"t":;case"T":;case" ":;case"D":break;case"X":n[s].v="";n[s].t=";";break;case"d":;case"m":;case"y":;case"h":;case"H":;case"M":;case"s":;case"e":;case"b":;case"Z":n[s].v=ue(n[s].t.charCodeAt(0),n[s].v,o,b);n[s].t="t";break;case"n":;case"?":T=s+1;while(n[T]!=null&&((f=n[T].t)==="?"||f==="D"||(f===" "||f==="t")&&n[T+1]!=null&&(n[T+1].t==="?"||n[T+1].t==="t"&&n[T+1].v==="/")||n[s].t==="("&&(f===" "||f==="n"||f===")")||f==="t"&&(n[T].v==="/"||n[T].v===" "&&n[T+1]!=null&&n[T+1].t=="?"))){n[s].v+=n[T].v;n[T]={v:"",t:";"};++T}k+=n[s].v;s=T-1;break;case"G":n[s].t="t";n[s].v=oe(r,t);break;}}var y="",E,_;if(k.length>0){if(k.charCodeAt(0)==40){E=r<0&&k.charCodeAt(0)===45?-r:r;_=Fe("n",k,E)}else{E=r<0&&a>1?-r:r;_=Fe("n",k,E);if(E<0&&n[0]&&n[0].t=="t"){_=_.substr(1);n[0].v="-"+n[0].v}}T=_.length-1;var S=n.length;for(s=0;s<n.length;++s)if(n[s]!=null&&n[s].t!="t"&&n[s].v.indexOf(".")>-1){S=s;break}var x=n.length;if(S===n.length&&_.indexOf("E")===-1){for(s=n.length-1;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;if(T>=n[s].v.length-1){T-=n[s].v.length;n[s].v=_.substr(T+1,n[s].v.length)}else if(T<0)n[s].v="";else{n[s].v=_.substr(0,T+1);T=-1}n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v}else if(S!==n.length&&_.indexOf("E")===-1){T=_.indexOf(".")-1;for(s=S;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")-1:n[s].v.length-1;y=n[s].v.substr(c+1);for(;c>=0;--c){if(T>=0&&(n[s].v.charAt(c)==="0"||n[s].v.charAt(c)==="#"))y=_.charAt(T--)+y}n[s].v=y;n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v;T=_.indexOf(".")+1;for(s=S;s<n.length;++s){if(n[s]==null||"n?(".indexOf(n[s].t)===-1&&s!==S)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")+1:0;y=n[s].v.substr(0,c);for(;c<n[s].v.length;++c){if(T<_.length)y+=_.charAt(T++)}n[s].v=y;n[s].t="t";x=s}}}for(s=0;s<n.length;++s)if(n[s]!=null&&"n?".indexOf(n[s].t)>-1){E=a>1&&r<0&&s>0&&n[s-1].v==="-"?-r:r;n[s].v=Fe(n[s].t,n[s].v,E);n[s].t="t"}var A="";for(s=0;s!==n.length;++s)if(n[s]!=null)A+=n[s].v;return A}var Ue=/\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;function Be(e,r){if(r==null)return false;var t=parseFloat(r[2]);switch(r[1]){case"=":if(e==t)return true;break;case">":if(e>t)return true;break;case"<":if(e<t)return true;break;case"<>":if(e!=t)return true;break;case">=":if(e>=t)return true;break;case"<=":if(e<=t)return true;break;}return false}function We(e,r){var t=De(e);var a=t.length,n=t[a-1].indexOf("@");if(a<4&&n>-1)--a;if(t.length>4)throw new Error("cannot find right format for |"+t.join("|")+"|");if(typeof r!=="number")return[4,t.length===4||n>-1?t[t.length-1]:"@"];if(typeof r==="number"&&!isFinite(r))r=0;switch(t.length){case 1:t=n>-1?["General","General","General",t[0]]:[t[0],t[0],t[0],"@"];break;case 2:t=n>-1?[t[0],t[0],t[0],t[1]]:[t[0],t[1],t[0],"@"];break;case 3:t=n>-1?[t[0],t[1],t[0],t[2]]:[t[0],t[1],t[2],"@"];break;case 4:break;}var i=r>0?t[0]:r<0?t[1]:t[2];if(t[0].indexOf("[")===-1&&t[1].indexOf("[")===-1)return[a,i];if(t[0].match(/\[[=<>]/)!=null||t[1].match(/\[[=<>]/)!=null){var s=t[0].match(Ue);var f=t[1].match(Ue);return Be(r,s)?[a,t[0]]:Be(r,f)?[a,t[1]]:[a,t[s!=null&&f!=null?2:1]]}return[a,i]}function ze(e,r,t){if(t==null)t={};var a="";switch(typeof e){case"string":if(e=="m/d/yy"&&t.dateNF)a=t.dateNF;else a=e;break;case"number":if(e==14&&t.dateNF)a=t.dateNF;else a=(t.table!=null?t.table:q)[e];if(a==null)a=t.table&&t.table[Q[e]]||q[Q[e]];if(a==null)a=ee[e]||"General";break;}if(K(a,0))return oe(r,t);if(r instanceof Date)r=dr(r,t.date1904);var n=We(a,r);if(K(n[1]))return oe(r,t);if(r===true)r="TRUE";else if(r===false)r="FALSE";else if(r===""||r==null)return"";else if(isNaN(r)&&n[1].indexOf("0")>-1)return"#NUM!";else if(!isFinite(r)&&n[1].indexOf("0")>-1)return"#DIV/0!";return Me(n[1],r,t,n[0])}function He(e,r){if(typeof r!="number"){r=+r||-1;for(var t=0;t<392;++t){if(q[t]==undefined){if(r<0)r=t;continue}if(q[t]==e){r=t;break}}if(r<0)r=391}q[r]=e;return r}function Ve(e){for(var r=0;r!=392;++r)if(e[r]!==undefined)He(e[r],r)}function $e(){q=J()}var Xe={format:ze,load:He,_table:q,load_table:Ve,parse_date_code:ae,is_date:Le,get_table:function cT(){return Xe._table=q}};var Ge={5:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',23:"General",24:"General",25:"General",26:"General",27:"m/d/yy",28:"m/d/yy",29:"m/d/yy",30:"m/d/yy",31:"m/d/yy",32:"h:mm:ss",33:"h:mm:ss",34:"h:mm:ss",35:"h:mm:ss",36:"m/d/yy",41:'_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* (#,##0.00);_("$"* "-"??_);_(@_)',50:"m/d/yy",51:"m/d/yy",52:"m/d/yy",53:"m/d/yy",54:"m/d/yy",55:"m/d/yy",56:"m/d/yy",57:"m/d/yy",58:"m/d/yy",59:"0",60:"0.00",61:"#,##0",62:"#,##0.00",63:'"$"#,##0_);\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',67:"0%",68:"0.00%",69:"# ?/?",70:"# ??/??",71:"m/d/yy",72:"m/d/yy",73:"d-mmm-yy",74:"d-mmm",75:"mmm-yy",76:"h:mm",77:"h:mm:ss",78:"m/d/yy h:mm",79:"mm:ss",80:"[h]:mm:ss",81:"mmss.0"};var je=/[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g;function Ke(e){var r=typeof e=="number"?q[e]:e;r=r.replace(je,"(\\d+)");je.lastIndex=0;return new RegExp("^"+r+"$");
@@ -609,7 +617,7 @@ const roles=['전체 직무','수의사','동물보건사','원무과','경영�
 let p=0,emp=false,theme='D',role=roles[0],org=orgs[0],status='전체 상태',kind='전체 요청',month=day.slice(0,7),cal=true,cat='직원',timer
 const people=Array.from({length:65},(_,i)=>[names[i]||'김이박최정강윤한조장신오'[i%12]+['민서','예진','지훈','수빈','도윤','현우'][Math.floor(i/12)],i<3?roles[1]:roles[i%3+1],orgs[i<2?1:i==2?2:i%5+1],i<36?0:i<38?1:i<56?2:i<57?3:4])
 let db=saved||{people,notes:['1월 원내 정기 세미나 일정 안내','신규 초음파 장비 사용 매뉴얼','연말 의료진 단체 사진 촬영 안내','신정 연휴 교대 근무 일정 확정'].map((t,i)=>[t,ago(i*3),['1월 8일 오후 2시, 2층 교육실에서 진행합니다.','사용 전 영상의학과에서 장비 교육을 받아 주세요.','오후 1시까지 로비에 모여 주세요.','근무일정에서 개인별 근무 시간을 확인해 주세요.'][i]]),req:['수술 지연 및 응급 환자 처치','입원 환자 야간 회진 및 차트 작성','내과 응급 초음파 검사 지원','외과 정기 회식 비용 청구','은행 제출용 증명서 발급','1월 초 연차 사용 신청','폭설로 인한 대중교통 지연'].map((s,i)=>[i,i<3?'연장근로':types[i-3],ago(Math.floor(i/2)),s,'미결재',i<3?'18:00–20:00':'']),records:{1:people.slice(0,56).map((x,i)=>[i,day,'09:00','18:00','주간']),2:people.slice(0,38).map((x,i)=>[i,day,i<36?'08:54':'09:12','','']),3:people.slice(57).map((x,i)=>[57+i,day,'','','연차'])},etc:{}}
-const person=i=>db.people[i],match=i=>emp?+i===employeeId:(!roles.indexOf(role)||person(i)[1]==role)&&(!orgs.indexOf(org)||person(i)[2]==org),staff=()=>db.people.filter((x,i)=>match(i)),save=()=>{try{localStorage.setItem('forestDemo3',JSON.stringify(db))}catch(err){toast('저장 공간이 부족해 저장하지 못했습니다. 회사설정 > 데이터 관리에서 백업해 주세요.');throw err}modal.close();render();toast('저장했습니다.')},toast=s=>{clearTimeout(timer);document.querySelector('#toast').textContent=s;timer=setTimeout(()=>document.querySelector('#toast').textContent='',2400)}
+const person=i=>db.people[i],match=i=>emp?+i===employeeId:(!roles.indexOf(role)||person(i)[1]==role)&&(!orgs.indexOf(org)||person(i)[2]==org),staff=()=>db.people.filter((x,i)=>match(i)&&isActive(i)),save=()=>{try{localStorage.setItem('forestDemo3',JSON.stringify(db))}catch(err){toast('저장 공간이 부족해 저장하지 못했습니다. 회사설정 > 데이터 관리에서 백업해 주세요.');throw err}modal.close();render();toast('저장했습니다.')},toast=s=>{clearTimeout(timer);document.querySelector('#toast').textContent=s;timer=setTimeout(()=>document.querySelector('#toast').textContent='',2400)}
 function page(i){if(emp&&!hasStaff()){emp=false;toast('직원을 먼저 등록해 주세요.')}resetRecords();p=i;cal=recordViews[i]??true;focusedDay=day;status='전체 상태';kind='전체 요청';month=day.slice(0,7);cat=i==8?'일반':'직원';render();scrollTo(0,0);enterPage();showAlerts(i===0)}
 function show(t,s){modal.innerHTML=bar('<h2>'+t+'</h2>',btn(icon('x')+'닫기','modal.close()','plain'))+s;if(!modal.open)modal.showModal();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)modal.animate([{opacity:0,translate:'0 64px'},{opacity:1,translate:'0 0'}],{duration:380})}
 function list(t,arr){show(t,feed(arr.map(x=>bar(esc(x[0]),'<small>'+esc(x.slice(1).join(' · '))+'</small>','line')).join('')))}
@@ -621,17 +629,17 @@ function datePicker(){
  return '<div class="range">'+y+'.'+m+'.01 – '+y+'.'+m+'.'+last+icon('calendar-days')+monthInput()+'</div>'
 }
 ﻿let employeeId=0
-const employeePicker=()=>'<label class="who">직원 계정<select aria-label="직원 계정" onchange="employeeId=Number(this.value);page(0)">'+db.people.map((x,id)=>'<option value="'+id+'" '+(employeeId===id?'selected':'')+'>'+esc(x[0])+' · '+esc(x[2])+'</option>').join('')+'</select></label>'
+const employeePicker=()=>'<label class="who">직원 계정<select aria-label="직원 계정" onchange="employeeId=Number(this.value);page(0)">'+activeIds().map(id=>'<option value="'+id+'" '+(employeeId===id?'selected':'')+'>'+esc(person(id)[0])+' · '+esc(person(id)[2])+'</option>').join('')+'</select></label>'
 const noticeKey=(n,id)=>'forest.confirm.'+n[3]+'.'+id
 const confirmed=(n,id)=>localStorage.getItem(noticeKey(n,id))
-const readCount=n=>db.people.reduce((sum,x,id)=>sum+Number(!!confirmed(n,id)),0)
+const readCount=n=>activeIds().reduce((sum,id)=>sum+Number(!!confirmed(n,id)),0)
 const displayTime=t=>new Date(t).toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Seoul'})
 function initNotices(){
  db.notes.forEach((n,i)=>{if(!n[3])n[3]='old-'+n[1]+'-'+i})
 }
 function notices(home){
  const items=db.notes.slice(0,home?4:undefined).map((n,i)=>{
-  const mark=emp?(confirmed(n,employeeId)?'확인함':n[4]?'미확인':''):'확인 '+readCount(n)+'/'+db.people.length
+  const mark=emp?(confirmed(n,employeeId)?'확인함':n[4]?'미확인':''):'확인 '+readCount(n)+'/'+activeIds().length
   const label='<span class="post"><span class="summary"><span class="subject" title="'+esc(n[0])+'">'+esc(n[0])+'</span><small>'+urgency(n[5])+' '+esc(n[1].replaceAll('-','.'))+(mark?' · '+mark:'')+'</small></span></span>'
   return row(label,'','note('+i+')')
  }).join('')
@@ -647,7 +655,7 @@ function note(i,popup=false){
  const title=popup?'새 병원 공지사항':'병원 공지사항'
  const text='<section class="notice-detail"><small>'+urgency(n[5])+' '+esc(n[1])+'</small><h2>'+esc(n[0])+'</h2><p>'+esc(n[2])+'</p>'+photoSlots(n)+'</section>'
  let actions
- if(!emp)actions=bar(btn('수정','edit(5,'+i+')'),btn('확인 현황 ('+readCount(n)+'/'+db.people.length+')','readers('+i+')','primary'))
+ if(!emp)actions=bar(btn('수정','edit(5,'+i+')'),btn('확인 현황 ('+readCount(n)+'/'+activeIds().length+')','readers('+i+')','primary'))
  else if(stamp)actions='<small>확인함 · '+esc(displayTime(stamp))+'</small>'
  else actions='<label class="confirm-notice"><input type="checkbox">확인함</label><small>'+esc(person(employeeId)[0])+' 님이 확인하면 이 공지는 다시 팝업으로 표시되지 않습니다.</small>'
  show(title,text+actions)
@@ -664,8 +672,8 @@ function note(i,popup=false){
 function readers(i,filter='전체'){
  if(emp)return
  const n=db.notes[i],total=readCount(n)
- const rows=db.people.map((x,id)=>[esc(x[0]),esc(x[2]),confirmed(n,id)]).filter(r=>filter==='전체'||!!r[2]===(filter==='확인함')).sort((a,b)=>String(b[2]||'').localeCompare(String(a[2]||''))).map(([name,dept,t])=>[name,dept,t?esc(displayTime(t)):'미확인'])
- show('공지 확인 현황','<section class="readers"><h3>'+esc(n[0])+'</h3>'+bar('<b>확인 '+total+'명 · 미확인 '+(db.people.length-total)+'명</b>',sel(['전체','확인함','미확인'],filter,'readers('+i+',this.value)'))+table('직원|조직|확인 시각',rows)+btn('공지로 돌아가기','note('+i+')')+'</section>')
+ const rows=activeIds().map(id=>[esc(person(id)[0]),esc(person(id)[2]),confirmed(n,id)]).filter(r=>filter==='전체'||!!r[2]===(filter==='확인함')).sort((a,b)=>String(b[2]||'').localeCompare(String(a[2]||''))).map(([name,dept,t])=>[name,dept,t?esc(displayTime(t)):'미확인'])
+ show('공지 확인 현황','<section class="readers"><h3>'+esc(n[0])+'</h3>'+bar('<b>확인 '+total+'명 · 미확인 '+(activeIds().length-total)+'명</b>',sel(['전체','확인함','미확인'],filter,'readers('+i+',this.value)'))+table('직원|조직|확인 시각',rows)+btn('공지로 돌아가기','note('+i+')')+'</section>')
 }
 window.addEventListener('storage',ev=>{
  if(!app.querySelector('header'))return
@@ -682,11 +690,13 @@ initNotices()
 /* Payslips. The ledger uses two rows per employee; resident numbers in it are never read into storage. */
 const payRows=[['기본급','직책수당','자격수당등','식대보조비','차량유지비','육아보조비','일숙직비','휴일초과수당'],['야간수당','연장수당','휴일수당','연차수당','기타수당','교통비','상여금']]
 const cutRows=[['건강보험','국민연금','고용보험','갑근세'],['장기요양','중도소득정산','연말정산','주민세']]
+const hourNames=[['법정수당근로시간',['야간근로','연장근로','휴일근로']],['근태현황',['야간감소','연장감소','휴일감소','소정감소','일소정시간','월소정시간','통상시급','미사용연차수']]]
+const workText=([s,n])=>s.includes('시급')?won(n):n.toLocaleString('ko-KR')+(/근로$|감소$|시간$/.test(s)?'시간':s.includes('연차수')?'일':'')
 const total=a=>a.reduce((n,x)=>n+x[1],0)
 const slipKey=(id,m=month)=>id+'|'+m
 function initPayslips(){
  db.payslips??={}
- if(db.payrollVersion)return
+ if(db.payrollVersion===2)return
  if(!Object.keys(db.payslips).length)for(let id=0;id<Math.min(65,db.people.length);id++)for(const m of ['2026-11','2026-12'])db.payslips[slipKey(id,m)]={base:3000000,extra:(id%5+1)*30000,sub:310000,published:true}
  for(const k in db.payslips){
   const v=db.payslips[k]
@@ -694,23 +704,37 @@ function initPayslips(){
   const cut=v.sub===310000?[['건강보험',106350],['국민연금',135000],['고용보험',27000],['갑근세',25000],['장기요양',13770],['주민세',2880]]:[['기타 공제',v.sub]]
   db.payslips[k]={pay:[['기본급',v.base],['연장수당',v.extra]].filter(x=>x[1]),cut:cut.filter(x=>x[1]),work:[],gross:v.base+v.extra,ded:v.sub,net:v.base+v.extra-v.sub,published:v.published}
  }
- db.payrollVersion=1
+ /* Sample slips show every ledger item; real slips keep what was uploaded. */
+ if(!db.real)for(const k in db.payslips){
+  const v=db.payslips[k],x=person(+k.split('|')[0]),fill=(list,rows)=>rows.flat().map(n=>[n,list.find(a=>a[0]===n)?.[1]||0]).concat(list.filter(a=>!rows.flat().includes(a[0])))
+  if(!x||v.info||v.payDay||v.work?.length)continue
+  const extra=v.pay.find(a=>a[0]==='연장수당')?.[1]||0,set={연장근로:extra/15000,일소정시간:8,월소정시간:209,통상시급:14354}
+  v.pay=fill(v.pay,payRows);v.cut=fill(v.cut,cutRows);v.base=[['실부과기준',v.gross]]
+  v.work=hourNames.flatMap(([g,a])=>a.map(n=>[n,set[n]||0,g]))
+  v.info=[['산정기간','매월 1일 ~ 말일'],['지급일','익월 5일'],['입사일',x[4]||''],['퇴사일',''],['근로형태&직책',x[5]||''],['부양가족(본인1)','1']]
+ }
+ db.payrollVersion=2
 }
 const readText=v=>v?.readAt?'확인 · '+displayTime(v.readAt):'미확인'
 let payFilter='전체'
 function payPage(){
- const all=db.people.map((x,id)=>({x,id,v:db.payslips[slipKey(id)]})).filter(({id,v})=>match(id)&&(!emp||v?.published)),open=all.filter(o=>o.v?.published)
+ const all=db.people.map((x,id)=>({x,id,v:db.payslips[slipKey(id)]})).filter(({id,v})=>match(id)&&(!emp||v?.published)&&(v||employedIn(id,monthDays(month)))),open=all.filter(o=>o.v?.published)
  const data=all.filter(({v})=>emp||payFilter==='전체'||(payFilter==='미등록'?!v:v?.published&&!!v.readAt===(payFilter==='확인')))
  const trs=data.map(({x,id,v})=>[esc(x[0]),esc(x[2]),v?won(v.net):'—',!v?'미등록':!v.published?'비공개':v.readAt?esc(readText(v)):'<b class="unread">미확인</b>',v?btn('상세','viewPay('+id+')'):btn('작성','editPay('+id+')')])
  const read=open.filter(o=>o.v.readAt).length
  return box('월별 급여명세서',(emp?'':bar('<b>확인 '+read+'명 · 미확인 '+(open.length-read)+'명</b>',sel(['전체','확인','미확인','미등록'],payFilter,'payFilter=this.value;render()')))+(db.real?'':'<small>시안에서는 실제 급여 정보 대신 가상 금액을 사용해 주세요.</small>')+'<div class="record-table">'+table('직원|조직|실수령액|직원 확인|명세서',trs)+'</div>','<div class="actions">'+(emp?'':btn('급여대장 업로드','uploadPay()','primary'))+monthInput()+'</div>')
 }
+function workHtml(v){
+ const groups=[...new Set((v.work||[]).map(x=>x[2]||'근로시간·근태'))]
+ return groups.length?'<div class="pay-parts">'+groups.map(g=>'<section class="pay-part"><h3>'+esc(g)+'</h3>'+v.work.filter(x=>(x[2]||'근로시간·근태')===g).map(x=>bar('<span>'+esc(x[0])+'</span>','<span>'+workText(x)+'</span>','line')).join('')+'</section>').join('')+'</div>':''
+}
+const infoHtml=v=>v.info?.length?'<section class="pay-part"><h3>기본 정보</h3><div class="pay-info">'+v.info.map(([s,t])=>'<div><small>'+esc(s)+'</small><span>'+esc(t||'—')+'</span></div>').join('')+'</div></section>':''
 function viewPay(id){
  const v=db.payslips[slipKey(id)]
  if(!v||emp&&(id!==employeeId||!v.published))return
  const x=person(id),part=(title,rows,sum)=>'<section class="pay-part"><h3>'+title+'</h3>'+(rows.length?rows.map(([s,n])=>bar('<span>'+esc(s)+'</span>','<span>'+won(n)+'</span>','line')).join(''):'<small>해당 항목이 없습니다.</small>')+bar('<b>'+sum[0]+'</b>','<b>'+won(sum[1])+'</b>','line sum')+'</section>'
  show('급여명세서','<section class="pay-detail"><small>'+month.replace('-','년 ')+'월'+(v.payDay?' · 지급일 '+esc(v.payDay):'')+'</small><h2>'+esc(x[0])+'</h2><p>'+esc(x[2])+' · '+esc(x[1])+'</p><div class="pay-parts">'+part('지급 내역',v.pay,['지급총액',v.gross])+part('공제 내역',v.cut,['공제총액',v.ded])+'</div>'+
- (v.work?.length?'<section class="pay-part"><h3>근로시간·근태</h3>'+v.work.map(([s,n])=>bar('<span>'+esc(s)+'</span>','<span>'+(s==='통상시급'?won(n):n.toLocaleString('ko-KR'))+'</span>','line')).join('')+'</section>':'')+bar('실수령액','<b>'+won(v.net)+'</b>','line net')+'</section><p class="pay-read">'+(v.published?esc(emp&&!v.readAt?'내용을 확인한 뒤 ‘확인했습니다’를 눌러 주세요.':'직원 확인: '+readText(v)):'아직 직원에게 공개하지 않았습니다.')+'</p>'+
+ workHtml(v)+(v.base?.length?'<section class="pay-part">'+v.base.map(([s,n])=>bar('<span>'+esc(s)+'</span>','<span>'+won(n)+'</span>','line')).join('')+'</section>':'')+infoHtml(v)+bar('실수령액','<b>'+won(v.net)+'</b>','line net')+'</section><p class="pay-read">'+(v.published?esc(emp&&!v.readAt?'내용을 확인한 뒤 ‘확인했습니다’를 눌러 주세요.':'직원 확인: '+readText(v)):'아직 직원에게 공개하지 않았습니다.')+'</p>'+
  bar(emp?'':btn('수정','editPay('+id+')'),'<div class="actions">'+btn('인쇄 / PDF 저장','window.print()')+(emp&&!v.readAt?btn('확인했습니다','confirmPay('+id+')','primary'):'')+'</div>'))
 }
 function confirmPay(id){
@@ -720,23 +744,23 @@ function confirmPay(id){
 }
 /* A changed payslip needs a new confirmation; an identical one keeps it. */
 function putSlip(id,m,next){
- const old=db.payslips[slipKey(id,m)],same=v=>JSON.stringify([v.pay,v.cut,v.work||[],v.gross,v.ded,v.net])
+ const old=db.payslips[slipKey(id,m)],some=a=>(a||[]).filter(x=>x[1]).map(x=>x.slice(0,2)),same=v=>JSON.stringify([some(v.pay),some(v.cut),some(v.work),v.gross,v.ded,v.net])
  if(old?.readAt&&same(old)===same(next))next.readAt=old.readAt
  db.payslips[slipKey(id,m)]=next
 }
 function editPay(id){
  if(emp)return
  const v=db.payslips[slipKey(id)]||{pay:[],cut:[],work:[],published:false}
- const names=(rows,list)=>[...new Set([...rows.flat(),...list.map(x=>x[0])])],pay=names(payRows,v.pay),cut=names(cutRows,v.cut)
+ const names=(rows,list)=>[...new Set([...rows.flat(),...list.map(x=>x[0])])],pay=names(payRows,v.pay),cut=names(cutRows,v.cut),work=v.work?.length?v.work:hourNames.flatMap(([g,a])=>a.map(n=>[n,0,g])),base=v.base?.length?v.base:[['실부과기준',0]]
  const inputs=(list,values,key)=>list.map(n=>'<label>'+esc(n)+' (원)<input type="number" step="1" name="'+key+'" value="'+(values.find(x=>x[0]===n)?.[1]??0)+'" required></label>').join('')
- show('급여명세서 '+(v.pay.length?'수정':'작성'),'<p>'+esc(person(id)[0])+' · '+month+'</p><form class="pair-form pay-form"><h3 class="full">지급 내역</h3>'+inputs(pay,v.pay,'pay')+'<h3 class="full">공제 내역</h3>'+inputs(cut,v.cut,'cut')+'<output class="full ot-total"></output><label class="check full"><input type="checkbox" name="open" '+(v.published?'checked':'')+'>해당 직원에게 공개</label><button class="primary full">저장</button></form>')
- const form=modal.querySelector('form'),values=(k,list)=>[...form.querySelectorAll('[name='+k+']')].map((el,i)=>[list[i],el.valueAsNumber||0]).filter(x=>x[1])
+ show('급여명세서 '+(v.pay.length?'수정':'작성'),'<p>'+esc(person(id)[0])+' · '+month+'</p><form class="pair-form pay-form"><h3 class="full">지급 내역</h3>'+inputs(pay,v.pay,'pay')+'<h3 class="full">공제 내역</h3>'+inputs(cut,v.cut,'cut')+'<h3 class="full">근로시간·근태</h3>'+work.map(x=>'<label>'+esc(x[0])+'<input type="number" step="any" name="work" value="'+x[1]+'" required></label>').join('')+inputs(base.map(x=>x[0]),base,'base')+'<output class="full ot-total"></output><label class="check full"><input type="checkbox" name="open" '+(v.published?'checked':'')+'>해당 직원에게 공개</label><button class="primary full">저장</button></form>')
+ const form=modal.querySelector('form'),values=(k,list)=>[...form.querySelectorAll('[name='+k+']')].map((el,i)=>[list[i],el.valueAsNumber||0])
  const sync=()=>{form.querySelector('.ot-total').innerHTML='<span>실수령액</span><b>'+won(total(values('pay',pay))-total(values('cut',cut)))+'</b>'}
  form.oninput=sync;sync()
  form.onsubmit=e=>{
   e.preventDefault()
   const a=values('pay',pay),b=values('cut',cut)
-  putSlip(id,month,{pay:a,cut:b,work:v.work||[],gross:total(a),ded:total(b),net:total(a)-total(b),payDay:v.payDay||'',published:form.elements.open.checked})
+  putSlip(id,month,{pay:a,cut:b,work:values('work',work).map(([x,n])=>[x[0],n,x[2]]),base:values('base',base.map(x=>x[0])),info:v.info||[],gross:total(a),ded:total(b),net:total(a)-total(b),payDay:v.payDay||'',published:form.elements.open.checked})
   save()
  }
 }
@@ -746,6 +770,7 @@ function planPay({head,body,top}){
  const nameAt=nameColumn(head),gross=at('지급총액'),ded=at('공제총액'),payAt=group.indexOf('월급여구성내역'),cutAt=group.indexOf('공제내역'),netAt=group.findIndex(x=>x.startsWith('실수령')),workAt=group.findIndex(x=>x.startsWith('법정수당')),joinAt=at('입사일')
  if([gross,ded,payAt,cutAt].some(x=>x<0)||payAt>=gross||cutAt>=ded)return {error:'급여대장 양식을 알아볼 수 없습니다. ‘월급여구성내역’, ‘지급총액’, ‘공제내역’, ‘공제총액’ 제목이 있는 급여대장을 올려 주세요.'}
  const title=top.flat().map(cellText).join(' ').match(/(\d{4})\s*년\s*(\d{1,2})\s*월/),payDay=(()=>{for(const r of top){const i=r.findIndex(v=>headKey(v)==='지급일');if(i>=0)return cellText(r.slice(i+1).find(v=>cellText(v)))}return ''})()
+ const topInfo=top.slice(0,-1).flatMap(r=>{const c=r.map(cellText).filter(Boolean),out=[];if(c.length%2===0)for(let i=0;i<c.length;i+=2)out.push([headKey(c[i]),c[i+1]]);return out})
  const lines=new Map(body.map(x=>[x.line,x.cells])),errors=[],items=[],seen=new Set
  let blank=0
  for(const {cells:a,line} of body.slice(1)){
@@ -753,8 +778,18 @@ function planPay({head,body,top}){
   if(!name||['성명','이름','합계','총계','소계'].includes(name))continue
   const b=lines.get(line+1)&&!cellText(lines.get(line+1)[nameAt])?lines.get(line+1):[],bad=[]
   const money=(v,label)=>{const s=cellText(v).replace(/[,\s원]/g,'');if(!s||s==='-')return 0;const n=Number(s);if(!Number.isFinite(n)){bad.push(label);return 0}return Math.round(n*100)/100}
-  const take=(from,to)=>[[h1,a],[h2,b]].flatMap(([h,r])=>h.slice(from,to).map((n,i)=>n?[n,money(r[from+i],n)]:null)).filter(x=>x&&x[1])
-  const pay=take(payAt,gross).map(([n,v])=>[n,Math.round(v)]),cut=take(cutAt,ded).map(([n,v])=>[n,Math.round(v)]),work=workAt<0?[]:take(workAt,payAt)
+  /* Every titled cell is kept, zero included; an untitled amount is kept under its column. */
+  const loose=(v,i)=>{const n=typeof v==='number'?v:Number(cellText(v).replace(/[,\s원]/g,'')||0);return n?['제목 없는 항목 ('+XLSX.utils.encode_col(i)+'열)',Math.round(n*100)/100]:null}
+  const take=(from,to)=>[[h1,a],[h2,b]].flatMap(([h,r])=>Array.from({length:Math.max(0,to-from)},(_,k)=>from+k).map(i=>h[i]?[h[i],money(r[i],h[i])]:loose(r[i],i))).filter(Boolean)
+  const groupAt=n=>{for(const [h] of [[h1],[h2]]){const i=h.indexOf(n,workAt);if(i>=0&&i<payAt)for(let k=i;k>=0;k--)if(group[k])return group[k].replace(/\(.*\)/,'')}return ''}
+  const pay=take(payAt,gross).map(([n,v])=>[n,Math.round(v)]),cut=take(cutAt,ded).map(([n,v])=>[n,Math.round(v)]),work=workAt<0?[]:take(workAt,payAt).map(([n,v])=>[n,v,groupAt(n)]),base=[]
+  for(let i=gross+1;i<cutAt;i++){const n=h1[i]||h2[i]||group[i];if(n)base.push([n,Math.round(money(a[i],n)||money(b[i],n))]);else for(const r of [a,b]){const x=loose(r[i],i);if(x)base.push(x)}}
+  const info=[...topInfo]
+  for(const [h,r] of [[h1,a],[h2,b]])h.forEach((n,i)=>{
+   if(!n||i===nameAt||i>=(workAt<0?payAt:workAt)&&i<=Math.max(ded,netAt)||/주민|영수인/.test(n))return
+   const v=cellText(r[i]);if(/\d{6}\s*-?\s*[0-9]\d{6}/.test(v))return
+   info.push([n,/일$/.test(n)&&excelDate(r[i])||v])
+  })
   const g=Math.round(money(a[gross],'지급총액'))||total(pay),d=Math.round(money(a[ded],'공제총액'))||total(cut),net=netAt<0?g-d:Math.round(money(a[netAt],'실수령액'))||g-d
   if(bad.length){errors.push(line+'행 '+name+' · 금액을 읽을 수 없음: '+[...new Set(bad)].join(', '));continue}
   if(!g&&!pay.length){blank++;continue}
@@ -767,7 +802,7 @@ function planPay({head,body,top}){
   if(seen.has(hit.id)){errors.push(line+'행 '+name+' · 같은 직원이 두 번 있습니다');continue}
   seen.add(hit.id)
   const gap=Math.abs(total(pay)-g)>10||Math.abs(total(cut)-d)>10||Math.abs(g-d-net)>10
-  items.push({id:hit.id,gap,slip:{pay,cut,work,gross:g,ded:d,net,payDay}})
+  items.push({id:hit.id,gap,slip:{pay,cut,work,base,info,gross:g,ded:d,net,payDay}})
  }
  return {errors,items,blank,month:title?title[1]+'-'+title[2].padStart(2,'0'):''}
 }
@@ -777,12 +812,12 @@ function payForm(){
   put(row(),{0:'인적사항',5:'법정수당근로시간',7:'근 태 현 황',11:'월급여구성내역',20:'실부과기준',21:'공제내역',26:'실수령액',27:'영수인'}),
   put(row(),Object.fromEntries([['번호','성  명','입사일','','','야간근로','연장근로','야간감소','연장감소','일소정시간','통상시급',...payRows[0],'지급총액','',...cutRows[0],'공제총액']].flat().map((v,i)=>[i,v]))),
   put(row(),{2:'퇴사일',5:'휴일근로',7:'휴일감소',8:'소정감소',9:'월소정시간',10:'미사용연차수',11:'야간수당',12:'연장수당',14:'휴일수당',15:'연차수당',16:'기타수당',17:'교통비',18:'상여금',21:'장기요양',22:'중도소득정산',23:'연말정산',24:'주민세'})]
- db.people.forEach((x,i)=>rows.push(put(row(),{0:i+1,1:rosterName(x),2:x[4]||''}),row()))
+ db.people.filter((x,id)=>employedIn(id,monthDays(month))).forEach((x,i)=>rows.push(put(row(),{0:i+1,1:rosterName(x),2:x[4]||''}),row()))
  saveExcel('급여대장_'+month+'_양식.xlsx',[['지급대장',rows,[6,14,12,4,4,...Array(23).fill(12)]]])
 }
 function uploadPay(){
  if(emp)return
- show('급여대장 업로드','<form class="upload"><section><b>1. 급여대장 올리기</b><input type="file" name="file" aria-label="급여대장 엑셀 파일" accept=".xlsx,.xlsm,.xls"><small>사용 중인 급여 지급대장을 그대로 올리면 성명을 찾아 각 직원의 명세서로 등록합니다. 주민번호는 저장하지 않습니다.</small><div class="actions">'+btn('빈 양식 내려받기','payForm()')+'</div></section><section><b>2. 귀속 월과 공개</b><label>귀속 월<input type="month" name="month" required value="'+month+'"></label><label class="check"><input type="checkbox" name="open" checked>등록 즉시 해당 직원에게 공개</label></section><p class="pay-warning">시안은 누구나 열 수 있는 페이지입니다. 파일은 외부로 전송되지 않지만 이 브라우저에 저장되므로 가상 금액으로 시험해 주세요.</p><div class="upload-result" role="status"></div><button class="primary" disabled>명세서 등록</button></form>')
+ show('급여대장 업로드','<form class="upload"><section><b>1. 급여대장 올리기</b><input type="file" name="file" aria-label="급여대장 엑셀 파일" accept=".xlsx,.xlsm,.xls"><small>사용 중인 급여 지급대장을 그대로 올리면 성명을 찾아 근로시간과 근태를 포함한 모든 항목을 각 직원의 명세서로 등록합니다. 주민번호는 저장하지 않습니다.</small><div class="actions">'+btn('빈 양식 내려받기','payForm()')+'</div></section><section><b>2. 귀속 월과 공개</b><label>귀속 월<input type="month" name="month" required value="'+month+'"></label><label class="check"><input type="checkbox" name="open" checked>등록 즉시 해당 직원에게 공개</label></section><p class="pay-warning">시안은 누구나 열 수 있는 페이지입니다. 파일은 외부로 전송되지 않지만 이 브라우저에 저장되므로 가상 금액으로 시험해 주세요.</p><div class="upload-result" role="status"></div><button class="primary" disabled>명세서 등록</button></form>')
  const form=modal.querySelector('form'),f=form.elements,out=form.querySelector('.upload-result'),submit=form.querySelector('.primary')
  let plan=null,turn=0
  const draw=()=>{
@@ -826,7 +861,7 @@ function employeeHome(current){
 setInterval(()=>{let c=document.getElementById('clock');if(c)c.textContent=new Date().toTimeString().slice(0,5)},10000)
 function home(){let team=staff(),current=db.records[2].filter(([i,d,a,b])=>match(i)&&d==day&&!b)
 if(emp)return employeeHome(current)
-return startGuide()+'<div class="grid admin">'+box('오늘의 근무 현황','<div class="stats">'+[0,1,2,4].map(i=>btn('<strong class="'+(i==1?'bad':i==0?'ok':'')+'">'+team.filter(x=>(x[3]===3?0:x[3])===i).length+'</strong><span>'+states[i]+'</span>','list(states['+i+'],staff().filter(x=>(x[3]===3?0:x[3])=='+i+').map(x=>x.slice(0,3)))')).join('')+'</div>'+bar('지금 근무 중','<h2>'+current.length+'명</h2>','end'),btn(icon('settings')+'<span class="sr">설정</span>','page(8)','plain'))+eventsCard()+notices(true)+box('관리가 필요한 직원',feed(['동일 기기 사용 직원','미합류 직원','퇴사 예정 직원 (1달)','퇴사한 활성 직원','조직 미배정'].map((s,i)=>row(s,'<b class="badge '+(i==2&&!db.real&&match(6)?'attention':'')+'">'+(i==2&&!db.real&&match(6)?1:0)+'</b>',"list('"+s+"',"+(i==2&&!db.real&&match(6)?'[person(6).slice(0,3)]':'[]')+")")).join(''))+'<div class="end">'+btn('직원 관리'+icon('chevron-right'),go(7),'plain')+'</div>')+requests(4,true)+requests(6,true)+'</div>'}
+return startGuide()+'<div class="grid admin">'+box('오늘의 근무 현황','<div class="stats">'+[0,1,2,4].map(i=>btn('<strong class="'+(i==1?'bad':i==0?'ok':'')+'">'+team.filter(x=>(x[3]===3?0:x[3])===i).length+'</strong><span>'+states[i]+'</span>','list(states['+i+'],staff().filter(x=>(x[3]===3?0:x[3])=='+i+').map(x=>x.slice(0,3)))')).join('')+'</div>'+bar('지금 근무 중','<h2>'+current.length+'명</h2>','end'),btn(icon('settings')+'<span class="sr">설정</span>','page(8)','plain'))+eventsCard()+notices(true)+box('관리가 필요한 직원',feed(['동일 기기 사용 직원','미합류 직원','퇴사 예정 직원 (1달)','퇴사한 활성 직원','조직 미배정'].map((s,i)=>row(s,'<b class="badge '+(i==2&&leavingSoon().length?'attention':'')+'">'+(i==2?leavingSoon().length:0)+'</b>',"list('"+s+"',"+(i==2?'leavingSoon().map(x=>[x[0],x[2],x[11].leave+\' 퇴사\'])':'[]')+")")).join(''))+'<div class="end">'+btn('직원 관리'+icon('chevron-right'),go(7),'plain')+'</div>')+requests(4,true)+requests(6,true)+'</div>'}
 function punch(){let r=db.records[2].find(x=>x[0]==employeeId&&x[1]==day&&!x[3]),t=new Date().toTimeString().slice(0,5);if(r)r[3]=t;else db.records[2].push([employeeId,day,t,'','']);const late=!r&&isLate([employeeId,day,t]);if(!r||person(employeeId)[3]!==1)person(employeeId)[3]=late?1:0;save();showLate()}
 ﻿/* Shared view selection for the record toolbar and the right navigation. */
 const recordViews={1:'matrix',2:'matrix',3:true}
@@ -834,7 +869,7 @@ const scales={1:'week',2:'month'}
 let focusedDay=day,firstWeekday=1,includeLeave=true,orderBy='기본 순서',lateGrace=0,earlyGrace=0
 function matrixActive(){return (p===1||p===2)&&cal==='matrix'}
 ﻿function navigationItem(i){
- const count=i===4?'<b class="badge">'+db.req.filter(r=>match(r[0])&&r[1]==='연장근로'&&r[4]==='미결재').length+'</b>':''
+ const count=i===4||i===6?'<b class="badge">'+db.req.filter(r=>match(r[0])&&(i===4)===(r[1]==='연장근로')&&r[4]==='미결재').length+'</b>':''
  return btn(icon(symbols[i])+'<span>'+menus[i]+'</span>'+count,go(i),p===i?'on':'')
 }
 /* Only leave has two views; schedules and attendance always use the expanded roster. */
@@ -912,6 +947,7 @@ function matrixGrid(data,days){
  const body=staff.map(({id,x})=>{
   let entries=[]
   const cells=days.map(d=>{
+   if(!employedOn(id,d))return '<td class="away'+(d===day?' present':'')+'"></td>'
    const k=id+'|'+d,rest=leave.get(k),off=rest?leaveText(rest):'',items=p===1&&rest&&!isPartial(rest)?[]:map.get(k)||[]
    const free=p===1&&!items.length&&!off&&!away.has(k)&&db.offs[k]
    entries.push(...items)
@@ -1021,11 +1057,11 @@ function attendanceLabel(r,s){
 function recordData(){
  const dates=matrixActive()?new Set(periodDates()):null
  const shifts=new Map(db.records[1].map(r=>[recordKey(r),r]))
- const staffList=db.people.map((x,id)=>({x,id})).filter(o=>inScope(o.id))
+ const staffList=db.people.map((x,id)=>({x,id})).filter(o=>inScope(o.id)&&(dates?employedIn(o.id,[...dates]):isActive(o.id)))
  if(!staffList.some(o=>String(o.id)===filterPerson))filterPerson='all'
  const all=[]
  db.records[p].forEach((r,index)=>{
-  if((dates?!dates.has(r[1]):!r[1].startsWith(month))||!inScope(r[0])||(filterPerson!=='all'&&+filterPerson!==r[0]))return
+  if((dates?!dates.has(r[1]):!r[1].startsWith(month))||!inScope(r[0])||!employedOn(r[0],r[1])||(filterPerson!=='all'&&+filterPerson!==r[0]))return
   const s=shifts.get(recordKey(r)),label=p===2?attendanceLabel(r,s):p===1?shiftLabel(r[4]):r[4]
   all.push({r,index,s,label})
  })
@@ -1117,9 +1153,10 @@ const groups=['직원','조직','출퇴근 장소','직무','근로정보','근�
 types.push(...certificateNames.slice(1))
 const defaultText=[
  '위 사람은 현재 {병원명}에 재직 중임을 증명합니다.',
- '위 사람이 아래 기간 동안 {병원명}에서 근무한 경력을 증명합니다.\n\n근무 기간  {입사일} ~ {발급일}',
- '위 사람이 아래와 같이 {병원명}에서 근무하였음을 확인합니다.\n\n근무 기간  {입사일} ~ {발급일}'
+ '위 사람이 아래 기간 동안 {병원명}에서 근무한 경력을 증명합니다.\n\n근무 기간  {입사일} ~ {종료일}',
+ '위 사람이 아래와 같이 {병원명}에서 근무하였음을 확인합니다.\n\n근무 기간  {입사일} ~ {종료일}'
 ]
+const dated=defaultText.map(s=>s.replace('{종료일}','{발급일}'))
 const oldText=[defaultText[0],'위 사람이 아래 기간 동안 {병원명}에서 근무한 경력을 증명합니다.\n\n근무 기간  __________ ~ __________','위 사람이 아래와 같이 {병원명}에서 근무하였음을 확인합니다.\n\n근무 일시  ________________________']
 function defaults(i){return {mode:'form',body:defaultText[i],url:'',file:null}}
 function certificateStore(i,value){
@@ -1131,7 +1168,7 @@ function certificateStore(i,value){
   open.onsuccess=()=>{
    const conn=open.result,tx=conn.transaction('templates',value?'readwrite':'readonly'),store=tx.objectStore('templates')
    const req=value?store.put(value,certificateNames[i]):store.get(certificateNames[i])
-   tx.oncomplete=()=>{const v=value||req.result||defaults(i);if(v.body===oldText[i])v.body=defaultText[i];resolve(v)}
+   tx.oncomplete=()=>{const v=value||req.result||defaults(i);if(v.body===oldText[i]||v.body===dated[i])v.body=defaultText[i];resolve(v)}
    tx.onabort=()=>reject(tx.error)
    conn.close()
   }
@@ -1161,7 +1198,7 @@ async function configureCert(i,j=-1){
  try{c=await certificateStore(i)}catch{show('설정 오류','<p>브라우저의 사이트 데이터 저장 권한을 확인해 주세요.</p>');return}
  show(certificateNames[i]+' 양식 설정',
  '<form id="certConfig"><label>발급 방법<select name="mode">'+Object.entries(sourceNames).map(([v,s])=>'<option value="'+v+'" '+(v===c.mode?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
- '<section data-mode="form"><label>증명 내용<textarea name="body" maxlength="1800">'+esc(c.body)+'</textarea></label><small>성명, 생년월일, 소속, 직무, 직책, 입사일, 용도는 자동으로 표시됩니다. 본문에는 {성명}, {조직}, {직무}, {병원명}, {입사일}, {발급일}을 사용할 수 있습니다.</small></section>'+
+ '<section data-mode="form"><label>증명 내용<textarea name="body" maxlength="1800">'+esc(c.body)+'</textarea></label><small>성명, 생년월일, 소속, 직무, 직책, 입사일, 용도는 자동으로 표시됩니다. 본문에는 {성명}, {조직}, {직무}, {병원명}, {입사일}, {종료일}(퇴사일, 재직 중이면 발급일), {발급일}을 사용할 수 있습니다.</small></section>'+
  '<section data-mode="link"><label>발급 사이트 주소<input type="url" placeholder="https://" name="url" value="'+esc(c.url)+'"></label><small>저장한 주소를 새 탭에서 엽니다. 직원 정보는 전송하지 않습니다.</small></section>'+
  '<section data-mode="file"><label>양식 파일<input type="file" name="attachment" accept=".pdf,.doc,.docx,.hwp,.hwpx,.xls,.xlsx,.odt"></label><small>'+(c.file?'현재 파일 · '+esc(c.file.name)+'<br>':'')+'PDF는 새 탭에서 열리고 Word, 한글, Excel, ODT 양식은 다운로드됩니다. 개인정보가 없는 빈 양식을 등록하세요.</small></section>'+
  '<p class="bad" role="alert"></p><div class="bar">'+btn('기본값 복원','','plain restore')+'<button class="primary">설정 저장</button></div></form>')
@@ -1261,7 +1298,7 @@ function pickSummary(kind){
 function pickBar(){
  const option=(kind,value,label,sub='')=>'<label data-name="'+esc(label)+'"><input type="checkbox" value="'+esc(value)+'" '+(picks[kind].has(String(value))?'checked':'')+' onchange="togglePick(\''+kind+'\',this)"><span>'+esc(label)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</label>'
  const lists={
-  person:db.people.map((x,id)=>option('person',id,x[0],x[2])).join(''),
+  person:db.people.map((x,id)=>employedIn(id,periodDates())?option('person',id,x[0],x[2]):'').join(''),
   org:orgs.slice(1).map(x=>option('org',x,x)).join(''),
   role:roles.slice(1).map(x=>option('role',x,x)).join('')
  }
@@ -1346,7 +1383,7 @@ function editShift(j=-1,d=day,who=employeeId){
  if(!codes.includes(now[4]))codes.push(now[4])
  if(!codes.includes('직접 입력'))codes.push('직접 입력')
  if(!emp)codes.push('OFF')
- show('근무일정 · '+(r?'수정':'등록'),'<form>'+(emp?'':'<label>직원<select name="who">'+db.people.map((x,id)=>'<option value="'+id+'" '+(id===fixed?'selected':'')+'>'+esc(x[0])+' · '+esc(x[2])+'</option>').join('')+'</select></label>')+
+ show('근무일정 · '+(r?'수정':'등록'),'<form>'+(emp?'':'<label>직원<select name="who">'+staffOptions(fixed)+'</select></label>')+
  '<label>날짜<input name="date" type="date" required value="'+now[1]+'"></label><label>근무 템플릿<select name="code">'+codes.map(c=>'<option value="'+esc(c)+'" '+(c===now[4]?'selected':'')+'>'+esc(c==='OFF'?'OFF 휴무':shiftLabel(c))+'</option>').join('')+'</select></label>'+
  '<label>시작 시간<input name="start" type="time" required value="'+now[2]+'"></label><label>종료 시간<input name="end" type="time" required value="'+now[3]+'"></label><div class="bar">'+(r&&!emp?btn('근무 삭제','removeShift('+j+')','bad'):'<span></span>')+'<button class="primary">저장</button></div></form>')
  const f=modal.querySelector('form').elements
@@ -1427,7 +1464,7 @@ const errorList=errors=>errors.length?'<section class="upload-errors"><b class="
 const rosterName=x=>db.people.filter(y=>y[0]===x[0]).length>1?x[0]+'('+x[2]+')':x[0]
 const codeSheet=()=>['템플릿 코드',[['템플릿 코드','템플릿명','근무시간'],...db.templates.map(t=>[t.code,t.name,hoursText(t.start,t.end)]),['OFF','휴무','휴무로 표시'],['연차','연차','휴가에 함께 등록'],['오전반차','오전반차','14:00 – 18:00 근무'],['오후반차','오후반차','09:00 – 13:00 근무']],[14,14,24]]
 function rosterForm(grid){
- const names=db.people.filter((x,id)=>inScope(id)).map(rosterName)
+ const names=db.people.filter((x,id)=>inScope(id)&&isActive(id)).map(rosterName)
  if(!grid)return saveExcel('근무표_이름코드_양식.xlsx',[['근무표',[['이름','코드'],...names.map(n=>[n,''])],[18,12]],codeSheet()])
  const m=modal.querySelector('[name=month]').value||month,[y,mm]=m.split('-').map(Number),n=new Date(y,mm,0).getDate()
  saveExcel('근무표_'+m+'_양식.xlsx',[['근무표',[['이름',...Array.from({length:n},(_,i)=>i+1)],...names.map(x=>[x])],[18,...Array(n).fill(5)]],codeSheet()])
@@ -1435,7 +1472,7 @@ function rosterForm(grid){
 function findStaff(text){
  const m=cellText(text).replace(/\s/g,'').match(/^([^()]+)(?:\((.+)\))?$/)
  if(!m)return {error:'이름을 확인해 주세요'}
- const hits=db.people.flatMap((x,id)=>x[0].replace(/\s/g,'')===m[1]&&(!m[2]||x[2].replace(/\s/g,'')===m[2])?[id]:[])
+ const all=db.people.flatMap((x,id)=>x[0].replace(/\s/g,'')===m[1]&&(!m[2]||x[2].replace(/\s/g,'')===m[2])?[id]:[]),now=all.filter(isActive),hits=now.length?now:all
  return hits.length===1?{id:hits[0]}:{error:hits.length?'동명이인입니다. 이름(조직)으로 적어 주세요':'등록되지 않은 직원입니다'}
 }
 function headDate(v,m){
@@ -1449,7 +1486,7 @@ const known=c=>!!template(c)||offCodes.includes(c)||excelLeave.includes(c)
 const halfShift={오전반차:['14:00','18:00','오후 근무'],오후반차:['09:00','13:00','오전 근무']}
 function planRoster({head,body},{month:m,start,end,weekdays}){
  const nameAt=nameColumn(head),codeAt=head.findIndex(v=>['코드','템플릿코드','근무코드'].includes(headName(v))),grid=codeAt<0
- const errors=[],cells=new Map(),seen=new Map()
+ const errors=[],cells=new Map(),seen=new Map(),gone=new Set
  let columns=[],leaveSkip=0
  if(grid){
   columns=head.map((v,i)=>({i,date:i===nameAt?'':headDate(v,m)})).filter(x=>x.date)
@@ -1473,6 +1510,7 @@ function planRoster({head,body},{month:m,start,end,weekdays}){
   for(const c of columns){
    const code=cellText(row[c.i]).toUpperCase(),key=hit.id+'|'+c.date
    if(!code||!known(code))continue
+   if(!employedOn(hit.id,c.date)){gone.add(line+'행 '+label+' · 퇴사 기간의 근무는 등록하지 않습니다');continue}
    if(template(code)&&off.has(key)){leaveSkip++;continue}
    cells.set(key,{id:hit.id,date:c.date,code:offCodes.includes(code)?'':code})
   }
@@ -1480,7 +1518,7 @@ function planRoster({head,body},{month:m,start,end,weekdays}){
  const have=new Set(db.records[1].map(recordKey)),list=[...cells.values()]
  const count={add:0,change:0,off:0}
  for(const x of list){const old=have.has(x.id+'|'+x.date);if(!x.code)count.off+=old||!db.offs[x.id+'|'+x.date];else count[old?'change':'add']++}
- return {grid,errors,list,count,leaveSkip}
+ return {grid,errors:[...errors,...gone],list,count,leaveSkip}
 }
 function uploadRoster(){
  if(emp)return
@@ -1529,7 +1567,7 @@ const staffFields=[['입사일',4],['이름',0],['직무',1],['조직',2],['직�
 const staffAlias={입사일자:'입사일',성명:'이름',직원명:'이름',직원:'이름',직종:'직무',부서:'조직',팀:'조직',직급:'직책',전화번호:'연락처',휴대폰:'연락처',휴대전화:'연락처',생일:'생년월일',비고:'기타'}
 const optionalStaff=['면허번호','기타','소속']
 function staffPage(){
- return box(menus[7],categoryTabs()+'<div class="record-table staff-table">'+table([...staffFields.map(x=>x[0]),'관리'].join('|'),db.people.map((x,j)=>[...staffFields.map(([,i])=>esc(x[i]||'—')),btn('수정','editStaff('+j+')')]))+'</div>','<div class="actions">'+btn('엑셀 업로드','uploadStaff()')+btn(icon('plus')+'직원 추가','editStaff()','primary')+'</div>')
+ return box(menus[7],categoryTabs()+staffTabs()+'<div class="record-table staff-table">'+table([...staffFields.map(x=>x[0]),...(staffView==='left'?['퇴사일']:[]),'관리'].join('|'),db.people.flatMap((x,j)=>isActive(j)!==(staffView==='active')?[]:[[...staffFields.map(([,i])=>esc(x[i]||'—')+(i===0&&isActive(j)&&hrOf(j).leave?'<br><small class="bad">'+hrOf(j).leave+' 퇴사 예정</small>':'')),...(staffView==='left'?[hrOf(j).leave||'재입사 예정']:[]),'<div class="row">'+(staffView==='left'&&hrOf(j).leave?btn('재입사','rehireForm('+j+')'):'')+btn('수정','editStaff('+j+')')+'</div>']]))+'</div>','<div class="actions">'+btn('엑셀 업로드','uploadStaff()')+btn(icon('plus')+'직원 추가','editStaff()','primary')+'</div>')
 }
 function editStaff(j=-1){
  const x=db.people[j]||[]
@@ -1539,13 +1577,13 @@ function editStaff(j=-1){
   if(i===1||i===2)return '<label>'+name+'<select name="f'+i+'">'+(i===1?roles:orgs).slice(1).map(s=>'<option '+(s===v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'
   return '<label class="'+(i===9?'full':'')+'">'+name+(i===8?' (선택사항)':'')+'<input name="f'+i+'" type="'+(i===4||i===7?'date':i===6?'tel':'text')+'" value="'+esc(v)+'"'+need+'></label>'
  }
- show('직원 '+(j<0?'추가':'정보 수정'),'<form class="pair-form staff-form">'+staffFields.map(input).join('')+'<button class="primary full">저장</button></form>')
+ show('직원 '+(j<0?'추가':'정보 수정'),'<form class="pair-form staff-form">'+staffFields.map(input).join('')+'<button class="primary full">저장</button></form>'+(j<0||emp?'':hrSections(j)))
  const f=modal.querySelector('form')
  f.onsubmit=e=>{
   e.preventDefault()
   const v=[];for(const [,i] of staffFields)v[i]=f.elements['f'+i].value.trim()
   if(!v[0]){f.elements.f0.value='';f.reportValidity();return}
-  v[6]=phoneText(v[6])||v[6];v[3]=x[3]??2
+  v[6]=phoneText(v[6])||v[6];v[3]=x[3]??2;if(x[11])v[11]=x[11]
   if(j<0)db.people.push(v);else db.people[j]=v
   save()
  }
@@ -1573,6 +1611,7 @@ function planStaff({head,body}){
   seen.add(key)
   const old=db.people.findIndex(x=>x[0]===v[0]&&(x[7]===v[7]||x[6]===v[6]))
   if(old>=0&&items.some(x=>x.old===old)){errors.push(line+'행 '+v[0]+' · 같은 직원의 정보가 두 번 있습니다');continue}
+  if(old>=0&&!isActive(old)){errors.push(line+'행 '+v[0]+' · 비활성 직원입니다. 비활성 목록에서 재입사 처리해 주세요');continue}
   items.push({v,old,twin:old<0&&db.people.some(x=>x[0]===v[0])})
  }
  return {errors,items}
@@ -1601,7 +1640,7 @@ function uploadStaff(){
   if(!plan)return
   for(const {v,old} of plan.items){
    if(old<0){v[3]=2;v[10]||=companies[0];db.people.push(v);continue}
-   const x=db.people[old];v[3]=x[3]
+   const x=db.people[old];v[3]=x[3];if(x[11])v[11]=x[11]
    for(const i of [8,9,10])v[i]||=x[i]||''
    db.people[old]=v
   }
@@ -1692,7 +1731,7 @@ function writeLate(d){
  modal.close();openingLate=true;page(6);openingLate=false
  lateForm(employeeId,d)
 }
-function lateForm(id=emp?employeeId:0,d=''){
+function lateForm(id=emp?employeeId:firstActive(),d=''){
  const due=lateDue(id)
  d||=due[0]?.[1]||day
  const at=x=>{const r=db.records[2].find(r=>r[0]===id&&r[1]===x);return r?x+'T'+r[2]:''}
@@ -1708,10 +1747,10 @@ function lateForm(id=emp?employeeId:0,d=''){
   month=day.slice(0,7);save();toast('지각 사유서를 제출했습니다.');showLate()
  }
 }
-const peopleSelect=(name,id)=>'<select name="'+name+'">'+db.people.map((x,i)=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+esc(x[0])+' · '+esc(x[2])+' · '+esc(x[5]||x[1])+'</option>').join('')+'</select>'
+const peopleSelect=(name,id,all)=>'<select name="'+name+'">'+staffOptions(id,all)+'</select>'
 
 /* Leave: employees send a request, administrators register directly. */
-function editLeave(j=-1,d=day,request=emp,id=emp?employeeId:filterPerson==='all'?0:Number(filterPerson)){
+function editLeave(j=-1,d=day,request=emp,id=emp?employeeId:filterPerson==='all'?firstActive():Number(filterPerson)){
  const r=db.records[3][j]
  if(r)id=r[0]
  const now=r||[id,d,'','','연차'],list=leaveNames.includes(now[4])?leaveNames:[...leaveNames,now[4]]
@@ -1761,7 +1800,7 @@ function bindWork(form,cut,limit,submit){
   submit({date:f.date.value,start:f.start.value,end:f.end.value,reason})
  }
 }
-function otForm(id=emp?employeeId:0){
+function otForm(id=emp?employeeId:firstActive()){
  const doctor=isDoctor(id),steps=otSteps(id)
  show('연장근로 요청','<form class="pair-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+(doctor?workFields(db.otRules.doctorLimit,day)+stepLine(steps):
  '<fieldset class="full"><legend>승인 요청 구분</legend><label class="check"><input type="radio" name="when" value="사전" checked>사전 승인 요청</label><label class="check"><input type="radio" name="when" value="사후">사후 승인 요청</label></fieldset><label class="full">간단한 사유<input name="brief" required maxlength="100"></label>'+stepLine(steps)+'<div class="full"><small>연장근로가 끝나면 요청 목록의 ‘추가 작성’에서 실제 근무 시간을 입력합니다.</small></div>')+'<button class="primary full">요청</button></form>')
@@ -1856,7 +1895,7 @@ function initExtras(){
 
 /* Hospital events */
 const eventHas=(e,id)=>{const x=person(id),t=e.target;return !!x&&(t.all||t.roles.includes(x[1])||t.orgs.includes(x[2])||t.people.includes(+id))}
-const eventCount=e=>db.people.filter((x,id)=>eventHas(e,id)).length
+const eventCount=e=>db.people.filter((x,id)=>eventHas(e,id)&&employedOn(id,e.date||day)).length
 function targetText(t){
  if(t.all)return '전 직원'
  const names=[...t.roles,...t.orgs,...t.people.slice(0,2).map(id=>person(id)[0])]
@@ -1883,18 +1922,18 @@ function eventForm(id){
  const check=(name,value,label,on)=>'<label class="chip"><input type="checkbox" name="'+name+'" value="'+esc(value)+'" '+(on?'checked':'')+'>'+esc(label)+'</label>'
  show('병원 일정 '+(old?'수정':'등록'),'<form class="pair-form event-form"><label class="full">일정명<input name="name" required maxlength="40" list="eventNames" placeholder="예: 수의사 세미나" value="'+esc(e.name)+'"></label><datalist id="eventNames">'+['수의사 세미나','원무과 세미나','간호사 세미나','팀별 회식','업무보고회'].map(x=>'<option value="'+x+'">').join('')+'</datalist><label class="full">날짜<input type="date" name="date" required value="'+e.date+'"></label>'+
  '<fieldset class="full"><legend>대상자</legend>'+check('all','all','전 직원',t.all)+'</fieldset><div class="full targets"><fieldset><legend>직무</legend>'+roles.slice(1).map(x=>check('roles',x,x,t.roles.includes(x))).join('')+'</fieldset><fieldset><legend>조직</legend>'+orgs.slice(1).map(x=>check('orgs',x,x,t.orgs.includes(x))).join('')+'</fieldset>'+
- '<details '+(t.people.length?'open':'')+'><summary>직원 직접 선택</summary><input type="search" aria-label="대상 직원 검색" placeholder="이름 검색"><div class="pick-list">'+db.people.map((x,i)=>'<label data-name="'+esc(x[0])+'"><input type="checkbox" name="people" value="'+i+'" '+(t.people.includes(i)?'checked':'')+'><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></label>').join('')+'</div></details></div>'+
+ '<details '+(t.people.length?'open':'')+'><summary>직원 직접 선택</summary><input type="search" aria-label="대상 직원 검색" placeholder="이름 검색"><div class="pick-list">'+db.people.map((x,i)=>!isActive(i)&&!t.people.includes(i)?'':'<label data-name="'+esc(x[0])+'"><input type="checkbox" name="people" value="'+i+'" '+(t.people.includes(i)?'checked':'')+'><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></label>').join('')+'</div></details></div>'+
  '<p class="full target-count" role="status"></p><p class="bad full" role="alert"></p><div class="bar full">'+(old?btn('일정 삭제',"removeEvent('"+esc(id)+"')",'bad'):'<span></span>')+'<button class="primary">저장</button></div></form>')
  const form=modal.querySelector('form'),f=form.elements,values=n=>[...form.querySelectorAll('[name='+n+']:checked')].map(x=>x.value)
  const read=()=>({all:f.all.checked,roles:f.all.checked?[]:values('roles'),orgs:f.all.checked?[]:values('orgs'),people:f.all.checked?[]:values('people').map(Number)})
- const sync=()=>{form.querySelector('.targets').hidden=f.all.checked;form.querySelector('.target-count').textContent='당일 알림 대상 '+eventCount({target:read()})+'명';form.querySelector('[role=alert]').textContent=''}
+ const sync=()=>{form.querySelector('.targets').hidden=f.all.checked;form.querySelector('.target-count').textContent='당일 알림 대상 '+eventCount({target:read(),date:f.date.value})+'명';form.querySelector('[role=alert]').textContent=''}
  form.onchange=sync;sync()
  const search=form.querySelector('[type=search]')
  search.oninput=()=>{for(const el of form.querySelectorAll('.pick-list label'))el.hidden=!el.dataset.name.includes(search.value.trim())}
  search.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()}
  form.onsubmit=ev=>{
   ev.preventDefault()
-  const target=read(),name=f.name.value.trim(),error=!name?'일정명을 입력해 주세요.':!eventCount({target})?'대상자를 한 명 이상 선택해 주세요.':''
+  const target=read(),name=f.name.value.trim(),error=!name?'일정명을 입력해 주세요.':!eventCount({target,date:f.date.value})?'대상자를 한 명 이상 선택해 주세요.':''
   if(error){form.querySelector('[role=alert]').textContent=error;return}
   const next={id:old?.id||crypto.randomUUID(),name,date:f.date.value,target}
   if(old)db.events[db.events.indexOf(old)]=next;else db.events.push(next)
@@ -1998,12 +2037,12 @@ const fieldTypes=['텍스트','숫자','날짜','체크박스','단일선택','�
 const newField=(name='',type='텍스트',required=true,extra={})=>({name,type,desc:'',required,options:[],...extra})
 
 /* A step is 'lead' (team leader of the requester's department), 't:직책' or 'p:직원번호'. */
-function stepLabel(s){return s[0]==='n'?s.slice(2)+' (미지정)':s==='lead'?'소속 조직 팀장':s.startsWith('t:')?'직책 · '+s.slice(2):person(+s.slice(2))?.[0]||'삭제된 직원'}
+function stepLabel(s){return s[0]==='n'?s.slice(2)+' (미지정)':s==='lead'?'소속 조직 팀장':s.startsWith('t:')?'직책 · '+s.slice(2):(person(+s.slice(2))?.[0]||'삭제된 직원')+(person(+s.slice(2))&&!isActive(+s.slice(2))?' (퇴사)':'')}
 function resolveSteps(list,id){
  const out=[]
  for(const s of list||[]){
-  const i=s[0]==='n'?-1:s[0]==='p'?+s.slice(2):db.people.findIndex((x,k)=>k!==id&&(s==='lead'?x[5]==='팀장'&&x[2]===person(id)[2]:x[5]===s.slice(2)))
-  if(i<0||i===id||!db.people[i]||out.some(x=>x.id===i))continue
+  const i=s[0]==='n'?-1:s[0]==='p'?+s.slice(2):db.people.findIndex((x,k)=>k!==id&&isActive(k)&&(s==='lead'?x[5]==='팀장'&&x[2]===person(id)[2]:x[5]===s.slice(2)))
+  if(i<0||i===id||!isActive(i)||out.some(x=>x.id===i))continue
   out.push({id:i,name:person(i)[0],via:s==='lead'?person(id)[2]+' 팀장':s[0]==='t'?s.slice(2):''})
  }
  return out
@@ -2075,16 +2114,16 @@ function renameDesk(){
 
 /* Shared editor for approval lines: changes the given array in place. */
 function stepEditor(el,steps){
- const titles=[...new Set([...db.people.map(x=>x[5]).filter(x=>x&&x!=='팀장'),...steps.filter(s=>s[0]==='t').map(s=>s.slice(2))])].sort((a,b)=>a.localeCompare(b,'ko'))
+ const titles=[...new Set([...activeIds().map(k=>person(k)[5]).filter(x=>x&&x!=='팀장'),...steps.filter(s=>s[0]==='t').map(s=>s.slice(2))])].sort((a,b)=>a.localeCompare(b,'ko'))
  const opt=(v,label,now)=>'<option value="'+esc(v)+'" '+(v===now?'selected':'')+'>'+esc(label)+'</option>'
- el.innerHTML=steps.map((s,i)=>'<div class="rule-row"><b>'+(i+1)+'단계</b><select aria-label="'+(i+1)+'단계 승인권자">'+(s[0]==='n'?opt(s,stepLabel(s),s):'')+'<optgroup label="조직·직책으로 지정">'+opt('lead','소속 조직 팀장',s)+titles.map(t=>opt('t:'+t,'직책 · '+t,s)).join('')+'</optgroup><optgroup label="직원 지정">'+db.people.map((x,k)=>opt('p:'+k,x[0]+' · '+x[2]+' · '+(x[5]||x[1]),s)).join('')+'</optgroup></select>'+(steps.length>1?'<button type="button" class="bad">삭제</button>':'')+'</div>').join('')+
+ el.innerHTML=steps.map((s,i)=>'<div class="rule-row"><b>'+(i+1)+'단계</b><select aria-label="'+(i+1)+'단계 승인권자">'+(s[0]==='n'?opt(s,stepLabel(s),s):'')+'<optgroup label="조직·직책으로 지정">'+opt('lead','소속 조직 팀장',s)+titles.map(t=>opt('t:'+t,'직책 · '+t,s)).join('')+'</optgroup><optgroup label="직원 지정">'+db.people.map((x,k)=>isActive(k)||s==='p:'+k?opt('p:'+k,x[0]+' · '+x[2]+' · '+(x[5]||x[1])+(isActive(k)?'':' (퇴사)'),s):'').join('')+'</optgroup></select>'+(steps.length>1?'<button type="button" class="bad">삭제</button>':'')+'</div>').join('')+
  (steps.length<MAX_STEPS?'<button type="button" class="step-add">'+icon('plus')+'단계 추가</button>':'<small>승인 단계는 5단계까지 지정할 수 있습니다.</small>')
  el.querySelectorAll('.rule-row').forEach((row,i)=>{
   row.querySelector('select').onchange=e=>{steps[i]=e.target.value}
   const del=row.querySelector('.bad');if(del)del.onclick=()=>{steps.splice(i,1);stepEditor(el,steps)}
  })
  const add=el.querySelector('.step-add')
- if(add)add.onclick=()=>{steps.push(['lead',...db.people.map((x,k)=>'p:'+k)].find(s=>!steps.includes(s)));stepEditor(el,steps)}
+ if(add)add.onclick=()=>{steps.push(['lead',...activeIds().map(k=>'p:'+k)].find(s=>!steps.includes(s)));stepEditor(el,steps)}
 }
 const repeated=steps=>new Set(steps).size!==steps.length
 
@@ -2093,7 +2132,7 @@ let draftFlows=null
 function openRequestRules(){page(8);cat='요청';render()}
 function requestRules(){
  draftFlows=Object.fromEntries(roles.slice(1).map(r=>[r,[...otFlow(r)]]))
- const empty=orgs.slice(1).filter(o=>db.people.some(x=>x[2]===o)&&!db.people.some(x=>x[2]===o&&x[5]==='팀장'))
+ const empty=orgs.slice(1).filter(o=>{const team=activeIds().map(person).filter(x=>x[2]===o);return team.length&&!team.some(x=>x[5]==='팀장')})
  const limit=(name,key)=>'<label class="rule-row"><span><b>'+name+' 상세 사유 글자 수 (자)</b><small>10자부터 5,000자까지 정할 수 있습니다.</small></span><input type="number" name="'+key+'" min="10" max="5000" step="1" required value="'+db.otRules[key]+'"></label>'
  return box(menus[p],categoryTabs()+'<form class="rules" onsubmit="saveRules(event)"><section><h2>직무별 연장근로 승인 단계</h2><small>1단계부터 차례로 승인합니다. ‘소속 조직 팀장’은 요청한 직원과 같은 조직에서 직책이 팀장인 직원입니다. 이미 접수된 요청은 접수 당시 단계를 따릅니다.</small>'+
  linkNotice()+(empty.length?'<p class="bad">팀장이 없는 조직: '+esc(empty.join(', '))+'. 관리 > 직원에서 직책을 ‘팀장’으로 지정해 주세요. 지정 전에는 팀장 단계를 건너뜁니다.</p>':'')+
@@ -2177,7 +2216,7 @@ function showPlan(){
  show('휴가계를 작성해 주세요','<section class="plan-notice"><p><b>'+esc(person(employeeId)[0])+'</b> 님, 휴무를 포함해 <b>'+b.length+'일</b> 연속으로 쉽니다.</p><dl class="issue-info"><dt>기간</dt><dd>'+eventDate(b[0])+' – '+eventDate(b.at(-1))+'</dd><dt>구성</dt><dd>휴무 '+off+'일 · 휴가 '+(b.length-off)+'일</dd></dl></section><div class="actions dialog-end">'+btn('나중에','modal.close()')+btn('휴가계 작성',"planForm(employeeId,'"+b[0]+"','"+b.at(-1)+"')",'primary')+'</div>')
  return true
 }
-function planForm(id=emp?employeeId:0,from='',to=''){
+function planForm(id=emp?employeeId:firstActive(),from='',to=''){
  const b=restBlocks(id)[0]
  if(!from&&b){from=b[0];to=b.at(-1)}
  show('휴가계 작성','<form class="pair-form">'+(emp?'<label class="full">직원명<input value="'+esc(person(id)[0])+'" readonly></label>':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+'<label>시작 날짜<input type="date" name="from" required value="'+(from||day)+'"></label><label>종료 날짜<input type="date" name="to" required value="'+(to||dateStep(day,2))+'"></label><p class="full plan-count" role="status"></p><label class="full">사유<textarea name="reason" required maxlength="1000"></textarea></label>'+stepLine(typeSteps('휴가계',id))+'<p class="bad full" role="alert"></p><button class="primary full">신청</button></form>')
@@ -2200,7 +2239,7 @@ function planForm(id=emp?employeeId:0,from='',to=''){
 }
 
 /* Request form built from the type definition */
-const pickList=(name,on=[])=>'<input type="search" class="people-search" aria-label="직원 검색" placeholder="이름 검색"><div class="pick-list">'+db.people.map((x,i)=>'<label data-name="'+esc(x[0])+'"><input type="checkbox" name="'+name+'" value="'+i+'" '+(on.includes(i)?'checked':'')+'><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></label>').join('')+'</div>'
+const pickList=(name,on=[])=>'<input type="search" class="people-search" aria-label="직원 검색" placeholder="이름 검색"><div class="pick-list">'+db.people.map((x,i)=>!isActive(i)&&!on.includes(i)?'':'<label data-name="'+esc(x[0])+'"><input type="checkbox" name="'+name+'" value="'+i+'" '+(on.includes(i)?'checked':'')+'><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></label>').join('')+'</div>'
 function fieldHtml(f,i,id){
  const n='c'+i,need=f.required?' required':'',title=esc(f.name)+(f.required?'':' <small>선택</small>'),help=f.desc?'<small>'+esc(f.desc)+'</small>':''
  const group=body=>'<fieldset class="full custom-field"><legend>'+title+'</legend>'+help+body+'</fieldset>'
@@ -2224,12 +2263,12 @@ function fieldValue(form,f,i,id){
  const v=all[0].value.trim()
  return f.type==='숫자'&&v?Number(v).toLocaleString('ko-KR',{maximumFractionDigits:10}):v
 }
-function requestForm(id=emp?employeeId:0,name=kind!=='전체 요청'&&typeOf(kind)?kind:db.reqTypes[0].name){
+function requestForm(id=emp?employeeId:firstActive(),name=kind!=='전체 요청'&&typeOf(kind)?kind:db.reqTypes[0].name){
  const t=typeOf(name)
  if(t.builtin==='late')return lateForm(id)
  if(t.builtin==='plan')return planForm(id)
  if(t.builtin==='leave')return editLeave(-1,day,true,id)
- show('커스텀 요청 작성','<form class="pair-form custom-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id)+'</label>')+'<label class="full">요청 종류<select name="type">'+db.reqTypes.map(x=>'<option '+(x===t?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'+(t.desc?'<p class="full type-desc">'+esc(t.desc)+'</p>':'')+t.fields.map((f,i)=>fieldHtml(f,i,id)).join('')+stepLine(resolveSteps(t.steps,id))+'<p class="bad full" role="alert"></p><button class="primary full">요청</button></form>')
+ show('커스텀 요청 작성','<form class="pair-form custom-form">'+(emp?'':'<label class="full">직원'+peopleSelect('who',id,true)+'</label>')+'<label class="full">요청 종류<select name="type">'+db.reqTypes.map(x=>'<option '+(x===t?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'+(t.desc?'<p class="full type-desc">'+esc(t.desc)+'</p>':'')+t.fields.map((f,i)=>fieldHtml(f,i,id)).join('')+stepLine(resolveSteps(t.steps,id))+'<p class="bad full" role="alert"></p><button class="primary full">요청</button></form>')
  const form=modal.querySelector('form'),f=form.elements
  if(f.who)f.who.onchange=()=>requestForm(Number(f.who.value),name)
  f.type.onchange=()=>requestForm(id,f.type.value)
@@ -2259,8 +2298,14 @@ function bindSearch(form){
 /* 관리 > 커스텀 요청 유형 */
 function openTypes(){page(7);cat='커스텀 요청 유형';render()}
 function typePage(){
- const rows=db.reqTypes.map((t,i)=>['<b>'+esc(t.name)+'</b>'+(t.desc?'<br><small>'+esc(t.desc)+'</small>':''),['late','plan','leave'].includes(t.builtin)?'<small>전용 양식</small>':t.fields.length+'개',esc(t.steps.map(stepLabel).join(' → ')),'<div class="row">'+btn('수정','editType('+i+')')+(t.builtin?'':btn('삭제','removeType('+i+')','bad'))+'</div>'])
- return box(menus[p],categoryTabs()+'<section class="type-settings">'+bar('<div><h2>커스텀 요청 유형</h2><small>직원이 작성할 항목과 승인권자를 유형마다 정합니다.</small></div>',btn(icon('plus')+'요청 유형 추가','editType()','primary'))+'<div class="record-table">'+table('요청 유형|필드|승인 단계|관리',rows)+'</div></section>')
+ const rows=db.reqTypes.map((t,i)=>['<b>'+esc(t.name)+'</b>'+(t.desc?'<br><small>'+esc(t.desc)+'</small>':''),['late','plan','leave'].includes(t.builtin)?'<small>전용 양식</small>':t.fields.length+'개',esc(t.steps.map(stepLabel).join(' → ')),'<div class="row">'+moveType(i,-1)+moveType(i,1)+btn('수정','editType('+i+')')+(t.builtin?'':btn('삭제','removeType('+i+')','bad'))+'</div>'])
+ return box(menus[p],categoryTabs()+'<section class="type-settings">'+bar('<div><h2>커스텀 요청 유형</h2><small>직원이 작성할 항목과 승인권자를 유형마다 정합니다. ↑↓로 바꾼 순서가 요청 작성 화면에 그대로 표시됩니다.</small></div>',btn(icon('plus')+'요청 유형 추가','editType()','primary'))+'<div class="record-table">'+table('요청 유형|필드|승인 단계|관리',rows)+'</div></section>')
+}
+const moveType=(i,n)=>'<button type="button" class="type-move" data-move="'+i+'|'+n+'" aria-label="'+esc(db.reqTypes[i].name)+(n<0?' 위로':' 아래로')+'" '+(db.reqTypes[i+n]?'':'disabled')+' onclick="shiftType('+i+','+n+')">'+(n<0?'↑':'↓')+'</button>'
+function shiftType(i,n){
+ const [t]=db.reqTypes.splice(i,1);db.reqTypes.splice(i+n,0,t);save()
+ const same=document.querySelector('[data-move="'+(i+n)+'|'+n+'"]'),el=same?.disabled?document.querySelector('[data-move="'+(i+n)+'|'+(-n)+'"]'):same
+ el?.focus({preventScroll:true})
 }
 function removeType(i){
  show('요청 유형 삭제','<p><b>'+esc(db.reqTypes[i].name)+'</b> 유형을 삭제할까요?</p><p>이미 접수된 요청은 그대로 남습니다.</p><div class="actions dialog-end">'+btn('취소','modal.close()')+btn('삭제','db.reqTypes.splice('+i+',1);save()','bad')+'</div>')
@@ -2319,10 +2364,125 @@ const showControls=()=>[['time','근무시간'],['code','템플릿 코드']].map
 const leaveRank=r=>r[4]==='연차'?0:r[4].includes('반차')?1:r[4]==='시차'?2:3
 const leaveClass=r=>'lv-'+['day','half','hour','etc'][leaveRank(r)]
 
+/* Employment status and annual leave. person[11] = {leave, note, history:[{join,leave}], grants:[{id,date,days,reason}]} */
+const hrOf=id=>person(id)?.[11]||{}
+const hrEdit=id=>person(id)[11]??={}
+/* The last working day is still active; access ends the next day and returns on the rehire date. */
+function employedOn(id,d){
+ const h=hrOf(id)
+ if(h.leave&&d>h.leave)return false
+ return !(h.history||[]).some((x,i,a)=>d>x.leave&&d<(a[i+1]?.join||person(id)[4]))
+}
+const isActive=id=>!!person(id)&&employedOn(id,day)
+const activeIds=()=>db.people.flatMap((x,id)=>isActive(id)?[id]:[])
+const firstActive=()=>db.people.findIndex((x,id)=>isActive(id))
+const employedIn=(id,days)=>days.some(d=>employedOn(id,d))
+const monthDays=m=>{const [y,n]=m.split('-').map(Number);return Array.from({length:new Date(y,n,0).getDate()},(_,i)=>m+'-'+String(i+1).padStart(2,'0'))}
+/* Options keep every index so that selectedIndex stays the staff number. */
+const staffOptions=(id,all)=>db.people.map((x,i)=>{const on=isActive(i);return '<option value="'+i+'" '+(i===id?'selected':on||all?'':'hidden disabled')+'>'+esc(x[0])+' · '+esc(x[2])+' · '+esc(x[5]||x[1])+(on?'':' (퇴사)')+'</option>'}).join('')
+
+/* Annual leave by hire date: one day per full month up to 11, then 15 days with one more every two years, 25 at most. */
+function addMonths(d,n){
+ const [y,m,date]=d.split('-').map(Number),t=new Date(y,m-1+n,1,12),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate()
+ t.setDate(Math.min(date,last));return iso(t)
+}
+function absences(id,a,b){
+ const mine=k=>new Set(db.records[k].filter(r=>r[0]===id&&r[1]>=a&&r[1]<=b&&(k!==3||!isPartial(r))).map(r=>r[1])),punch=mine(2),off=mine(3)
+ return [...mine(1)].filter(d=>d<day&&!punch.has(d)&&!off.has(d)).length
+}
+const yearDays=n=>Math.min(25,15+Math.floor((n-1)/2))
+function annualLeave(id){
+ const join=person(id)[4]
+ if(!join||join>day)return null
+ const until=hrOf(id).leave&&hrOf(id).leave<day?hrOf(id).leave:day
+ let years=0
+ while(addMonths(join,12*(years+1))<=until)years++
+ const from=addMonths(join,12*years),to=dateStep(addMonths(join,12*(years+1)),-1),auto=[]
+ if(years)auto.push({date:from,days:yearDays(years),why:'근속 '+years+'년'})
+ else for(let k=1;k<=11;k++){
+  const date=addMonths(join,k)
+  if(date>until)break
+  const miss=absences(id,addMonths(join,k-1),dateStep(date,-1))
+  auto.push({date,days:miss?0:1,why:miss?k+'개월차 결근 '+miss+'일로 미발생':k+'개월 만근'})
+ }
+ const manual=(hrOf(id).grants||[]).filter(g=>g.date>=from&&g.date<=to),sum=a=>a.reduce((n,x)=>n+x.days,0)
+ const used=db.records[3].filter(r=>r[0]===id&&r[4]!=='경조휴가'&&r[1]>=from&&r[1]<=to&&employedOn(id,r[1])).reduce((n,r)=>n+leaveDays(r),0)
+ return {years,from,to,auto,manual,granted:sum(auto),added:sum(manual),used,left:sum(auto)+sum(manual)-used,next:years?{date:addMonths(join,12*(years+1)),days:yearDays(years+1)}:null}
+}
+const dayCount=n=>Number(n.toFixed(3))+'일'
+
+/* Sections inside 직원 > 수정 */
+function hrSections(id){
+ const h=hrOf(id),a=annualLeave(id),active=isActive(id),all=h.grants||[]
+ const status=active?h.leave?'퇴사 예정 · '+h.leave+'까지 근무':'재직 중':h.leave?'비활성 · '+h.leave+' 퇴사':'재입사 예정 · '+person(id)[4]
+ const past=(h.history||[]).map(x=>(x.join||'입사일 미입력')+' ~ '+x.leave).join(', ')
+ const buttons=h.leave?(active?btn('퇴사일 변경','retireForm('+id+')'):btn('재입사','rehireForm('+id+')','primary'))+btn('퇴사 취소','cancelRetire('+id+')'):btn('퇴사 처리','retireForm('+id+')','bad')
+ const line=(x,del='')=>bar('<span>'+x.date+' <small>'+esc(x.why)+'</small></span>','<div class="row"><b>'+(x.days>0?'+':'')+dayCount(x.days)+'</b>'+del+'</div>','line')
+ const manual=[...all].sort((x,y)=>x.date.localeCompare(y.date)).map(g=>line({date:g.date,days:g.days,why:'수동 · '+g.reason+(a&&(g.date<a.from||g.date>a.to)?' · 현재 기간 아님':'')},btn('삭제',"removeGrant("+id+",'"+g.id+"')",'bad'))).join('')
+ return '<section class="hr-part">'+bar('<div><h3>연차</h3><small>'+(a?a.from+' ~ '+a.to+' 기준 · '+(a.years?'근속 '+a.years+'년':'근속 1년 미만'):'입사일을 입력하면 자동으로 계산합니다.')+'</small></div>',btn('연차 수동 발생','grantForm('+id+')'))+
+ (a?'<div class="leave-sum">'+[['자동 발생',a.granted],['수동 발생',a.added],['사용·예정',a.used],['잔여',a.left]].map(([s,n])=>'<div><small>'+s+'</small><b class="'+(s==='잔여'&&n<0?'bad':'')+'">'+dayCount(n)+'</b></div>').join('')+'</div>'+(a.auto.length||manual?'<details><summary>발생 내역</summary>'+a.auto.map(x=>line(x)).join('')+manual+'</details>':'')+(a.next&&!h.leave?'<small>다음 발생 · '+a.next.date+' '+a.next.days+'일</small>':''):manual)+'</section>'+
+ '<section class="hr-part">'+bar('<div><h3>재직 상태</h3><small>'+esc(status+(h.note?' · '+h.note:''))+'</small>'+(past?'<br><small>이전 근무 · '+esc(past)+'</small>':'')+'</div>','<div class="actions">'+buttons+'</div>')+'</section>'
+}
+const backTo=id=>btn('돌아가기','editStaff('+id+')')
+function hrDone(id,text){save();editStaff(id);toast(text)}
+function retireForm(id){
+ if(emp)return
+ const x=person(id),h=hrOf(id),steps=stepLists().some(l=>l.includes('p:'+id)),open=db.req.filter(r=>r[0]===id&&r[4]==='미결재').length
+ show('퇴사 처리','<form><p><b>'+esc(x[0])+'</b> · '+esc(x[2])+' · '+esc(x[1])+'</p><label>퇴사일 (마지막 근무일)<input type="date" name="date" required value="'+(h.leave||day)+'"></label><label>메모 (선택)<input name="note" maxlength="100" value="'+esc(h.note)+'"></label><p class="retire-info" role="status"></p>'+
+ (open?'<p class="bad">처리하지 않은 요청이 '+open+'건 있습니다.</p>':'')+(steps?'<p class="bad">승인권자로 지정된 직원입니다. 퇴사 후에는 새 요청의 승인 단계에서 빠지니 회사설정 > 요청에서 다른 직원으로 바꿔 주세요.</p>':'')+'<p class="bad" role="alert"></p><div class="actions dialog-end">'+backTo(id)+'<button class="bad">퇴사 처리</button></div></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ const sync=()=>{form.querySelector('.retire-info').textContent=f.date.value?dateStep(f.date.value,1)+'부터 접근할 수 없고 비활성 직원으로 바뀝니다. 지난 기록은 그대로 남습니다.':''}
+ f.date.oninput=sync;sync()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(x[4]&&f.date.value<x[4]){form.querySelector('[role=alert]').textContent='퇴사일을 입사일('+x[4]+') 이후로 입력해 주세요.';return}
+  Object.assign(hrEdit(id),{leave:f.date.value,note:f.note.value.trim()});hrDone(id,isActive(id)?'퇴사 예정으로 등록했습니다.':'비활성 직원으로 바꿨습니다.')
+ }
+}
+function cancelRetire(id){
+ show('퇴사 취소','<p><b>'+esc(person(id)[0])+'</b> 님의 퇴사 처리를 취소하고 계속 재직한 것으로 되돌릴까요?</p><div class="actions dialog-end">'+backTo(id)+btn('퇴사 취소','undoRetire('+id+')','primary')+'</div>')
+}
+function undoRetire(id){const h=hrEdit(id);delete h.leave;delete h.note;hrDone(id,'퇴사 처리를 취소했습니다.')}
+function rehireForm(id){
+ if(emp)return
+ const x=person(id),h=hrOf(id),min=dateStep(h.leave,1)
+ show('재입사','<form><p><b>'+esc(x[0])+'</b> · 이전 근무 '+esc(x[4]||'입사일 미입력')+' ~ '+h.leave+'</p><label>재입사일<input type="date" name="date" required min="'+min+'" value="'+(day>=min?day:min)+'"></label><small>재입사일부터 활성 직원이 되고, 입사일과 연차도 재입사일 기준으로 새로 계산합니다. 퇴사일 이후로 등록되어 있던 근무와 휴가 일정은 지워집니다.</small><div class="actions dialog-end">'+backTo(id)+'<button class="primary">재입사 처리</button></div></form>')
+ const form=modal.querySelector('form')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const last=h.leave,stale=r=>r[0]===id&&r[1]>last
+  for(const k of [1,3])db.records[k]=db.records[k].filter(r=>!stale(r))
+  for(const k in db.offs){const [who,d]=k.split('|');if(+who===id&&d>last)delete db.offs[k]}
+  const n=hrEdit(id);(n.history??=[]).push({join:x[4]||'',leave:last});delete n.leave;delete n.note
+  x[4]=form.elements.date.value
+  staffView=isActive(id)?'active':'left';hrDone(id,isActive(id)?'재입사 처리했습니다. 활성 직원으로 바뀌었습니다.':x[4]+'부터 활성 직원으로 바뀝니다.')
+ }
+}
+function grantForm(id){
+ if(emp)return
+ show('연차 수동 발생','<form><p><b>'+esc(person(id)[0])+'</b> · '+esc(person(id)[2])+'</p><label>발생일<input type="date" name="date" required value="'+day+'"></label><label>일수 (0.5일 단위, 차감은 −로 입력)<input type="number" name="days" required step="0.5" min="-50" max="50" value="1"></label><label>사유<input name="reason" required maxlength="60" placeholder="예: 포상 휴가, 이월 연차"></label><small>발생일이 속한 연차 기간에 더해집니다.</small><p class="bad" role="alert"></p><div class="actions dialog-end">'+backTo(id)+'<button class="primary">발생</button></div></form>')
+ const form=modal.querySelector('form'),f=form.elements
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const days=f.days.valueAsNumber,reason=f.reason.value.trim()
+  if(!days||!reason){form.querySelector('[role=alert]').textContent=days?'사유를 입력해 주세요.':'일수를 0이 아닌 값으로 입력해 주세요.';return}
+  (hrEdit(id).grants??=[]).push({id:crypto.randomUUID(),date:f.date.value,days,reason});hrDone(id,'연차 '+dayCount(days)+'을 '+(days>0?'발생':'차감')+'했습니다.')
+ }
+}
+function removeGrant(id,key){const h=hrEdit(id);h.grants=h.grants.filter(g=>g.id!==key);hrDone(id,'수동 발생 내역을 삭제했습니다.')}
+
+/* 관리 > 직원: active and inactive lists */
+let staffView='active'
+function staffTabs(){
+ const n=activeIds().length
+ return '<div class="actions staff-view">'+btn('재직 '+n+'명',"staffView='active';render()",staffView==='active'?'on':'')+btn('비활성 '+(db.people.length-n)+'명',"staffView='left';render()",staffView==='left'?'on':'')+'</div>'
+}
+const leavingSoon=()=>{const end=dateStep(day,30);return db.people.filter((x,id)=>match(id)&&isActive(id)&&hrOf(id).leave&&hrOf(id).leave<=end)}
+
 /* Real-data testing: start empty, link approvers, back up and restore everything this browser holds. */
 const mainKey='forestDemo3',backupKey='forest.backupAt',backupApp='forest-attendance'
 const localKeys=()=>Object.keys(localStorage).filter(k=>k===mainKey||k.startsWith('forest.'))
-const hasStaff=()=>db.people.length>0
+const hasStaff=()=>firstActive()>=0
 /* In real use today's status follows today's punches and leave. */
 function refreshStates(){
  if(!db.real)return
@@ -2427,7 +2587,7 @@ const openSteps=()=>[...new Set(stepLists().flat().filter(s=>s.startsWith('n:'))
 function linkApprovers(){
  const open=openSteps()
  if(emp||!open.length||!hasStaff())return false
- show('승인권자 지정','<form class="rules"><p>요청을 승인할 직원을 골라 주세요. 연장근로와 커스텀 요청의 승인 단계에 한 번에 적용됩니다.</p>'+open.map((s,i)=>'<label class="rule-row"><b>'+esc(s.slice(2))+'</b><select name="s'+i+'"><option value="">나중에 지정</option>'+db.people.map((x,k)=>'<option value="p:'+k+'" '+(x[0]===s.slice(2)?'selected':'')+'>'+esc(x[0]+' · '+x[2]+' · '+(x[5]||x[1]))+'</option>').join('')+'</select></label>').join('')+'<small>지정하지 않은 단계는 건너뜁니다. 회사설정 > 요청에서 언제든 바꿀 수 있습니다.</small><button class="primary">저장</button></form>')
+ show('승인권자 지정','<form class="rules"><p>요청을 승인할 직원을 골라 주세요. 연장근로와 커스텀 요청의 승인 단계에 한 번에 적용됩니다.</p>'+open.map((s,i)=>'<label class="rule-row"><b>'+esc(s.slice(2))+'</b><select name="s'+i+'"><option value="">나중에 지정</option>'+activeIds().map(k=>{const x=person(k);return '<option value="p:'+k+'" '+(x[0]===s.slice(2)?'selected':'')+'>'+esc(x[0]+' · '+x[2]+' · '+(x[5]||x[1]))+'</option>'}).join('')+'</select></label>').join('')+'<small>지정하지 않은 단계는 건너뜁니다. 회사설정 > 요청에서 언제든 바꿀 수 있습니다.</small><button class="primary">저장</button></form>')
  modal.querySelector('form').onsubmit=e=>{
   e.preventDefault()
   const to=Object.fromEntries(open.map((s,i)=>[s,e.target.elements['s'+i].value||s]))
@@ -2470,8 +2630,8 @@ function sealStore(company,value){
 }
 function issueData(j,body){
  const r=db.req[j],x=person(r[0]),company=companyOf(r[0]),date=localDay()
- const data={성명:x[0],조직:x[2],직무:x[1],병원명:companyTitle(company),발급일:longDate(date),입사일:longDate(x[4])||'__________'}
- return {type:r[1],name:x[0],birth:longDate(x[7]),org:x[2],job:x[1],title:x[5]||'',join:longDate(x[4]),purpose:r[3],company,companyName:data.병원명,date,body:body.replace(/\{(성명|조직|직무|병원명|발급일|입사일)\}/g,(_,k)=>data[k])}
+ const data={성명:x[0],조직:x[2],직무:x[1],병원명:companyTitle(company),발급일:longDate(date),종료일:longDate(isActive(r[0])?date:hrOf(r[0]).leave||date),입사일:longDate(x[4])||'__________'}
+ return {type:r[1],name:x[0],birth:longDate(x[7]),org:x[2],job:x[1],title:x[5]||'',join:longDate(x[4]),purpose:r[3],company,companyName:data.병원명,date,body:body.replace(/\{(성명|조직|직무|병원명|발급일|종료일|입사일)\}/g,(_,k)=>data[k])}
 }
 function wrapText(g,text,width){
  const out=[]
@@ -2574,7 +2734,7 @@ async function issueDetails(j){
  let c
  try{c=await certificateStore(i)}catch{show('발급 설정 오류','<p>저장된 양식을 읽을 수 없습니다. 브라우저의 사이트 데이터 권한을 확인해 주세요.</p>');return}
  const auto=c.mode==='form',d=issueData(j,c.body)
- show(r[1]+' 승인·발급','<div class="issue-form"><dl class="issue-info">'+[['요청자',d.name+' · '+d.org+' · '+d.job],['용도',d.purpose],['직인',d.company+' ('+d.companyName+')'],...(next?[['승인권자',next.name]]:[])].map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
+ show(r[1]+' 승인·발급','<div class="issue-form"><dl class="issue-info">'+[['요청자',d.name+' · '+d.org+' · '+d.job],['용도',d.purpose],['직인',d.company+' ('+d.companyName+')'],...(next?[['승인권자',next.name]]:[]),...(isActive(r[0])?[]:[['재직 상태','비활성 · '+(hrOf(r[0]).leave||'')+' 퇴사']])].map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  (auto?'<label>증명 내용<textarea name="body" maxlength="1800">'+esc(d.body)+'</textarea></label><img class="cert-preview" alt="'+esc(r[1])+' 미리보기">':'<div class="cert-source"><b>'+sourceNames[c.mode]+'</b><small>'+esc(describe(c))+'</small></div><p>이 방식은 PDF가 자동으로 만들어지지 않습니다. 문서를 직접 전달한 뒤 발급을 완료해 주세요.</p>')+
  '<p class="bad" role="alert"></p><div class="bar">'+btn('양식 설정','configureCert('+i+','+j+')')+'<div class="actions">'+(auto?'':btn('발급하러 가기','','open-source'))+btn('승인하고 발급','','primary issue-go')+'</div></div></div>')
  const box=modal.querySelector('.issue-form'),alert=box.querySelector('[role=alert]'),text=box.querySelector('textarea'),img=box.querySelector('img')
@@ -2613,7 +2773,7 @@ function key(){return p<9?menus[p]+cat:menus[p]}
 function extras(){if(p===8&&cat==='데이터 관리')return dataPage();if(p===8&&cat==='근무일정'||p===7&&cat==='근무일정 템플릿')return templatePage();if(p===8&&cat==='요청'||p===7&&cat==='승인 규칙')return requestRules();if(p===7&&cat==='커스텀 요청 유형')return typePage();if(p===7&&cat==='직원')return staffPage();let employees=p==7&&cat=='직원',arr=employees?db.people:db.etc[key()]||[],report=p==12
 return box(menus[p],(p==7||p==8?'<div class="actions">'+(p==7?groups:settings).map(x=>btn(x,"cat='"+x+"';render()",cat==x?'on':'plain')).join('')+'</div><hr>':'')+(report?datePicker()+table('직원|근무일정|출근 기록|휴가',staff().map(x=>[esc(x[0]),...[1,2,3].map(i=>db.records[i].filter(r=>person(r[0])==x&&r[1].startsWith(month)).length)])):'')+table(employees?'이름|직무|조직|관리':'항목|내용|관리',arr.map((x,j)=>[...x.slice(0,employees?3:2).map(esc),btn('수정','edit('+p+','+j+')')])),btn(icon('plus')+'추가','edit('+p+')','primary'))}
 function edit(i,j=-1,d=day){if(!hasStaff()&&(i<5||i===6||i===9)){toast('직원을 먼저 등록해 주세요.');return}if(i===1)return editShift(j,d);if(i===3)return editLeave(j,d);if(i===4)return otForm();if(i===5)return noticeForm(j);if(i===6)return requestForm();if(i===9||i===7&&cat==='직원')return editStaff(j);let staffEdit=i==7&&cat=='직원',record=i<=3,request=i==4||i==6||emp&&i==3,arr=i==5?db.notes:request?db.req:record?db.records[i]:staffEdit?db.people:i==9?db.people:(db.etc[key()]??=[]),r=arr[j]||[],fields=[],add=(name,v='',type='text')=>fields.push('<label>'+name+(Array.isArray(type)?'<select name=f>'+type.map((s,k)=>'<option '+(s==v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>':type=='area'?'<textarea name=f required>'+esc(v)+'</textarea>':'<input name=f required type="'+type+'" value="'+esc(v)+'">')+'</label>')
-if((record||request)&&!emp)add('직원',person(r[0]??(record&&filterPerson!=='all'?+filterPerson:0))[0],db.people.map(x=>x[0]))
+if((record||request)&&!emp)fields.push('<label>직원<select name=f>'+staffOptions(r[0]??(record&&filterPerson!=='all'?+filterPerson:firstActive()))+'</select></label>')
 if(i==5){add('제목',r[0]);add('내용',r[2],'area')}
 else if(record||request){if(i==6)add('요청 종류','',types);add('날짜',r[1]||d,'date');if(i!=3&&i!=6){add('시작 시간',r[2]||(i==4?'18:00':'09:00'),'time');add('종료 시간',r[3]||(i==4?'20:00':'18:00'),'time')}if(i!=2)add(request?'사유':i==3?'휴가 유형':'근무 유형',r[4]||(request?'':i==3?'연차':'주간'))}
 else if(staffEdit||i==9){add('이름',r[0]);add('직무',r[1],roles.slice(1));add('조직',r[2],orgs.slice(1))}
@@ -2647,7 +2807,7 @@ function updateFilter(field,value){resetRecords();
 }
 function render(){
  if(!hasStaff())emp=false
- if(!person(employeeId))employeeId=0
+ if(!isActive(employeeId))employeeId=Math.max(0,firstActive())
  syncLists();refreshStates()
  const side=theme!=='E'
  const filters=!emp&&p!==1&&p!==2&&(p<=6||p===10)?'<div class="'+(side?'nav-filters':'actions')+'"><span>총 직원 <b>'+staff().length+'명</b></span>'+
