@@ -566,6 +566,14 @@ dialog:has(.pay-detail),dialog:has(.pay-form){width:min(640px,94vw)}
 .pay-detail>.net{margin-top:16px;border-top:1px solid var(--line)}.unread{color:#b02324}.pay-read{color:var(--sub)}.pay-warning{margin:0;color:#b02324}
 @media(max-width:480px){.pay-parts{grid-template-columns:1fr;gap:16px}}
 @media(max-width:480px){.step-edit .rule-row{gap:8px}.step-edit .rule-row>b{width:40px}.step-edit .rule-row .bad{padding:0 8px;flex:none}.rules,.role-flow,.step-edit,.rules>section{min-width:0}.rules{grid-template-columns:minmax(0,1fr)}}
+
+/* Certificate issue and stamps */
+dialog:has(.issue-form){width:min(640px,94vw)}
+.issue-form textarea{width:100%;min-height:120px}.issue-form p:empty{display:none}.issue-form .cert-source{margin:16px 0}
+.cert-preview{display:block;width:100%;aspect-ratio:1654/2339;border:1px solid var(--line);margin-bottom:16px}
+.cert-settings>h2{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.seal-item img{width:72px;height:72px;object-fit:contain;flex:none}
+.seal-item .photo-add{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;position:relative}
 </style><div id="app"></div><dialog id="modal"></dialog><div id="toast" role=status></div>
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var XLSX={};function make_xlsx_lib(e){e.version="0.20.3";var r=1200,t=1252;var a;var n=[874,932,936,949,950,1250,1251,1252,1253,1254,1255,1256,1257,1258,1e4];var i={0:1252,1:65001,2:65001,77:1e4,128:932,129:949,130:1361,134:936,136:950,161:1253,162:1254,163:1258,177:1255,178:1256,186:1257,204:1251,222:874,238:1250,255:1252,69:6969};var s=function(e){if(n.indexOf(e)==-1)return;t=i[0]=e};function f(){s(1252)}var l=function(e){r=e;s(e)};function o(){l(1200);f()}function c(e){var r=[];for(var t=0,a=e.length;t<a;++t)r[t]=e.charCodeAt(t);return r}function u(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t)+(e.charCodeAt(2*t+1)<<8));return r.join("")}function h(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e[2*t]+(e[2*t+1]<<8));return r.join("")}function d(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t+1)+(e.charCodeAt(2*t)<<8));return r.join("")}var v=function(e){var r=e.charCodeAt(0),t=e.charCodeAt(1);if(r==255&&t==254)return u(e.slice(2));if(r==254&&t==255)return d(e.slice(2));if(r==65279)return e.slice(1);return e};var p=function fT(e){return String.fromCharCode(e)};var m=function lT(e){return String.fromCharCode(e)};function b(e){a=e;l=function(e){r=e;s(e)};v=function(e){if(e.charCodeAt(0)===255&&e.charCodeAt(1)===254){return a.utils.decode(1200,c(e.slice(2)))}return e};p=function n(e){if(r===1200)return String.fromCharCode(e);return a.utils.decode(r,[e&255,e>>8])[0]};m=function i(e){return a.utils.decode(t,[e])[0]};ma()}var g=null;var w=true;var k="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";function T(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);i=t>>2;a=e.charCodeAt(o++);s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function y(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e.charCodeAt(o++);if(t>255)t=95;i=t>>2;a=e.charCodeAt(o++);if(a>255)a=95;s=(t&3)<<4|a>>4;n=e.charCodeAt(o++);if(n>255)n=95;f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function E(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;for(var o=0;o<e.length;){t=e[o++];i=t>>2;a=e[o++];s=(t&3)<<4|a>>4;n=e[o++];f=(a&15)<<2|n>>6;l=n&63;if(isNaN(a)){f=l=64}else if(isNaN(n)){l=64}r+=k.charAt(i)+k.charAt(s)+k.charAt(f)+k.charAt(l)}return r}function _(e){var r="";var t=0,a=0,n=0,i=0,s=0,f=0,l=0;if(e.slice(0,5)=="data:"){var o=e.slice(0,1024).indexOf(";base64,");if(o>-1)e=e.slice(o+8)}e=e.replace(/[^\w\+\/\=]/g,"");for(var o=0;o<e.length;){i=k.indexOf(e.charAt(o++));s=k.indexOf(e.charAt(o++));t=i<<2|s>>4;r+=String.fromCharCode(t);f=k.indexOf(e.charAt(o++));a=(s&15)<<4|f>>2;if(f!==64){r+=String.fromCharCode(a)}l=k.indexOf(e.charAt(o++));n=(f&3)<<6|l;if(l!==64){r+=String.fromCharCode(n)}}return r}var S=function(){return typeof Buffer!=="undefined"&&typeof undefined!=="undefined"&&typeof{}!=="undefined"&&!!{}.node}();var x=function(){if(typeof Buffer!=="undefined"){var e=!Buffer.from;if(!e)try{Buffer.from("foo","utf8")}catch(r){e=true}return e?function(e,r){return r?new Buffer(e,r):new Buffer(e)}:Buffer.from.bind(Buffer)}return function(){}}();var A=function(){if(typeof Buffer==="undefined")return false;var e=x([65,0]);if(!e)return false;var r=e.toString("utf16le");return r.length==1}();function C(e){if(S)return Buffer.alloc?Buffer.alloc(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}function I(e){if(S)return Buffer.allocUnsafe?Buffer.allocUnsafe(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}var O=function oT(e){if(S)return x(e,"binary");return e.split("").map(function(e){return e.charCodeAt(0)&255})};function R(e){if(typeof ArrayBuffer==="undefined")return O(e);var r=new ArrayBuffer(e.length),t=new Uint8Array(r);for(var a=0;a!=e.length;++a)t[a]=e.charCodeAt(a)&255;return r}function N(e){if(Array.isArray(e))return e.map(function(e){return String.fromCharCode(e)}).join("");var r=[];for(var t=0;t<e.length;++t)r[t]=String.fromCharCode(e[t]);return r.join("")}function F(e){if(typeof Uint8Array==="undefined")throw new Error("Unsupported");return new Uint8Array(e)}function D(e){if(typeof ArrayBuffer=="undefined")throw new Error("Unsupported");if(e instanceof ArrayBuffer)return D(new Uint8Array(e));var r=new Array(e.length);for(var t=0;t<e.length;++t)r[t]=e[t];return r}var P=S?function(e){return Buffer.concat(e.map(function(e){return Buffer.isBuffer(e)?e:x(e)}))}:function(e){if(typeof Uint8Array!=="undefined"){var r=0,t=0;for(r=0;r<e.length;++r)t+=e[r].length;var a=new Uint8Array(t);var n=0;for(r=0,t=0;r<e.length;t+=n,++r){n=e[r].length;if(e[r]instanceof Uint8Array)a.set(e[r],t);else if(typeof e[r]=="string")a.set(new Uint8Array(O(e[r])),t);else a.set(new Uint8Array(e[r]),t)}return a}return[].concat.apply([],e.map(function(e){return Array.isArray(e)?e:[].slice.call(e)}))};function L(e){var r=[],t=0,a=e.length+250;var n=C(e.length+255);for(var i=0;i<e.length;++i){var s=e.charCodeAt(i);if(s<128)n[t++]=s;else if(s<2048){n[t++]=192|s>>6&31;n[t++]=128|s&63}else if(s>=55296&&s<57344){s=(s&1023)+64;var f=e.charCodeAt(++i)&1023;n[t++]=240|s>>8&7;n[t++]=128|s>>2&63;n[t++]=128|f>>6&15|(s&3)<<4;n[t++]=128|f&63}else{n[t++]=224|s>>12&15;n[t++]=128|s>>6&63;n[t++]=128|s&63}if(t>a){r.push(n.slice(0,t));t=0;n=C(65535);a=65530}}r.push(n.slice(0,t));return P(r)}var M=/\u0000/g,U=/[\u0001-\u0006]/g;function B(e){var r="",t=e.length-1;while(t>=0)r+=e.charAt(t--);return r}function W(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}function z(e,r){var t=""+e;return t.length>=r?t:yr(" ",r-t.length)+t}function H(e,r){var t=""+e;return t.length>=r?t:t+yr(" ",r-t.length)}function V(e,r){var t=""+Math.round(e);return t.length>=r?t:yr("0",r-t.length)+t}function X(e,r){var t=""+e;return t.length>=r?t:yr("0",r-t.length)+t}var G=Math.pow(2,32);function j(e,r){if(e>G||e<-G)return V(e,r);var t=Math.round(e);return X(t,r)}function K(e,r){r=r||0;return e.length>=7+r&&(e.charCodeAt(r)|32)===103&&(e.charCodeAt(r+1)|32)===101&&(e.charCodeAt(r+2)|32)===110&&(e.charCodeAt(r+3)|32)===101&&(e.charCodeAt(r+4)|32)===114&&(e.charCodeAt(r+5)|32)===97&&(e.charCodeAt(r+6)|32)===108}var Y=[["Sun","Sunday"],["Mon","Monday"],["Tue","Tuesday"],["Wed","Wednesday"],["Thu","Thursday"],["Fri","Friday"],["Sat","Saturday"]];var Z=[["J","Jan","January"],["F","Feb","February"],["M","Mar","March"],["A","Apr","April"],["M","May","May"],["J","Jun","June"],["J","Jul","July"],["A","Aug","August"],["S","Sep","September"],["O","Oct","October"],["N","Nov","November"],["D","Dec","December"]];function J(e){if(!e)e={};e[0]="General";e[1]="0";e[2]="0.00";e[3]="#,##0";e[4]="#,##0.00";e[9]="0%";e[10]="0.00%";e[11]="0.00E+00";e[12]="# ?/?";e[13]="# ??/??";e[14]="m/d/yy";e[15]="d-mmm-yy";e[16]="d-mmm";e[17]="mmm-yy";e[18]="h:mm AM/PM";e[19]="h:mm:ss AM/PM";e[20]="h:mm";e[21]="h:mm:ss";e[22]="m/d/yy h:mm";e[37]="#,##0 ;(#,##0)";e[38]="#,##0 ;[Red](#,##0)";e[39]="#,##0.00;(#,##0.00)";e[40]="#,##0.00;[Red](#,##0.00)";e[45]="mm:ss";e[46]="[h]:mm:ss";e[47]="mmss.0";e[48]="##0.0E+0";e[49]="@";e[56]='"上午/下午 "hh"時"mm"分"ss"秒 "';return e}var q={0:"General",1:"0",2:"0.00",3:"#,##0",4:"#,##0.00",9:"0%",10:"0.00%",11:"0.00E+00",12:"# ?/?",13:"# ??/??",14:"m/d/yy",15:"d-mmm-yy",16:"d-mmm",17:"mmm-yy",18:"h:mm AM/PM",19:"h:mm:ss AM/PM",20:"h:mm",21:"h:mm:ss",22:"m/d/yy h:mm",37:"#,##0 ;(#,##0)",38:"#,##0 ;[Red](#,##0)",39:"#,##0.00;(#,##0.00)",40:"#,##0.00;[Red](#,##0.00)",45:"mm:ss",46:"[h]:mm:ss",47:"mmss.0",48:"##0.0E+0",49:"@",56:'"上午/下午 "hh"時"mm"分"ss"秒 "'};var Q={5:37,6:38,7:39,8:40,23:0,24:0,25:0,26:0,27:14,28:14,29:14,30:14,31:14,50:14,51:14,52:14,53:14,54:14,55:14,56:14,57:14,58:14,59:1,60:2,61:3,62:4,67:9,68:10,69:12,70:13,71:14,72:14,73:15,74:16,75:17,76:20,77:21,78:22,79:45,80:46,81:47,82:0};var ee={5:'"$"#,##0_);\\("$"#,##0\\)',63:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',41:'_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'};function re(e,r,t){var a=e<0?-1:1;var n=e*a;var i=0,s=1,f=0;var l=1,o=0,c=0;var u=Math.floor(n);while(o<r){u=Math.floor(n);f=u*s+i;c=u*o+l;if(n-u<5e-8)break;n=1/(n-u);i=s;s=f;l=o;o=c}if(c>r){if(o>r){c=l;f=i}else{c=o;f=s}}if(!t)return[0,a*f,c];var h=Math.floor(a*f/c);return[h,a*f-h*c,c]}function te(e){var r=e.toPrecision(16);if(r.indexOf("e")>-1){var t=r.slice(0,r.indexOf("e"));t=t.indexOf(".")>-1?t.slice(0,t.slice(0,2)=="0."?17:16):t.slice(0,15)+yr("0",t.length-15);return t+r.slice(r.indexOf("e"))}var a=r.indexOf(".")>-1?r.slice(0,r.slice(0,2)=="0."?17:16):r.slice(0,15)+yr("0",r.length-15);return Number(a)}function ae(e,r,t){if(e>2958465||e<0)return null;e=te(e);var a=e|0,n=Math.floor(86400*(e-a)),i=0;var s=[];var f={D:a,T:n,u:86400*(e-a)-n,y:0,m:0,d:0,H:0,M:0,S:0,q:0};if(Math.abs(f.u)<1e-6)f.u=0;if(r&&r.date1904)a+=1462;if(f.u>.9999){f.u=0;if(++n==86400){f.T=n=0;++a;++f.D}}if(a===60){s=t?[1317,10,29]:[1900,2,29];i=3}else if(a===0){s=t?[1317,8,29]:[1900,1,0];i=6}else{if(a>60)--a;var l=new Date(1900,0,1);l.setDate(l.getDate()+a-1);s=[l.getFullYear(),l.getMonth()+1,l.getDate()];i=l.getDay();if(a<60)i=(i+6)%7;if(t)i=ce(l,s)}f.y=s[0];f.m=s[1];f.d=s[2];f.S=n%60;n=Math.floor(n/60);f.M=n%60;n=Math.floor(n/60);f.H=n;f.q=i;return f}function ne(e){return e.indexOf(".")==-1?e:e.replace(/(?:\.0*|(\.\d*[1-9])0+)$/,"$1")}function ie(e){if(e.indexOf("E")==-1)return e;return e.replace(/(?:\.0*|(\.\d*[1-9])0+)[Ee]/,"$1E").replace(/(E[+-])(\d)$/,"$10$2")}function se(e){var r=e<0?12:11;var t=ne(e.toFixed(12));if(t.length<=r)return t;t=e.toPrecision(10);if(t.length<=r)return t;return e.toExponential(5)}function fe(e){var r=ne(e.toFixed(11));return r.length>(e<0?12:11)||r==="0"||r==="-0"?e.toPrecision(6):r}function le(e){if(!isFinite(e))return isNaN(e)?"#NUM!":"#DIV/0!";var r=Math.floor(Math.log(Math.abs(e))*Math.LOG10E),t;if(r>=-4&&r<=-1)t=e.toPrecision(10+r);else if(Math.abs(r)<=9)t=se(e);else if(r===10)t=e.toFixed(10).substr(0,12);else t=fe(e);return ne(ie(t.toUpperCase()))}function oe(e,r){switch(typeof e){case"string":return e;case"boolean":return e?"TRUE":"FALSE";case"number":return(e|0)===e?e.toString(10):le(e);case"undefined":return"";case"object":if(e==null)return"";if(e instanceof Date)return ze(14,dr(e,r&&r.date1904),r);}throw new Error("unsupported value in General format: "+e)}function ce(e,r){r[0]-=581;var t=e.getDay();if(e<60)t=(t+6)%7;return t}function ue(e,r,t,a){var n="",i=0,s=0,f=t.y,l,o=0;switch(e){case 98:f=t.y+543;case 121:switch(r.length){case 1:;case 2:l=f%100;o=2;break;default:l=f%1e4;o=4;break;}break;case 109:switch(r.length){case 1:;case 2:l=t.m;o=r.length;break;case 3:return Z[t.m-1][1];case 5:return Z[t.m-1][0];default:return Z[t.m-1][2];}break;case 100:switch(r.length){case 1:;case 2:l=t.d;o=r.length;break;case 3:return Y[t.q][0];default:return Y[t.q][1];}break;case 104:switch(r.length){case 1:;case 2:l=1+(t.H+11)%12;o=r.length;break;default:throw"bad hour format: "+r;}break;case 72:switch(r.length){case 1:;case 2:l=t.H;o=r.length;break;default:throw"bad hour format: "+r;}break;case 77:switch(r.length){case 1:;case 2:l=t.M;o=r.length;break;default:throw"bad minute format: "+r;}break;case 115:if(r!="s"&&r!="ss"&&r!=".0"&&r!=".00"&&r!=".000")throw"bad second format: "+r;if(t.u===0&&(r=="s"||r=="ss"))return W(t.S,r.length);if(a>=2)s=a===3?1e3:100;else s=a===1?10:1;i=Math.round(s*(t.S+t.u));if(i>=60*s)i=0;if(r==="s")return i===0?"0":""+i/s;n=W(i,2+a);if(r==="ss")return n.substr(0,2);return"."+n.substr(2,r.length-1);case 90:switch(r){case"[h]":;case"[hh]":l=t.D*24+t.H;break;case"[m]":;case"[mm]":l=(t.D*24+t.H)*60+t.M;break;case"[s]":;case"[ss]":l=((t.D*24+t.H)*60+t.M)*60+(a==0?Math.round(t.S+t.u):t.S);break;default:throw"bad abstime format: "+r;}o=r.length===3?1:2;break;case 101:l=f;o=1;break;}var c=o>0?W(l,o):"";return c}function he(e){var r=3;if(e.length<=r)return e;var t=e.length%r,a=e.substr(0,t);for(;t!=e.length;t+=r)a+=(a.length>0?",":"")+e.substr(t,r);return a}var de=/%/g;function ve(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function pe(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function me(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+me(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(t.indexOf("e")===-1){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);while(t.substr(0,2)==="0."){t=t.charAt(0)+t.substr(2,n)+"."+t.substr(2+n);t=t.replace(/^0+([1-9])/,"$1").replace(/^0+\./,"0.")}t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}var be=/# (\?+)( ?)\/( ?)(\d+)/;function ge(e,r,t){var a=parseInt(e[4],10),n=Math.round(r*a),i=Math.floor(n/a);var s=n-i*a,f=a;return t+(i===0?"":""+i)+" "+(s===0?yr(" ",e[1].length+1+e[4].length):z(s,e[1].length)+e[2]+"/"+e[3]+W(f,e[4].length))}function we(e,r,t){return t+(r===0?"":""+r)+yr(" ",e[1].length+2+e[4].length)}var ke=/^#*0*\.([0#]+)/;var Te=/\)[^)]*[0#]/;var ye=/\(###\) ###\\?-####/;function Ee(e){var r="",t;for(var a=0;a!=e.length;++a)switch(t=e.charCodeAt(a)){case 35:break;case 63:r+=" ";break;case 48:r+="0";break;default:r+=String.fromCharCode(t);}return r}function _e(e,r){var t=Math.pow(10,r);return""+Math.round(e*t)/t}function Se(e,r){var t=e-Math.floor(e),a=Math.pow(10,r);if(r<(""+Math.round(t*a)).length)return 0;return Math.round(t*a)}function xe(e,r){if(r<(""+Math.round((e-Math.floor(e))*Math.pow(10,r))).length){return 1}return 0}function Ae(e){if(e<2147483647&&e>-2147483648)return""+(e>=0?e|0:e-1|0);return""+Math.floor(e)}function Ce(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ce("n",a,t);return"("+Ce("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return pe(e,r,t);if(r.indexOf("%")!==-1)return ve(e,r,t);if(r.indexOf("E")!==-1)return me(r,t);if(r.charCodeAt(0)===36)return"$"+Ce(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+j(l,r.length);if(r.match(/^[#?]+$/)){n=j(t,0);if(n==="0")n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return ge(i,l,o);if(r.match(/^#+0+$/))return o+j(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=_e(t,i[1].length).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1])).replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+_e(l,i[2].length).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(j(l,0));if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ce(e,r,-t):he(""+(Math.floor(t)+xe(t,i[1].length)))+"."+W(Se(t,i[1].length),i[1].length)}if(i=r.match(/^#,#*,#0/))return Ce(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ce(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ce(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=j(t,0);if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0?]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){s=Se(t,i[1].length);return t<0?"-"+Ce(e,r,-t):he(Ae(t)).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(s,i[1].length)}switch(r){case"###,##0.00":return Ce(e,"#,##0.00",t);case"###,###":;case"##,###":;case"#,###":var d=he(j(l,0));return d!=="0"?o+d:"";case"###,###.00":return Ce(e,"###,##0.00",t).replace(/^0\./,".");case"#,###.00":return Ce(e,"#,##0.00",t).replace(/^0\./,".");default:;}throw new Error("unsupported format |"+r+"|")}function Ie(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return Fe(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function Oe(e,r,t){var a=r.replace(de,""),n=r.length-a.length;return Fe(e,a,t*Math.pow(10,2*n))+yr("%",n)}function Re(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+Re(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(!t.match(/[Ee]/)){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}function Ne(e,r,t){if(e.charCodeAt(0)===40&&!r.match(Te)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Ne("n",a,t);return"("+Ne("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return Ie(e,r,t);if(r.indexOf("%")!==-1)return Oe(e,r,t);if(r.indexOf("E")!==-1)return Re(r,t);if(r.charCodeAt(0)===36)return"$"+Ne(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,f,l=Math.abs(t),o=t<0?"-":"";if(r.match(/^00+$/))return o+W(l,r.length);if(r.match(/^[#?]+$/)){n=""+t;if(t===0)n="";return n.length>r.length?n:Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(be))return we(i,l,o);if(r.match(/^#+0+$/))return o+W(l,r.length-r.indexOf("0"));if(i=r.match(ke)){n=(""+t).replace(/^([^\.]+)$/,"$1."+Ee(i[1])).replace(/\.$/,"."+Ee(i[1]));n=n.replace(/\.(\d*)$/,function(e,r){return"."+r+yr("0",Ee(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return o+(""+l).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return o+he(""+l);if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t)+"."+yr("0",i[1].length)}if(i=r.match(/^#,#*,#0/))return Ne(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=B(Ne(e,r.replace(/[\\-]/g,""),t));s=0;return B(B(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(ye)){n=Ne(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var c="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);f=re(l,Math.pow(10,s)-1,false);n=""+o;c=Fe("n",i[1],f[1]);if(c.charAt(c.length-1)==" ")c=c.substr(0,c.length-1)+"0";n+=c+i[2]+"/"+i[3];c=H(f[2],s);if(c.length<i[4].length)c=Ee(i[4].substr(i[4].length-c.length))+c;n+=c;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);f=re(l,Math.pow(10,s)-1,true);return o+(f[0]||(f[1]?"":"0"))+" "+(f[1]?z(f[1],s)+i[2]+"/"+i[3]+H(f[2],s):yr(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=""+t;if(r.length<=n.length)return n;return Ee(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return Ee(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){return t<0?"-"+Ne(e,r,-t):he(""+t).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?W(0,3-e.length):"")+e})+"."+W(0,i[1].length)}switch(r){case"###,###":;case"##,###":;case"#,###":var d=he(""+l);return d!=="0"?o+d:"";default:if(r.match(/\.[0#?]*$/))return Ne(e,r.slice(0,r.lastIndexOf(".")),t)+Ee(r.slice(r.lastIndexOf(".")));}throw new Error("unsupported format |"+r+"|")}function Fe(e,r,t){return(t|0)===t?Ne(e,r,t):Ce(e,r,t)}function De(e){var r=[];var t=false;for(var a=0,n=0;a<e.length;++a)switch(e.charCodeAt(a)){case 34:t=!t;break;case 95:;case 42:;case 92:++a;break;case 59:r[r.length]=e.substr(n,a-n);n=a+1;}r[r.length]=e.substr(n);if(t===true)throw new Error("Format |"+e+"| unterminated string ");return r}var Pe=/\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;function Le(e){var r=0,t="",a="";while(r<e.length){switch(t=e.charAt(r)){case"G":if(K(e,r))r+=6;r++;break;case'"':for(;e.charCodeAt(++r)!==34&&r<e.length;){}++r;break;case"\\":r+=2;break;case"_":r+=2;break;case"@":++r;break;case"B":;case"b":if(e.charAt(r+1)==="1"||e.charAt(r+1)==="2")return true;case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":;case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":return true;case"A":;case"a":;case"上":if(e.substr(r,3).toUpperCase()==="A/P")return true;if(e.substr(r,5).toUpperCase()==="AM/PM")return true;if(e.substr(r,5).toUpperCase()==="上午/下午")return true;++r;break;case"[":a=t;while(e.charAt(r++)!=="]"&&r<e.length)a+=e.charAt(r);if(a.match(Pe))return true;break;case".":;case"0":;case"#":while(r<e.length&&("0#?.,E+-%".indexOf(t=e.charAt(++r))>-1||t=="\\"&&e.charAt(r+1)=="-"&&"0#".indexOf(e.charAt(r+2))>-1)){}break;case"?":while(e.charAt(++r)===t){}break;case"*":++r;if(e.charAt(r)==" "||e.charAt(r)=="*")++r;break;case"(":;case")":++r;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":while(r<e.length&&"0123456789".indexOf(e.charAt(++r))>-1){}break;case" ":++r;break;default:++r;break;}}return false}function Me(e,r,t,a){var n=[],i="",s=0,f="",l="t",o,c,u;var h="H";while(s<e.length){switch(f=e.charAt(s)){case"G":if(!K(e,s))throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"G",v:"General"};s+=7;break;case'"':for(i="";(u=e.charCodeAt(++s))!==34&&s<e.length;)i+=String.fromCharCode(u);n[n.length]={t:"t",v:i};++s;break;case"\\":var d=e.charAt(++s),v=d==="("||d===")"?d:"t";n[n.length]={t:v,v:d};++s;break;case"_":n[n.length]={t:"t",v:" "};s+=2;break;case"@":n[n.length]={t:"T",v:r};++s;break;case"B":;case"b":if(e.charAt(s+1)==="1"||e.charAt(s+1)==="2"){if(o==null){o=ae(r,t,e.charAt(s+1)==="2");if(o==null)return""}n[n.length]={t:"X",v:e.substr(s,2)};l=f;s+=2;break};case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":f=f.toLowerCase();case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":if(r<0)return"";if(o==null){o=ae(r,t);if(o==null)return""}i=f;while(++s<e.length&&e.charAt(s).toLowerCase()===f)i+=f;if(f==="m"&&l.toLowerCase()==="h")f="M";if(f==="h")f=h;n[n.length]={t:f,v:i};l=f;break;case"A":;case"a":;case"上":var p={t:f,v:f};if(o==null)o=ae(r,t);if(e.substr(s,3).toUpperCase()==="A/P"){if(o!=null)p.v=o.H>=12?e.charAt(s+2):f;p.t="T";h="h";s+=3}else if(e.substr(s,5).toUpperCase()==="AM/PM"){if(o!=null)p.v=o.H>=12?"PM":"AM";p.t="T";s+=5;h="h"}else if(e.substr(s,5).toUpperCase()==="上午/下午"){if(o!=null)p.v=o.H>=12?"下午":"上午";p.t="T";s+=5;h="h"}else{p.t="t";++s}if(o==null&&p.t==="T")return"";n[n.length]=p;l=f;break;case"[":i=f;while(e.charAt(s++)!=="]"&&s<e.length)i+=e.charAt(s);if(i.slice(-1)!=="]")throw'unterminated "[" block: |'+i+"|";if(i.match(Pe)){if(o==null){o=ae(r,t);if(o==null)return""}n[n.length]={t:"Z",v:i.toLowerCase()};l=i.charAt(1)}else if(i.indexOf("$")>-1){i=(i.match(/\$([^-\[\]]*)/)||[])[1]||"$";if(!Le(e))n[n.length]={t:"t",v:i}}break;case".":if(o!=null){i=f;while(++s<e.length&&(f=e.charAt(s))==="0")i+=f;n[n.length]={t:"s",v:i};break};case"0":;case"#":i=f;while(++s<e.length&&"0#?.,E+-%".indexOf(f=e.charAt(s))>-1)i+=f;n[n.length]={t:"n",v:i};break;case"?":i=f;while(e.charAt(++s)===f)i+=f;n[n.length]={t:f,v:i};l=f;break;case"*":++s;if(e.charAt(s)==" "||e.charAt(s)=="*")++s;break;case"(":;case")":n[n.length]={t:a===1?"t":f,v:f};++s;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":i=f;while(s<e.length&&"0123456789".indexOf(e.charAt(++s))>-1)i+=e.charAt(s);n[n.length]={t:"D",v:i};break;case" ":n[n.length]={t:f,v:f};++s;break;case"$":n[n.length]={t:"t",v:"$"};++s;break;default:if(",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(f)===-1)throw new Error("unrecognized character "+f+" in "+e);n[n.length]={t:"t",v:f};++s;break;}}var m=0,b=0,g;for(s=n.length-1,l="t";s>=0;--s){switch(n[s].t){case"h":;case"H":n[s].t=h;l="h";if(m<1)m=1;break;case"s":if(g=n[s].v.match(/\.0+$/)){b=Math.max(b,g[0].length-1);m=4}if(m<3)m=3;case"d":;case"y":;case"e":l=n[s].t;break;case"M":l=n[s].t;if(m<2)m=2;break;case"m":if(l==="s"){n[s].t="M";if(m<2)m=2}break;case"X":break;case"Z":if(m<1&&n[s].v.match(/[Hh]/))m=1;if(m<2&&n[s].v.match(/[Mm]/))m=2;if(m<3&&n[s].v.match(/[Ss]/))m=3;}}var w;switch(m){case 0:break;case 1:;case 2:;case 3:if(o.u>=.5){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;case 4:switch(b){case 1:o.u=Math.round(o.u*10)/10;break;case 2:o.u=Math.round(o.u*100)/100;break;case 3:o.u=Math.round(o.u*1e3)/1e3;break;}if(o.u>=1){o.u=0;++o.S}if(o.S>=60){o.S=0;++o.M}if(o.M>=60){o.M=0;++o.H}if(o.H>=24){o.H=0;++o.D;w=ae(o.D);w.u=o.u;w.S=o.S;w.M=o.M;w.H=o.H;o=w}break;}var k="",T;for(s=0;s<n.length;++s){switch(n[s].t){case"t":;case"T":;case" ":;case"D":break;case"X":n[s].v="";n[s].t=";";break;case"d":;case"m":;case"y":;case"h":;case"H":;case"M":;case"s":;case"e":;case"b":;case"Z":n[s].v=ue(n[s].t.charCodeAt(0),n[s].v,o,b);n[s].t="t";break;case"n":;case"?":T=s+1;while(n[T]!=null&&((f=n[T].t)==="?"||f==="D"||(f===" "||f==="t")&&n[T+1]!=null&&(n[T+1].t==="?"||n[T+1].t==="t"&&n[T+1].v==="/")||n[s].t==="("&&(f===" "||f==="n"||f===")")||f==="t"&&(n[T].v==="/"||n[T].v===" "&&n[T+1]!=null&&n[T+1].t=="?"))){n[s].v+=n[T].v;n[T]={v:"",t:";"};++T}k+=n[s].v;s=T-1;break;case"G":n[s].t="t";n[s].v=oe(r,t);break;}}var y="",E,_;if(k.length>0){if(k.charCodeAt(0)==40){E=r<0&&k.charCodeAt(0)===45?-r:r;_=Fe("n",k,E)}else{E=r<0&&a>1?-r:r;_=Fe("n",k,E);if(E<0&&n[0]&&n[0].t=="t"){_=_.substr(1);n[0].v="-"+n[0].v}}T=_.length-1;var S=n.length;for(s=0;s<n.length;++s)if(n[s]!=null&&n[s].t!="t"&&n[s].v.indexOf(".")>-1){S=s;break}var x=n.length;if(S===n.length&&_.indexOf("E")===-1){for(s=n.length-1;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;if(T>=n[s].v.length-1){T-=n[s].v.length;n[s].v=_.substr(T+1,n[s].v.length)}else if(T<0)n[s].v="";else{n[s].v=_.substr(0,T+1);T=-1}n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v}else if(S!==n.length&&_.indexOf("E")===-1){T=_.indexOf(".")-1;for(s=S;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")-1:n[s].v.length-1;y=n[s].v.substr(c+1);for(;c>=0;--c){if(T>=0&&(n[s].v.charAt(c)==="0"||n[s].v.charAt(c)==="#"))y=_.charAt(T--)+y}n[s].v=y;n[s].t="t";x=s}if(T>=0&&x<n.length)n[x].v=_.substr(0,T+1)+n[x].v;T=_.indexOf(".")+1;for(s=S;s<n.length;++s){if(n[s]==null||"n?(".indexOf(n[s].t)===-1&&s!==S)continue;c=n[s].v.indexOf(".")>-1&&s===S?n[s].v.indexOf(".")+1:0;y=n[s].v.substr(0,c);for(;c<n[s].v.length;++c){if(T<_.length)y+=_.charAt(T++)}n[s].v=y;n[s].t="t";x=s}}}for(s=0;s<n.length;++s)if(n[s]!=null&&"n?".indexOf(n[s].t)>-1){E=a>1&&r<0&&s>0&&n[s-1].v==="-"?-r:r;n[s].v=Fe(n[s].t,n[s].v,E);n[s].t="t"}var A="";for(s=0;s!==n.length;++s)if(n[s]!=null)A+=n[s].v;return A}var Ue=/\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;function Be(e,r){if(r==null)return false;var t=parseFloat(r[2]);switch(r[1]){case"=":if(e==t)return true;break;case">":if(e>t)return true;break;case"<":if(e<t)return true;break;case"<>":if(e!=t)return true;break;case">=":if(e>=t)return true;break;case"<=":if(e<=t)return true;break;}return false}function We(e,r){var t=De(e);var a=t.length,n=t[a-1].indexOf("@");if(a<4&&n>-1)--a;if(t.length>4)throw new Error("cannot find right format for |"+t.join("|")+"|");if(typeof r!=="number")return[4,t.length===4||n>-1?t[t.length-1]:"@"];if(typeof r==="number"&&!isFinite(r))r=0;switch(t.length){case 1:t=n>-1?["General","General","General",t[0]]:[t[0],t[0],t[0],"@"];break;case 2:t=n>-1?[t[0],t[0],t[0],t[1]]:[t[0],t[1],t[0],"@"];break;case 3:t=n>-1?[t[0],t[1],t[0],t[2]]:[t[0],t[1],t[2],"@"];break;case 4:break;}var i=r>0?t[0]:r<0?t[1]:t[2];if(t[0].indexOf("[")===-1&&t[1].indexOf("[")===-1)return[a,i];if(t[0].match(/\[[=<>]/)!=null||t[1].match(/\[[=<>]/)!=null){var s=t[0].match(Ue);var f=t[1].match(Ue);return Be(r,s)?[a,t[0]]:Be(r,f)?[a,t[1]]:[a,t[s!=null&&f!=null?2:1]]}return[a,i]}function ze(e,r,t){if(t==null)t={};var a="";switch(typeof e){case"string":if(e=="m/d/yy"&&t.dateNF)a=t.dateNF;else a=e;break;case"number":if(e==14&&t.dateNF)a=t.dateNF;else a=(t.table!=null?t.table:q)[e];if(a==null)a=t.table&&t.table[Q[e]]||q[Q[e]];if(a==null)a=ee[e]||"General";break;}if(K(a,0))return oe(r,t);if(r instanceof Date)r=dr(r,t.date1904);var n=We(a,r);if(K(n[1]))return oe(r,t);if(r===true)r="TRUE";else if(r===false)r="FALSE";else if(r===""||r==null)return"";else if(isNaN(r)&&n[1].indexOf("0")>-1)return"#NUM!";else if(!isFinite(r)&&n[1].indexOf("0")>-1)return"#DIV/0!";return Me(n[1],r,t,n[0])}function He(e,r){if(typeof r!="number"){r=+r||-1;for(var t=0;t<392;++t){if(q[t]==undefined){if(r<0)r=t;continue}if(q[t]==e){r=t;break}}if(r<0)r=391}q[r]=e;return r}function Ve(e){for(var r=0;r!=392;++r)if(e[r]!==undefined)He(e[r],r)}function $e(){q=J()}var Xe={format:ze,load:He,_table:q,load_table:Ve,parse_date_code:ae,is_date:Le,get_table:function cT(){return Xe._table=q}};var Ge={5:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',23:"General",24:"General",25:"General",26:"General",27:"m/d/yy",28:"m/d/yy",29:"m/d/yy",30:"m/d/yy",31:"m/d/yy",32:"h:mm:ss",33:"h:mm:ss",34:"h:mm:ss",35:"h:mm:ss",36:"m/d/yy",41:'_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* (#,##0.00);_("$"* "-"??_);_(@_)',50:"m/d/yy",51:"m/d/yy",52:"m/d/yy",53:"m/d/yy",54:"m/d/yy",55:"m/d/yy",56:"m/d/yy",57:"m/d/yy",58:"m/d/yy",59:"0",60:"0.00",61:"#,##0",62:"#,##0.00",63:'"$"#,##0_);\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',67:"0%",68:"0.00%",69:"# ?/?",70:"# ??/??",71:"m/d/yy",72:"m/d/yy",73:"d-mmm-yy",74:"d-mmm",75:"mmm-yy",76:"h:mm",77:"h:mm:ss",78:"m/d/yy h:mm",79:"mm:ss",80:"[h]:mm:ss",81:"mmss.0"};var je=/[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g;function Ke(e){var r=typeof e=="number"?q[e]:e;r=r.replace(je,"(\\d+)");je.lastIndex=0;return new RegExp("^"+r+"$");
@@ -656,7 +664,7 @@ window.addEventListener('storage',ev=>{
  if(!app.querySelector('header'))return
  if(ev.key==='forestDemo3'&&ev.newValue){
   db=JSON.parse(ev.newValue);initNotices();initWorkforce()
-  if(!modal.open){render();showUnread()}
+  if(!modal.open){render();showAlerts(p===0)}
  }else if(ev.key?.startsWith('forest.confirm.')&&!modal.open&&(p===0||p===5))render()
 })
 const won=n=>Number(n).toLocaleString('ko-KR')+'원'
@@ -1100,9 +1108,10 @@ const groups=['직원','조직','출퇴근 장소','직무','근로정보','근�
 types.push(...certificateNames.slice(1))
 const defaultText=[
  '위 사람은 현재 {병원명}에 재직 중임을 증명합니다.',
- '위 사람이 아래 기간 동안 {병원명}에서 근무한 경력을 증명합니다.\n\n근무 기간  __________ ~ __________',
- '위 사람이 아래와 같이 {병원명}에서 근무하였음을 확인합니다.\n\n근무 일시  ________________________'
+ '위 사람이 아래 기간 동안 {병원명}에서 근무한 경력을 증명합니다.\n\n근무 기간  {입사일} ~ {발급일}',
+ '위 사람이 아래와 같이 {병원명}에서 근무하였음을 확인합니다.\n\n근무 기간  {입사일} ~ {발급일}'
 ]
+const oldText=[defaultText[0],'위 사람이 아래 기간 동안 {병원명}에서 근무한 경력을 증명합니다.\n\n근무 기간  __________ ~ __________','위 사람이 아래와 같이 {병원명}에서 근무하였음을 확인합니다.\n\n근무 일시  ________________________']
 function defaults(i){return {mode:'form',body:defaultText[i],url:'',file:null}}
 function certificateStore(i,value){
  return new Promise((resolve,reject)=>{
@@ -1113,13 +1122,13 @@ function certificateStore(i,value){
   open.onsuccess=()=>{
    const conn=open.result,tx=conn.transaction('templates',value?'readwrite':'readonly'),store=tx.objectStore('templates')
    const req=value?store.put(value,certificateNames[i]):store.get(certificateNames[i])
-   tx.oncomplete=()=>resolve(value||req.result||defaults(i))
+   tx.oncomplete=()=>{const v=value||req.result||defaults(i);if(v.body===oldText[i])v.body=defaultText[i];resolve(v)}
    tx.onabort=()=>reject(tx.error)
    conn.close()
   }
  })
 }
-const sourceNames={form:'기본 문서 양식',link:'외부 발급 사이트',file:'등록한 문서 파일'}
+const sourceNames={form:'PDF 자동 발급',link:'외부 발급 사이트',file:'등록한 문서 파일'}
 function describe(c){return c.mode==='link'?c.url:c.mode==='file'?c.file.name:sourceNames.form}
 function certAddress(value){
  const u=new URL(value)
@@ -1127,9 +1136,10 @@ function certAddress(value){
  return u.href
 }
 function certSettings(){
- return box('증명서 발급 설정','<section class="cert-settings"><p>증명서마다 발급 방법을 선택하세요. 양식과 파일은 이 브라우저에만 저장됩니다.</p>'+certificateNames.map((name,i)=>'<div class="bar cert-item"><div><h3>'+name+'</h3><small id="certSource'+i+'">불러오는 중…</small></div>'+btn('양식 설정','configureCert('+i+')')+'</div>').join('')+'</section>',btn('요청 목록으로',"cat='직원';render()"))
+ return box('증명서 발급 설정','<section class="cert-settings"><p>최종 승인하면 요청자에게 발급완료 알림이 뜨고 PDF를 받을 수 있습니다. 설정은 이 브라우저에만 저장됩니다.</p>'+certificateNames.map((name,i)=>'<div class="bar cert-item"><div><h3>'+name+'</h3><small id="certSource'+i+'">불러오는 중…</small></div>'+btn('양식 설정','configureCert('+i+')')+'</div>').join('')+sealRows()+'</section>',btn('요청 목록으로',"cat='직원';render()"))
 }
 function showSources(){
+ showSeals()
  certificateNames.forEach(async(_,i)=>{
   const el=document.getElementById('certSource'+i)
   if(!el)return
@@ -1142,7 +1152,7 @@ async function configureCert(i,j=-1){
  try{c=await certificateStore(i)}catch{show('설정 오류','<p>브라우저의 사이트 데이터 저장 권한을 확인해 주세요.</p>');return}
  show(certificateNames[i]+' 양식 설정',
  '<form id="certConfig"><label>발급 방법<select name="mode">'+Object.entries(sourceNames).map(([v,s])=>'<option value="'+v+'" '+(v===c.mode?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
- '<section data-mode="form"><label>증명 내용<textarea name="body" maxlength="1800">'+esc(c.body)+'</textarea></label><small>성명, 조직, 직무, 신청 사유는 자동으로 표시됩니다. 본문에는 {성명}, {조직}, {직무}, {병원명}, {발급일}을 사용할 수 있습니다.</small></section>'+
+ '<section data-mode="form"><label>증명 내용<textarea name="body" maxlength="1800">'+esc(c.body)+'</textarea></label><small>성명, 생년월일, 소속, 직무, 직책, 입사일, 용도는 자동으로 표시됩니다. 본문에는 {성명}, {조직}, {직무}, {병원명}, {입사일}, {발급일}을 사용할 수 있습니다.</small></section>'+
  '<section data-mode="link"><label>발급 사이트 주소<input type="url" placeholder="https://" name="url" value="'+esc(c.url)+'"></label><small>저장한 주소를 새 탭에서 엽니다. 직원 정보는 전송하지 않습니다.</small></section>'+
  '<section data-mode="file"><label>양식 파일<input type="file" name="attachment" accept=".pdf,.doc,.docx,.hwp,.hwpx,.xls,.xlsx,.odt"></label><small>'+(c.file?'현재 파일 · '+esc(c.file.name)+'<br>':'')+'PDF는 새 탭에서 열리고 Word, 한글, Excel, ODT 양식은 다운로드됩니다. 개인정보가 없는 빈 양식을 등록하세요.</small></section>'+
  '<p class="bad" role="alert"></p><div class="bar">'+btn('기본값 복원','','plain restore')+'<button class="primary">설정 저장</button></div></form>')
@@ -1173,47 +1183,6 @@ async function configureCert(i,j=-1){
   if(j>=0)issueDetails(j)
   else{modal.close();showSources();toast('발급 설정을 저장했습니다.')}
  }
-}
-async function issueDetails(j){
- if(emp)return
- const [id,k,d,reason]=db.req[j],i=certificateNames.indexOf(k)
- let c
- try{c=await certificateStore(i)}catch{show('발급 설정 오류','<p>저장된 양식을 읽을 수 없습니다. 브라우저의 사이트 데이터 권한을 확인해 주세요.</p>');return}
- const [name,job,org]=person(id)
- show(k+' 발급','<dl class="issue-info">'+[['요청자',name],['조직 · 직무',org+' · '+job],['신청일',d],['신청 사유',reason]].map(([label,v])=>'<dt>'+label+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+
- '<div class="cert-source">'+bar('<b>'+sourceNames[c.mode]+'</b>',btn('양식 설정','configureCert('+i+','+j+')','plain'))+
- '<small>'+esc(c.mode==='form'?'신청 정보를 채운 양식을 새 탭에서 편집하고 인쇄합니다.':describe(c))+'</small></div>'+
- '<p>발급을 마친 뒤 ‘발급 확정’을 눌러 처리 상태를 변경하세요.</p><div class="cert-actions">'+btn('발급하러 가기','','issue')+btn('발급 확정',"approve("+j+",'발급')",'primary')+'</div><small role="status"></small>')
- const status=modal.querySelector('[role=status]')
- modal.querySelector('.issue').onclick=()=>{
-  if(c.mode==='link'){
-   const a=document.createElement('a');a.href=certAddress(c.url);a.target='_blank';a.rel='noopener noreferrer';a.click()
-  }else if(c.mode==='file'){
-   const pdf=/\.pdf$/i.test(c.file.name),a=document.createElement('a')
-   a.href=URL.createObjectURL(new Blob([c.file],{type:pdf?'application/pdf':'application/octet-stream'}))
-   if(pdf){a.target='_blank';a.rel='noopener noreferrer'}else a.download=c.file.name
-   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),120000)
-   if(!pdf)status.textContent='다운로드한 파일을 문서 편집기에서 열어 주세요.'
-  }else if(!openCertificate(j,c))status.textContent='새 창을 열 수 없습니다. 브라우저에서 팝업을 허용해 주세요.'
- }
-}
-function openCertificate(j,c){
- const [id,k,,reason]=db.req[j],[name,job,org]=person(id)
- const company=db.etc['회사설정일반']?.find(x=>x[0]==='회사명')?.[1]||'숲동물의료센터'
- const date=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})
- const data={성명:name,조직:org,직무:job,병원명:company,발급일:date}
- const text=c.body.replace(/\{(성명|조직|직무|병원명|발급일)\}/g,(_,key)=>data[key])
- const w=window.open('','_blank')
- if(!w)return false
- w.opener=null
- w.document.open()
- w.document.write('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(k)+' · 양식</title>'+
- '<style>*{box-sizing:border-box}body{margin:0;background:#f6f6f6;font:16px/1.75 "Malgun Gothic",sans-serif;color:#2b2b2b;word-break:keep-all;overflow-wrap:anywhere}main,header{max-width:780px;margin:24px auto;background:white;padding:clamp(20px,6vw,72px);border:1px solid #ddd}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;font-size:14px}button{font:inherit;border:1px solid #aaa;background:white;border-radius:8px;padding:8px 16px;cursor:pointer}h1,footer{text-align:center}h1{margin:24px 0 56px}table{border-collapse:collapse;width:100%}th,td{padding:12px 16px;border:1px solid #bbb;text-align:left}th{width:26%}p{margin:64px 0;white-space:pre-wrap}footer{margin-top:100px}footer div{margin:32px 0;font-size:20px;font-weight:700}[contenteditable]:focus{outline:1px dashed #666}@page{size:A4;margin:22mm}@media print{header{display:none}body{background:white}main{margin:0;padding:0;border:0}footer,tr{break-inside:avoid}}</style>'+
- '<header>예시 양식 · 내용을 클릭해 수정한 뒤 인쇄하세요.<button onclick="window.print()">인쇄 / PDF 저장</button></header><main><h1>'+esc(k)+'</h1><table>'+
- Object.entries({성명:name,조직:org,직무:job,용도:reason}).map(([label,value])=>'<tr><th>'+label+'</th><td contenteditable="plaintext-only">'+esc(value)+'</td></tr>').join('')+
- '</table><p contenteditable="plaintext-only">'+esc(text)+'</p><footer><span contenteditable="plaintext-only">'+esc(date)+'</span><div contenteditable="plaintext-only">'+esc(company)+'　(인)</div></footer></main></html>')
- w.document.close()
- return true
 }
 
 /* Shift templates, roster filters, and Excel registration for rosters and staff. */
@@ -1843,7 +1812,8 @@ function requestDetail(j){
  else info.push([x.leave?'휴가일':'신청일',r[2]],...(x.leave?[['휴가 유형',requestNote(r)]]:[]),['내용',r[3]])
  info.push(['상태',r[4]])
  const steps=x.steps?.length?'<section class="step-list"><h3>승인 단계</h3>'+x.steps.map((s,i)=>bar('<span>'+(i+1)+'단계 · '+esc(s.name)+(s.via?' <small>'+esc(s.via)+'</small>':'')+'</span>','<small>'+(x.done[i]?'승인 · '+esc(displayTime(x.done[i].at)):r[4]==='반려'&&i===x.done.length?'반려':r[4]==='미결재'&&i===x.done.length?'승인 대기':'—')+'</small>','line')).join('')+'</section>':''
- show(r[1]+' 상세','<dl class="issue-info">'+info.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+steps+(emp&&canReport(r)?'<div class="actions dialog-end">'+btn('추가 작성','otReport('+j+')','primary')+'</div>':''))
+ if(x.issue)info.push(['발급번호',x.issue.no],['발급 확인',x.issue.seenAt?'요청자 확인 · '+displayTime(x.issue.seenAt):'요청자 미확인'])
+ show(r[1]+' 상세','<dl class="issue-info">'+info.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+steps+(emp&&canReport(r)?'<div class="actions dialog-end">'+btn('추가 작성','otReport('+j+')','primary')+'</div>':'')+(canGet(r)?'<div class="actions dialog-end">'+btn('PDF 받기','getCertificate('+j+')','primary')+'</div>':''))
 }
 
 /* Page entrance: option B at half speed. */
@@ -1855,7 +1825,7 @@ function enterPage(){
  else rise(document.querySelector('main'),8,360)
 }
 /* One popup at a time: today's event, then a missing lateness report, then unread notices. */
-function showAlerts(notices=false){return showEvent()||showLate()||showPlan()||notices&&showUnread()}
+function showAlerts(notices=false){return showEvent()||showLate()||showIssued()||showPlan()||notices&&showUnread()}
 
 const companies=['숲동물','숲애드']
 let rosterCompany=''
@@ -2138,6 +2108,7 @@ function requestState(r,j){
  let html=esc(r[4])
  if(r[4]==='미결재'&&!emp)html='<div class="row">'+[lastStep(r)?finalWord(r):'승인','반려'].map((x,i)=>btn(x,'decide('+j+",'"+x+"')",i?'bad':x==='발급'?'issue':x==='확인'?'check':'ok')).join('')+'</div>'
  if(next)html+='<small class="state-note">'+(r[6].done.length+1)+'/'+r[6].steps.length+'단계 '+esc(next.name)+'</small>'
+ if(canGet(r))html+='<div class="row state-note">'+btn('PDF 받기','getCertificate('+j+')')+'</div>'
  if(canReport(r)&&(emp||r[4]==='승인'))html+=emp?'<div class="row state-note">'+btn('추가 작성','otReport('+j+')')+'</div>':'<small class="state-note">추가 작성 전</small>'
  return html
 }
@@ -2338,6 +2309,165 @@ const showControls=()=>[['time','근무시간'],['code','템플릿 코드']].map
 /* Leave kinds share one order and one colour each. */
 const leaveRank=r=>r[4]==='연차'?0:r[4].includes('반차')?1:r[4]==='시차'?2:3
 const leaveClass=r=>'lv-'+['day','half','hour','etc'][leaveRank(r)]
+
+/* Issued certificates: A4 page drawn on a canvas, stamped by company and wrapped in a PDF. */
+const defaultSeals={숲동물:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2ZmZiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QzMjIyYSIgc3Ryb2tlLXdpZHRoPSIyMiI+PHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjQ2MCIvPjwvZz48dGV4dCB4PSIyNTAiIHk9IjMwMCIgZm9udC1zaXplPSIxNTAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkMzIyMmEiIGZvbnQtZmFtaWx5PSJNYWxndW4gR290aGljLHNhbnMtc2VyaWYiPuqyrOuzuDwvdGV4dD48L3N2Zz4=',숲애드:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2ZmZiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QzMjIyYSIgc3Ryb2tlLXdpZHRoPSIyMiI+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMjUwIiByPSIyMzAiLz48L2c+PHRleHQgeD0iMjUwIiB5PSIzMDAiIGZvbnQtc2l6ZT0iMTUwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZDMyMjJhIiBmb250LWZhbWlseT0iTWFsZ3VuIEdvdGhpYyxzYW5zLXNlcmlmIj7qsqzrs7g8L3RleHQ+PC9zdmc+'}
+const companyOf=id=>companies.includes(person(id)[10])?person(id)[10]:companies[0]
+const companyTitle=c=>c==='숲애드'?'숲애드 주식회사':db.etc['회사설정일반']?.find(x=>x[0]==='회사명')?.[1]||'숲동물의료센터'
+const longDate=d=>d?Number(d.slice(0,4))+'년 '+Number(d.slice(5,7))+'월 '+Number(d.slice(8,10))+'일':''
+const localDay=()=>iso(new Date())
+function sealStore(company,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('forestCertificateForms',1),key='seal:'+company
+  open.onupgradeneeded=()=>open.result.createObjectStore('templates')
+  open.onerror=()=>reject(open.error);open.onblocked=()=>reject(Error('blocked'))
+  open.onsuccess=()=>{
+   const tx=open.result.transaction('templates',value===undefined?'readonly':'readwrite'),s=tx.objectStore('templates'),req=value===undefined?s.get(key):value?s.put(value,key):s.delete(key)
+   tx.oncomplete=()=>resolve(value===undefined?req.result||defaultSeals[company]:value||defaultSeals[company])
+   tx.onabort=()=>reject(tx.error);open.result.close()
+  }
+ })
+}
+function issueData(j,body){
+ const r=db.req[j],x=person(r[0]),company=companyOf(r[0]),date=localDay()
+ const data={성명:x[0],조직:x[2],직무:x[1],병원명:companyTitle(company),발급일:longDate(date),입사일:longDate(x[4])||'__________'}
+ return {type:r[1],name:x[0],birth:longDate(x[7]),org:x[2],job:x[1],title:x[5]||'',join:longDate(x[4]),purpose:r[3],company,companyName:data.병원명,date,body:body.replace(/\{(성명|조직|직무|병원명|발급일|입사일)\}/g,(_,k)=>data[k])}
+}
+function wrapText(g,text,width){
+ const out=[]
+ for(const para of text.split('\n')){
+  let line=''
+  for(const word of para.split(/(?<=\s)/)){
+   if(g.measureText(line+word.trimEnd()).width<=width){line+=word;continue}
+   if(line){out.push(line.trimEnd());line=''}
+   for(const ch of word){if(g.measureText(line+ch).width>width){out.push(line);line=''}line+=ch}
+  }
+  out.push(line.trimEnd())
+ }
+ return out
+}
+async function certCanvas(d){
+ const c=document.createElement('canvas');c.width=1654;c.height=2339
+ const g=c.getContext('2d'),font=(size,weight=400)=>{g.font=weight+' '+size+'px Pretendard,"Malgun Gothic",sans-serif'},left=190,right=1464,mid=827
+ await Promise.all([400,700].map(w=>document.fonts.load(w+' 40px Pretendard','가A1')))
+ const seal=new Image;seal.src=await sealStore(d.company);await seal.decode()
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1f1f1f';g.textBaseline='middle'
+ font(30);if(d.no)g.fillText('발급번호  '+d.no,left,200)
+ g.textAlign='center';font(84,700);g.fillText([...d.type].join(' '),mid,400)
+ const rows=[['성명',d.name,'생년월일',d.birth],['소속',d.org,'직무',d.job],['직책',d.title,'입사일',d.join],['용도',d.purpose]],h=96
+ let y=560
+ g.strokeStyle='#8a8a8a';g.lineWidth=2
+ const cell=(text,x,w,label,height)=>{
+  if(label){g.fillStyle='#f6f6f6';g.fillRect(x,y,w,height);g.fillStyle='#1f1f1f'}
+  g.strokeRect(x,y,w,height)
+  let size=34,lines
+  do{font(size,label?700:400);lines=wrapText(g,text||'—',w-48);size-=2}while(size>=18&&lines.length*(size+2)*1.35>height-16)
+  size+=2;lines=lines.slice(0,Math.max(1,Math.floor((height-16)/(size*1.35))))
+  g.textAlign=label?'center':'left'
+  lines.forEach((s,i)=>g.fillText(s,label?x+w/2:x+24,y+height/2+(i-(lines.length-1)/2)*size*1.35))
+ }
+ for(const r of rows){
+  const w=right-left,height=r.length===2?120:h
+  if(r.length===2){cell(r[0],left,200,true,height);cell(r[1],left+200,w-200,false,height)}
+  else{cell(r[0],left,200,true,height);cell(r[1],left+200,w/2-200,false,height);cell(r[2],mid,200,true,height);cell(r[3],mid+200,w/2-200,false,height)}
+  y+=height
+ }
+ let size=40,lines
+ do{font(size);lines=wrapText(g,d.body,right-left);size-=2}while(size>=16&&lines.length*(size+2)*1.8>1790-y-90)
+ size+=2;g.textAlign='left'
+ lines.forEach((s,i)=>g.fillText(s,left,y+110+i*size*1.8))
+ g.textAlign='center';font(40);g.fillText(longDate(d.date),mid,1890)
+ let big=60;do font(big,700);while(g.measureText(d.companyName).width>760&&(big-=2)>24)
+ const w=g.measureText(d.companyName).width
+ g.fillText(d.companyName,mid-50,2050);g.textAlign='left';font(34);g.fillText('(인)',mid-50+w/2+44,2052)
+ /* 24mm stamp over (인); multiply keeps the text under it readable. */
+ const s=190,k=s/Math.max(seal.naturalWidth||s,seal.naturalHeight||s),sw=(seal.naturalWidth||s)*k,sh=(seal.naturalHeight||s)*k
+ g.globalCompositeOperation='multiply';g.drawImage(seal,mid-50+w/2+72-sw/2,2050-sh/2,sw,sh);g.globalCompositeOperation='source-over'
+ return c
+}
+async function certPdf(d){
+ const canvas=await certCanvas(d),blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.94)),image=new Uint8Array(await blob.arrayBuffer())
+ const enc=new TextEncoder,parts=[],offsets=[];let size=0
+ const add=x=>{const v=typeof x==='string'?enc.encode(x):x;parts.push(v);size+=v.length}
+ const object=(n,...body)=>{offsets[n]=size;add(n+' 0 obj\n');body.forEach(add);add('\nendobj\n')}
+ const content='q 595.28 0 0 841.89 0 0 cm /I Do Q'
+ add('%PDF-1.4\n%');add(new Uint8Array([226,227,207,211,10]))
+ object(1,'<</Type/Catalog/Pages 2 0 R>>')
+ object(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>')
+ object(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>')
+ object(4,'<</Type/XObject/Subtype/Image/Width '+canvas.width+'/Height '+canvas.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+image.length+'>>\nstream\n',image,'\nendstream')
+ object(5,'<</Length '+content.length+'>>\nstream\n'+content+'\nendstream')
+ const start=size
+ add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(offsets[n]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(parts,{type:'application/pdf'})
+}
+const canGet=r=>!!r?.[6]?.issue?.body&&(!emp||r[0]===employeeId)
+async function getCertificate(j){
+ const r=db.req[j]
+ if(!canGet(r))return
+ try{
+  const d=r[6].issue,a=document.createElement('a');a.href=URL.createObjectURL(await certPdf(d));a.download=d.type+'_'+d.name.replace(/[\\/:*?"<>|]/g,'')+'_'+d.date+'.pdf';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch{toast('PDF를 만들지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.');return}
+ if(emp)seenIssue(j)
+}
+function seenIssue(j){
+ const x=db.req[j][6].issue
+ if(!x.seenAt){x.seenAt=new Date().toISOString();localStorage.setItem('forestDemo3',JSON.stringify(db))}
+}
+function showIssued(){
+ if(!emp||openingLate||modal.open||!app.querySelector('header'))return false
+ const j=db.req.findIndex(r=>r[0]===employeeId&&r[6]?.issue&&!r[6].issue.seenAt)
+ if(j<0)return false
+ const d=db.req[j][6].issue
+ show('발급이 완료되었습니다','<section class="issued"><p><b>'+esc(d.type)+'</b> 발급이 완료되었습니다.</p><p>'+(d.body?'PDF는 커스텀 요청 목록에서도 다시 받을 수 있습니다.':'문서는 담당자에게 받아 주세요.')+'</p></section><div class="actions dialog-end">'+btn('확인','','issue-ok')+(d.body?btn('PDF 받기','','primary issue-pdf'):'')+'</div>')
+ modal.querySelector('.issue-ok').onclick=()=>{seenIssue(j);modal.close();showAlerts(p===0)}
+ const pdf=modal.querySelector('.issue-pdf')
+ if(pdf)pdf.onclick=async()=>{pdf.disabled=true;await getCertificate(j);pdf.disabled=false}
+ return true
+}
+
+/* Final approval by an administrator */
+async function issueDetails(j){
+ if(emp)return
+ const r=db.req[j],i=certificateNames.indexOf(r[1]),next=nextStep(r)
+ let c
+ try{c=await certificateStore(i)}catch{show('발급 설정 오류','<p>저장된 양식을 읽을 수 없습니다. 브라우저의 사이트 데이터 권한을 확인해 주세요.</p>');return}
+ const auto=c.mode==='form',d=issueData(j,c.body)
+ show(r[1]+' 승인·발급','<div class="issue-form"><dl class="issue-info">'+[['요청자',d.name+' · '+d.org+' · '+d.job],['용도',d.purpose],['직인',d.company+' ('+d.companyName+')'],...(next?[['승인권자',next.name]]:[])].map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
+ (auto?'<label>증명 내용<textarea name="body" maxlength="1800">'+esc(d.body)+'</textarea></label><img class="cert-preview" alt="'+esc(r[1])+' 미리보기">':'<div class="cert-source"><b>'+sourceNames[c.mode]+'</b><small>'+esc(describe(c))+'</small></div><p>이 방식은 PDF가 자동으로 만들어지지 않습니다. 문서를 직접 전달한 뒤 발급을 완료해 주세요.</p>')+
+ '<p class="bad" role="alert"></p><div class="bar">'+btn('양식 설정','configureCert('+i+','+j+')')+'<div class="actions">'+(auto?'':btn('발급하러 가기','','open-source'))+btn('승인하고 발급','','primary issue-go')+'</div></div></div>')
+ const box=modal.querySelector('.issue-form'),alert=box.querySelector('[role=alert]'),text=box.querySelector('textarea'),img=box.querySelector('img')
+ let turn=0,timer
+ const draw=async()=>{
+  const mine=++turn
+  try{const src=(await certCanvas({...d,body:text.value})).toDataURL('image/jpeg',.8);if(mine===turn)img.src=src}catch{alert.textContent='미리보기를 만들지 못했습니다. 직인 이미지를 확인해 주세요.'}
+ }
+ if(auto){draw();text.oninput=()=>{clearTimeout(timer);timer=setTimeout(draw,300)}}
+ else box.querySelector('.open-source').onclick=()=>openSource(c)
+ box.querySelector('.issue-go').onclick=()=>{
+  if(auto&&!text.value.trim()){alert.textContent='증명 내용을 입력해 주세요.';return}
+  const year=d.date.slice(0,4),last=Math.max(0,...db.req.map(x=>x[6]?.issue?.no).filter(n=>n?.startsWith(year+'-')).map(n=>+n.slice(5)))
+  r[6]??={}
+  r[6].issue={...d,body:auto?text.value.trim():'',no:year+'-'+String(last+1).padStart(4,'0'),at:new Date().toISOString()}
+  approve(j,'발급');toast('발급했습니다. 요청자에게 완료 알림이 표시됩니다.')
+ }
+}
+function openSource(c){
+ const a=document.createElement('a')
+ if(c.mode==='link'){a.href=certAddress(c.url);a.target='_blank';a.rel='noopener noreferrer';a.click();return}
+ a.href=URL.createObjectURL(c.file);a.download=c.file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+
+/* Stamp settings */
+const sealRows=()=>'<h2>직인</h2><small>직원의 소속에 맞는 직인이 증명서에 자동으로 찍힙니다.</small>'+companies.map((c,i)=>'<div class="bar cert-item seal-item"><img id="seal'+i+'" alt="'+c+' 직인"><div><h3>'+c+'</h3><small>'+esc(companyTitle(c))+'</small></div><div class="actions"><label class="photo-add">이미지 변경<input class="sr" type="file" accept="image/png,image/jpeg,image/webp" onchange="changeSeal('+i+',this)"></label>'+btn('기본값','resetSeal('+i+')')+'</div></div>').join('')
+function showSeals(){companies.forEach(async(c,i)=>{const el=document.getElementById('seal'+i);if(el)try{el.src=await sealStore(c)}catch{el.alt='직인을 불러올 수 없습니다.'}})}
+async function changeSeal(i,input){
+ const file=input.files[0];input.value=''
+ if(!file)return
+ try{await sealStore(companies[i],await shrinkPhoto(file));showSeals();toast(companies[i]+' 직인을 변경했습니다.')}catch(err){toast(err.message||'직인을 저장하지 못했습니다.')}
+}
+async function resetSeal(i){try{await sealStore(companies[i],null);showSeals();toast('기본 직인으로 되돌렸습니다.')}catch{toast('직인을 저장하지 못했습니다.')}}
 
 function key(){return p<9?menus[p]+cat:menus[p]}
 function extras(){if(p===8&&cat==='근무일정'||p===7&&cat==='근무일정 템플릿')return templatePage();if(p===8&&cat==='요청'||p===7&&cat==='승인 규칙')return requestRules();if(p===7&&cat==='커스텀 요청 유형')return typePage();if(p===7&&cat==='직원')return staffPage();let employees=p==7&&cat=='직원',arr=employees?db.people:db.etc[key()]||[],report=p==12
